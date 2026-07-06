@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>蚕茧三维电子样照虚拟实训系统</title>
+<!-- Lucide Icons (local) -->
+<script src="lib/lucide.min.js"></script>
+<!-- Chart.js (local) -->
+<script src="lib/chart.umd.min.js"></script>
+<!-- Three.js (UMD, exposes global THREE) -->
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast-container" class="toast-container"></div>
+
+<!-- PLY point cloud data (embedded as JS) -->
+<script src="js/ply-data-main.js"></script>
+<script src="js/ply-data-defect.js"></script>
+
+<!-- 应用模块 (全局脚本,按依赖顺序加载) -->
+<script src="js/mock-data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/three-scene.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/page-login.js"></script>
+<script src="js/page-dashboard.js"></script>
+<script src="js/page-samples.js"></script>
+<script src="js/page-exam.js"></script>
+<script src="js/page-practice.js"></script>
+<script src="js/page-admin.js"></script>
+<script src="js/app.js"></script>
+
+<!-- URL hash 深链支持 (供 PRD iframe 切换页面) -->
+<script>
+(function(){
+  function go(){
+    var h = (location.hash || '').replace('#','');
+    var map = { dashboard:'dashboard', 'sample-grid':'sample-grid', 'sample-manage':'sample-manage', 'exam-list':'exam-list', 'practice-list':'practice-list', 'user-manage':'user-manage', 'inst-manage':'inst-manage' };
+    var page = map[h];
+    if (page && typeof navigate === 'function') navigate(page);
+  }
+  window.addEventListener('hashchange', go);
+  var tries = 0;
+  (function wait(){
+    if (typeof navigate === 'function') { go(); }
+    else if (tries < 60) { tries++; setTimeout(wait, 50); }
+  })();
+})();
+</script>
+</body>
+</html>

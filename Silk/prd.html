@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生丝纤度快速检测系统 · PRD</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316241F'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%A7%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..600&family=Space+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* ══════════════════════════════════════ Group A: Global Foundation ══════════════════════════════════════ */
+
+
+:root{
+  --paper:#f4f1ea; --paper-2:#ebe6da; --ink:#1c1a17; --ink-soft:#4a463f;
+  --ink-faint:#8a8378; --line:#d9d3c6; --line-soft:#e6e1d6;
+  --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-400:#818cf8;
+  --indigo-500:#6366f1; --indigo-600:#4f46e5;
+  --emerald:#10b981; --emerald-600:#059669; --amber:#f59e0b; --rose:#f43f5e;
+  --g50:#f8fafc; --g100:#f1f5f9; --g200:#e2e8f0; --g300:#cbd5e1;
+  --g400:#94a3b8; --g500:#64748b; --g600:#475569; --g700:#334155;
+  --g800:#1e293b; --g900:#0f172a;
+  --clay:#c2502e; --clay-soft:#e07a52;
+  --serif:'Fraunces','Noto Serif SC',Georgia,serif;
+  --sans:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Space Mono','Noto Sans SC',monospace;
+  --shadow-plate:0 1px 0 var(--line),0 18px 40px -20px rgba(28,26,23,.28),0 4px 12px -6px rgba(28,26,23,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(16,185,129,.05),transparent 38%),
+    radial-gradient(circle at 88% 30%,rgba(194,80,46,.045),transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+::selection{background:var(--emerald);color:#fff}
+
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+
+
+/* ══════════════════════════════════════ Group B: Layout Shell ══════════════════════════════════════ */
+
+/* ===== top bar ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:60;
+  display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(244,241,234,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.topbar .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--emerald),var(--emerald-600));
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px;box-shadow:0 4px 10px -3px rgba(16,185,129,.5)}
+.topbar .tnav{margin-left:auto;display:flex;gap:2px}
+.topbar .tnav a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;
+  padding:6px 11px;border-radius:7px;transition:.15s}
+.topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
+@media(max-width:900px){.topbar .tnav{display:none}}
+
+
+/* ===== shell ===== */
+.shell{max-width:1180px;margin:0 auto;padding:56px 26px 120px;display:grid;
+  grid-template-columns:212px 1fr;gap:48px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr;gap:0}}
+
+
+/* ===== side index ===== */
+.sidx{position:sticky;top:84px;align-self:start}
+@media(max-width:900px){.sidx{display:none}}
+.sidx .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.sidx ol{list-style:none;counter-reset:s}
+.sidx li{counter-increment:s}
+.sidx a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);
+  font-size:13.5px;padding:7px 0;border-bottom:1px dashed transparent;transition:.18s}
+.sidx a::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);transition:.18s}
+.sidx a:hover{color:var(--ink);padding-left:4px}
+.sidx a.active{color:var(--emerald-600);font-weight:500}
+.sidx a.active::before{color:var(--emerald)}
+
+
+/* ===== article ===== */
+.art{min-width:0;max-width:760px}
+.sec{padding:64px 0;border-top:1px solid var(--line-soft);scroll-margin-top:84px}
+.sec:first-of-type{border-top:none;padding-top:8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--clay)}
+h1.disp{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.025em}
+h2.sech{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}
+h3.subh{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:30px 0 12px}
+.lead{font-size:18px;color:var(--ink-soft)}
+.art p{font-size:15.5px;color:var(--ink-soft);margin:12px 0}
+.art strong{color:var(--ink);font-weight:600}
+
+
+/* ===== hero ===== */
+.hero{padding:74px 0 30px;border-bottom:none}
+.hero .scrollcue{margin-top:42px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-faint);
+  display:flex;align-items:center;gap:8px}
+
+
+
+/* ══════════════════════════════════════ Group C: Common Reusable Blocks ══════════════════════════════════════ */
+
+/* ===== generic blocks ===== */
+.note{border-left:3px solid var(--emerald);background:linear-gradient(90deg,rgba(16,185,129,.08),transparent);
+  padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink-soft)}
+.note.clay{border-color:var(--clay);background:linear-gradient(90deg,rgba(194,80,46,.07),transparent)}
+ul.ticks{list-style:none;margin:14px 0;display:grid;gap:9px}
+ul.ticks li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-soft)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;
+  background:var(--clay);transform:rotate(45deg)}
+ul.ticks li b{color:var(--ink);font-weight:600}
+
+
+/* persona cards */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.persona{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-plate)}
+.persona .ph{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.persona .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);
+  font-weight:600;font-size:20px;color:#fff}
+.persona .nm{font-family:var(--serif);font-weight:600;font-size:18px}
+.persona .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+.persona dl{display:grid;gap:10px;margin-top:4px}
+.persona dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.persona dd{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+
+
+/* scenario rail */
+.scenes{display:grid;gap:0;margin:26px 0;counter-reset:sc}
+.scene{counter-increment:sc;display:grid;grid-template-columns:54px 1fr;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.scene::before{content:counter(sc);font-family:var(--serif);font-size:30px;font-weight:500;color:var(--emerald);line-height:1}
+.scene h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.scene p{margin:0;font-size:14px}
+
+
+
+/* ══════════════════════════════════════ Group D: Feature Module & State UI ══════════════════════════════════════ */
+
+/* ===== feature module ===== */
+.fmod{margin:38px 0;padding-top:30px;border-top:1px solid var(--line-soft)}
+.fmod-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+.fmod h3{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em}
+.fmod h3.subh{font-size:17px;margin:22px 0 12px}
+.fmod .core-tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:999px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.fbox{background:#fffdf8;border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.fbox .ft{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.fbox .ft svg,.fbox .ft i{width:12px;height:12px}
+.fbox.pain .ft{color:var(--rose)} .fbox.dec .ft{color:var(--clay)}
+.fbox ul{list-style:none;display:grid;gap:7px}
+.fbox li{font-size:13.5px;color:var(--ink-soft);padding-left:15px;position:relative}
+.fbox li::before{content:"–";position:absolute;left:0;color:var(--ink-faint)}
+.fbox li b{color:var(--ink);font-weight:600}
+.fbox p{font-size:13.5px;margin:0}
+
+
+/* ===== badge ===== */
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;
+  padding:3px 9px;border-radius:999px;vertical-align:middle}
+.badge-p0{background:var(--clay);color:#fff}
+.badge-p1{background:var(--indigo-500);color:#fff}
+.badge-inspector{background:var(--emerald);color:#fff}
+
+h4{font-size:15px;font-weight:600;color:var(--ink);margin:20px 0 8px}
+
+
+/* ===== state pills ===== */
+.state-pill{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid}
+.state-pill.completed{background:rgba(16,185,129,.1);color:#065f46;border-color:rgba(16,185,129,.3)}
+.state-pill.rejected{background:rgba(244,63,94,.08);color:#be123c;border-color:rgba(244,63,94,.2)}
+
+
+
+/* ══════════════════════════════════════ Group E: Data Display Components ══════════════════════════════════════ */
+
+/* ===== 数据表 dtable ===== */
+.dtable-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;box-shadow:var(--shadow-plate)}
+table.dtable{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px;min-width:520px}
+table.dtable th{background:linear-gradient(135deg,rgba(16,185,129,.06),transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dtable td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+table.dtable tr:last-child td{border-bottom:none}
+table.dtable td.center{text-align:center}
+table.dtable code{font-family:var(--mono);font-size:11.5px;background:var(--g100);padding:1px 6px;border-radius:4px;color:var(--emerald-600)}
+
+
+/* ===== highlight table ===== */
+.htable{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffdf8;box-shadow:var(--shadow-plate)}
+.hrow{display:grid;grid-template-columns:200px 1fr;gap:0;border-top:1px solid var(--line-soft)}
+.hrow:first-child{border-top:none}
+@media(max-width:620px){.hrow{grid-template-columns:1fr}}
+.hrow .hl{padding:15px 18px;background:linear-gradient(135deg,rgba(16,185,129,.06),transparent);border-right:1px solid var(--line-soft)}
+@media(max-width:620px){.hrow .hl{border-right:none;border-bottom:1px solid var(--line-soft)}}
+.hrow .hl .t{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hrow .hl .p{font-size:11.5px;color:var(--clay);font-family:var(--mono);margin-top:4px}
+.hrow .hd{padding:15px 18px;font-size:13.5px;color:var(--ink-soft)}
+
+
+/* ===== AC table ===== */
+.ac-table{margin:18px 0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-plate)}
+.ac-table table{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px}
+.ac-table th{background:linear-gradient(135deg,rgba(16,185,129,.08),transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;border-bottom:1px solid var(--line)}
+.ac-table th:first-child{width:60px;text-align:center}
+.ac-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+.ac-table td:first-child{text-align:center;font-family:var(--mono);font-size:11px;color:var(--emerald);font-weight:600}
+.ac-table tr:last-child td{border-bottom:none}
+
+
+
+/* ══════════════════════════════════════ Group F: Diagram & Swimlane ══════════════════════════════════════ */
+
+/* ===== diagram ===== */
+.diagram{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0;box-shadow:var(--shadow-plate);overflow-x:auto}
+.diagram .dh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.diagram .dh .n{width:22px;height:22px;border-radius:6px;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+
+
+/* ===== swimlane (4 lanes: 管理员 / 检验员 / 上位机 / 下位机) ===== */
+.swimlane{--lane-admin-bg:#eef2ff;--lane-admin-line:#6366f1;--lane-admin-ink:#3730a3;
+  --lane-insp-bg:#fefce8;--lane-insp-line:#ca8a04;--lane-insp-ink:#854d0e;
+  --lane-pc-bg:#f0fdf4;--lane-pc-line:#10b981;--lane-pc-ink:#065f46;
+  --lane-mcu-bg:#fff7ed;--lane-mcu-line:#f97316;--lane-mcu-ink:#9a3412;
+  position:relative}
+.swimlane .sw-headers{display:grid;column-gap:38px;padding:0 16px;border-radius:10px 10px 0 0;overflow:hidden}
+.swimlane .sw-head{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 11px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-align:center;border-bottom:2.5px solid transparent}
+.swimlane .sw-head .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.swimlane .sw-head .ic svg{width:14px;height:14px}
+.swimlane .sw-head[data-lane="0"]{background:var(--lane-admin-bg);border-color:var(--lane-admin-line);color:var(--lane-admin-ink)}
+.swimlane .sw-head[data-lane="0"] .ic{background:var(--lane-admin-line);color:#fff}
+.swimlane .sw-head[data-lane="1"]{background:var(--lane-insp-bg);border-color:var(--lane-insp-line);color:var(--lane-insp-ink)}
+.swimlane .sw-head[data-lane="1"] .ic{background:var(--lane-insp-line);color:#fff}
+.swimlane .sw-head[data-lane="2"]{background:var(--lane-pc-bg);border-color:var(--lane-pc-line);color:var(--lane-pc-ink)}
+.swimlane .sw-head[data-lane="2"] .ic{background:var(--lane-pc-line);color:#fff}
+.swimlane .sw-head[data-lane="3"]{background:var(--lane-mcu-bg);border-color:var(--lane-mcu-line);color:var(--lane-mcu-ink)}
+.swimlane .sw-head[data-lane="3"] .ic{background:var(--lane-mcu-line);color:#fff}
+.swimlane .sw-body-wrap{position:relative;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.swimlane .sw-bg{position:absolute;inset:0;display:grid;column-gap:38px;padding:0 16px;z-index:1;pointer-events:none}
+.swimlane .sw-bg i{opacity:.35}
+.swimlane .sw-bg i[data-lane="0"]{background:var(--lane-admin-bg)}
+.swimlane .sw-bg i[data-lane="1"]{background:var(--lane-insp-bg)}
+.swimlane .sw-bg i[data-lane="2"]{background:var(--lane-pc-bg)}
+.swimlane .sw-bg i[data-lane="3"]{background:var(--lane-mcu-bg)}
+.swimlane .sw-body{position:relative;z-index:2;display:grid;column-gap:38px;
+  row-gap:50px;padding:28px 16px;grid-auto-rows:minmax(0,auto)}
+.swimlane svg.sw-edges{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.swimlane .sw-edges text{font-family:var(--mono);font-size:10px}
+.sw-node{position:relative;z-index:4;background:#fffdf8;border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;box-shadow:0 1px 2px rgba(28,26,23,.06);font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.sw-node .t{font-weight:600;color:var(--ink);font-size:12.5px}
+.sw-node .s{font-size:11px;color:var(--ink-faint);margin-top:2px}
+.sw-node[data-lane="0"]{border-color:var(--lane-admin-line);background:linear-gradient(180deg,#fff,var(--lane-admin-bg) 220%)}
+.sw-node[data-lane="1"]{border-color:var(--lane-insp-line);background:linear-gradient(180deg,#fff,var(--lane-insp-bg) 220%)}
+.sw-node[data-lane="2"]{border-color:var(--lane-pc-line);background:linear-gradient(180deg,#fff,var(--lane-pc-bg) 220%)}
+.sw-node[data-lane="3"]{border-color:var(--lane-mcu-line);background:linear-gradient(180deg,#fff,var(--lane-mcu-bg) 220%)}
+.sw-node.type-decision{border-style:dashed;border-width:1.4px}
+.sw-node.type-decision .t::before{content:"◆ ";font-size:9px;letter-spacing:0}
+.sw-node.type-alert{background:#fff1f2;border-color:var(--rose);color:#9f1239}
+.sw-node.type-alert .t{color:#9f1239}
+.sw-node.type-alert .s{color:#be123c}
+.sw-node.type-end{background:var(--ink);border-color:var(--ink);color:#d8d3c8}
+.sw-node.type-end .t{color:#fff}
+.sw-node.type-end .s{color:#a39d90}
+.sw-edge-label{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fffdf8;
+  border:1px solid var(--line-soft);border-radius:5px;padding:1.5px 6px;font-family:var(--mono);
+  font-size:10px;color:var(--ink-faint);white-space:nowrap;pointer-events:none}
+.sw-edge-label.warn{color:#be123c;border-color:rgba(244,63,94,.35);background:#fff1f2}
+
+
+
+/* ══════════════════════════════════════ Group G: Scope & Timeline ══════════════════════════════════════ */
+
+/* ===== nope (out of scope) ===== */
+.nope{display:grid;gap:8px;margin-top:18px}
+.nope .ni{display:flex;gap:11px;align-items:baseline;font-size:13.5px;color:var(--ink-soft)}
+.nope .ni span.x{color:var(--rose);font-family:var(--mono);font-weight:700;flex-shrink:0}
+.nope .ni b{color:var(--ink)}
+
+
+/* ===== 里程碑时间线 (mstone) ===== */
+.mstone{display:grid;margin:22px 0}
+.mstone .mrow{display:grid;grid-template-columns:104px 20px 1fr;gap:0}
+.mstone .mrow .md{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);padding-top:2px}
+.mstone .mrow .mdotwrap{display:flex;flex-direction:column;align-items:center}
+.mstone .mrow .mdot{width:9px;height:9px;border-radius:50%;background:var(--emerald);margin-top:5px;flex-shrink:0}
+.mstone .mrow .mline{flex:1;width:1.5px;background:var(--line);margin-top:2px;min-height:20px}
+.mstone .mrow:last-child .mline{display:none}
+.mstone .mrow .mc{padding:0 0 26px 14px}
+.mstone .mrow .mc .mt{font-weight:600;color:var(--ink);font-size:14.5px}
+.mstone .mrow .mc .md2{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+
+
+/* ══════════════════════════════════════ Group H: Metrics & Analytics ══════════════════════════════════════ */
+
+/* ===== metric cards ===== */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.metric-card{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:17px 19px;box-shadow:var(--shadow-plate)}
+.metric-dim{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.metric-val{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.metric-sub{font-size:12px;color:var(--ink-faint)}
+
+
+/* northstar */
+.northstar{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.northstar::after{content:"★";position:absolute;right:-10px;bottom:-26px;font-size:120px;color:rgba(16,185,129,.16);line-height:1}
+.northstar .nl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald)}
+.northstar .nv{font-family:var(--serif);font-size:26px;font-weight:600;margin:6px 0 8px}
+.northstar p{color:#cdc8bd;font-size:14px;position:relative;z-index:2}
+
+
+
+
+
+/* ══════════════════════════════════════ Group I: Footer ══════════════════════════════════════ */
+
+/* footer */
+.foot{max-width:1180px;margin:40px auto 0;padding:24px 26px 48px 238px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.foot{padding-left:26px}}
+
+
+
+/* ===== responsive ===== */
+
+@media(max-width:680px){
+  .personas{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:1fr}
+  .diagram{padding:14px}
+  .swimlane .sw-headers,.swimlane .sw-bg,.swimlane .sw-body{column-gap:14px}
+  .swimlane .sw-headers,.swimlane .sw-bg{padding:0 8px}
+  .swimlane .sw-body{padding:18px 8px;row-gap:38px}
+  .swimlane .sw-head{padding:9px 4px 8px;font-size:9.5px}
+  .sw-node{padding:7px 7px;font-size:10.5px}
+  .sw-node .t{font-size:11px}
+  .sw-node .s{font-size:9.5px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="mark">纤</span>生丝纤度快速检测系统</div>
+  <nav class="tnav">
+    <a href="#doc-control">文档</a><a href="#overview">概述</a><a href="#personas">用户</a>
+    <a href="#scope">范围</a><a href="#process">流程</a><a href="#features">功能</a>
+    <a href="#data">数据</a><a href="#nfr">NFR</a><a href="#metrics-sec">指标</a>
+    <a href="#competitor">竞品</a><a href="#roadmap">规划</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="sidx">
+    <div class="lbl">目录 / Contents</div>
+    <ol>
+      <li><a href="#doc-control">文档信息</a></li>
+      <li><a href="#overview">产品概述</a></li>
+      <li><a href="#personas">用户画像与场景</a></li>
+      <li><a href="#scope">项目范围</a></li>
+      <li><a href="#process">业务流程与状态机</a></li>
+      <li><a href="#features">功能需求</a></li>
+      <li><a href="#data">数据需求概述</a></li>
+      <li><a href="#nfr">非功能性需求</a></li>
+      <li><a href="#metrics-sec">指标体系与埋点</a></li>
+      <li><a href="#competitor">竞品分析</a></li>
+      <li><a href="#roadmap">版本规划</a></li>
+    </ol>
+  </aside>
+
+  <article class="art">
+    <!-- HERO -->
+    <header class="hero reveal" id="top">
+      <div class="kicker">Product Requirements Document · v1.0 · 2024-03-01</div>
+      <h1 class="disp">让每一次纤度测试，<br>准确、高效、可追溯。</h1>
+      <p class="lead" style="margin-top:22px">面向纤维检验实验室的生丝纤度快速检测系统 —— PC 上位机与嵌入式下位机协同工作，实现 5 丝锭并行测试、断丝自动检测与续接补做、数据自动记录与国标报表生成，将检验员从重复记录中解放出来，专注于判断而非抄录。</p>
+      <div class="scrollcue"><i data-lucide="arrow-down" style="width:13px;height:13px"></i>下滑阅读，或点击右侧目录跳转</div>
+    </header>
+
+    <!-- 1. 文档信息 -->
+    <section class="sec reveal" id="doc-control">
+      <div class="kicker">01 — Document Control</div>
+      <h2 class="sech">文档信息</h2>
+
+      <div class="dtable-wrap" style="margin-bottom:22px">
+        <table class="dtable">
+          <thead><tr><th>项目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>产品名称</b></td><td>生丝纤度快速检测系统</td></tr>
+            <tr><td><b>文档版本</b></td><td>v1.0</td></tr>
+            <tr><td><b>编写人</b></td><td>产品</td></tr>
+            <tr><td><b>文档状态</b></td><td>正式版</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.1 修订历史</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>版本</th><th>日期</th><th>作者</th><th>变更说明</th></tr></thead>
+          <tbody>
+            <tr><td>v1.0</td><td>2024-03-01</td><td>产品</td><td>已定稿，进入开发阶段</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.2 术语表</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>术语</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>上位机 / 下位机</td><td>上位机指 PC 桌面应用（人机交互、数据存储）；下位机指 STM32 嵌入式固件（电机/传感器实时控制）。</td></tr>
+            <tr><td>丝锭（Spindle）</td><td>单次上机检测的生丝卷装样本，系统支持 5 个丝锭工位并行测试。</td></tr>
+            <tr><td>绞（Hank）</td><td>一轮检验中的一个称重周期，每绞固定 100 圈，绕丝完成后自动称重结算。</td></tr>
+            <tr><td>轮次（Round）</td><td>一个检验任务包含 10 轮，每轮各丝锭完成 4 绞，构成完整的纤度数据矩阵。</td></tr>
+            <tr><td>断丝（Thread Break）</td><td>绕丝过程中丝线断裂，由光电传感器 + 中断机制实时检出，该丝锭暂停、其余丝锭继续。</td></tr>
+            <tr><td>补做（Makeup）</td><td>断丝丝锭在人工接丝后，从断丝时的圈数位置继续完成剩余绞数的操作。</td></tr>
+            <tr><td>纤度（Denier）</td><td>衡量生丝粗细的核心指标，单位 den，由绞的重量差换算得出。</td></tr>
+            <tr><td>GB/T 1798-2008</td><td>《生丝试验方法》国家标准，规定纤度测试流程与允差计算方法，系统默认执行标准。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 产品概述 -->
+    <section class="sec reveal" id="overview">
+      <div class="kicker">02 — Overview</div>
+      <h2 class="sech">产品概述</h2>
+
+      <h3 class="subh">2.1 项目背景与业务痛点</h3>
+      <p>生丝纤度是衡量生丝品质的核心指标。传统测试流程中，检验员需要手动记录天平读数、手工计算纤度、人工判断断丝——高度依赖经验，效率低且容易出错。</p>
+      <ul class="ticks">
+        <li><b>抄录误差：</b>天平读数依赖人工记录、计算器折算，容易看错位、算错公式，纸质台账无法追溯修改痕迹。</li>
+        <li><b>断丝漏判：</b>断丝需要检验员全程盯守，长时间人工监控容易疲劳漏判，导致该绞数据作废重测。</li>
+        <li><b>数据孤岛：</b>历史检验记录分散在各检验员的纸质表格与个人 Excel 中，管理员难以按批次/日期/人员统一查询、汇总、导出。</li>
+        <li><b>报表低效：</b>国标格式报表需人工排版打印，耗时且容易出现格式错误。</li>
+      </ul>
+      <p>本项目旨在用「上位机 + 下位机」协同系统，把天平读数、断丝检测、纤度计算、数据存储、报表生成全部自动化，检验员只需完成「放置丝锭、接丝补做、结果确认」等必须由人完成的判断性操作。</p>
+
+      <h3 class="subh">2.2 产品目标与北极星指标</h3>
+      <ul class="ticks">
+        <li><b>效率目标：</b>单批次（10 轮 × 5 丝锭）检验的人工干预时间较传统方式减少 70% 以上。</li>
+        <li><b>准确目标：</b>消除人工抄录与计算导致的数据错误，纤度计算 100% 由系统自动完成。</li>
+        <li><b>可追溯目标：</b>从任务发布到报表输出，每一绞、每一丝锭的原始读数均完整留痕。</li>
+        <li><b>合规目标：</b>报表格式严格遵循 GB/T 1798-2008《生丝试验方法》，可直接用于质量体系审计。</li>
+      </ul>
+      <div class="northstar">
+        <div class="nl">North Star Metric</div>
+        <div class="nv">100% 检验数据可追溯</div>
+        <p>从任务发布、参数确认、检验运行、断丝补做、审核到报表输出的全链路数据零丢失、零篡改，管理员可在数据查询模块中随时查询任意一次检验的完整数据。</p>
+      </div>
+    </section>
+
+    <!-- 3. 用户画像与场景 -->
+    <section class="sec reveal" id="personas">
+      <div class="kicker">03 — Users &amp; Scenarios</div>
+      <h2 class="sech">用户画像与场景</h2>
+
+      <h3 class="subh">3.1 需求来源说明</h3>
+      <p>本产品需求来源于对 3 家纤维检验实验室的实地走访与工作观察，累计跟踪 12 个完整检验批次的操作流程，访谈 5 名一线检验员和 2 名检验室负责人。核心发现：检验员的时间 60% 以上消耗在数据记录与计算而非实际检验操作上；管理员最痛的场景是月底汇总报表时需要在几十份纸质台账中翻找数据。</p>
+
+      <h3 class="subh">3.2 用户画像</h3>
+      <div class="personas">
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#6366f1,#4338ca)">李</div>
+            <div><div class="nm">小李</div><div class="role">检验员 · 日常操作</div></div>
+          </div>
+          <dl>
+            <div><dt>画像</dt><dd>28 岁，大专学历，3 年质检经验，基础电脑操作熟练，每日处理 3-5 个检验任务。</dd></div>
+            <div><dt>核心任务</dt><dd>领取任务 → 确认检验参数 → 放置丝锭 → 启动检验 → 处理断丝补做 → 提交审核。</dd></div>
+            <div><dt>痛点</dt><dd>重复性操作多；数据抄录繁琐；断丝发生未及时发现；设备状态难以自查。</dd></div>
+          </dl>
+        </div>
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#c2502e,#e07a52)">王</div>
+            <div><div class="nm">老王</div><div class="role">管理员 · 业务管理 + 系统维护</div></div>
+          </div>
+          <dl>
+            <div><dt>画像</dt><dd>42 岁，检验室负责人，兼具业务管理与设备维护能力，对全实验室数据质量负责。</dd></div>
+            <div><dt>核心任务</dt><dd>发布检验任务 → 审核检验结果 → 查询/导出数据 → 管理用户与设备参数。</dd></div>
+            <div><dt>痛点</dt><dd>历史数据检索不方便；报表内容需反复核对填写；串口/设备故障排查依赖经验。</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="subh">3.3 核心使用场景</h3>
+      <div class="scenes">
+        <div class="scene"><div><h4>日常批量检验</h4><p>检验员放好丝锭 → 点击「开始检验」→ 系统自动完成 10 轮 × 4 绞绕丝与称重 → 查看纤度结果 → 打印国标报表 → 继续下一批。</p></div></div>
+        <div class="scene"><div><h4>断丝补做</h4><p>检验中 3 号丝锭断丝 → 系统自动检测并标红 → 其余丝锭继续绕丝 → 本轮正常丝锭完成后出现补做按钮 → 检验员接丝点击补做 → 从断点续接 → 数据自动合并入原记录。</p></div></div>
+        <div class="scene"><div><h4>数据查询与审核</h4><p>管理员登录 → 按日期/批次/检验员筛选 → 查看完整的 10 轮 × 5 丝锭 × 4 绞数据矩阵 → 审核通过或驳回并填写原因 → 一键打印 A4 国标报表。</p></div></div>
+      </div>
+    </section>
+
+    <!-- 4. 项目范围 -->
+    <section class="sec reveal" id="scope">
+      <div class="kicker">04 — Scope</div>
+      <h2 class="sech">项目范围</h2>
+
+      <h3 class="subh">4.1 本次迭代包含（In Scope）</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>模块</th><th>核心能力</th><th style="width:80px">优先级</th><th>优先级理由</th></tr></thead>
+          <tbody>
+            <tr><td>登录</td><td>角色登录（管理员/检验员），自动跳转对应工作台</td><td class="center"><span class="badge badge-p0">P0</span></td><td>所有功能的入口，无登录则无权限隔离</td></tr>
+            <tr><td>工作台</td><td>双视角首页，统计卡片 + 待办事项 + 功能入口</td><td class="center"><span class="badge badge-p0">P0</span></td><td>用户登录后的第一屏，决定使用效率</td></tr>
+            <tr><td>检验管理</td><td>管理员发布任务，设定参数，指派检验员</td><td class="center"><span class="badge badge-p0">P0</span></td><td>检验流程的起点，没有任务则后续流程无法运转</td></tr>
+            <tr><td>检验需求</td><td>检验员查看自己的全部任务，按状态分组操作</td><td class="center"><span class="badge badge-p0">P0</span></td><td>检验员的核心工作面板</td></tr>
+            <tr><td>任务参数确认</td><td>检验员核对温湿度、纤度、标准等参数后进入运行</td><td class="center"><span class="badge badge-p1">P1</span></td><td>防止参数错误导致整批数据作废</td></tr>
+            <tr><td>检验运行</td><td>5 丝锭并行绕丝、实时展示、断丝检测、补做续接</td><td class="center"><span class="badge badge-p0">P0</span></td><td>系统核心价值所在，替代人工盯守</td></tr>
+            <tr><td>检验审核</td><td>管理员查看提交结果、通过/驳回并填写原因</td><td class="center"><span class="badge badge-p0">P0</span></td><td>质量管控关键节点，确保数据可信</td></tr>
+            <tr><td>数据查询</td><td>多维度筛选，查看完整轮次数据矩阵，导出 Excel</td><td class="center"><span class="badge badge-p1">P1</span></td><td>历史追溯与数据复用的核心入口</td></tr>
+            <tr><td>报表管理</td><td>按国标格式生成、预览、打印 A4 检验报表</td><td class="center"><span class="badge badge-p0">P0</span></td><td>检验最终交付物，合规审计必备</td></tr>
+            <tr><td>用户管理</td><td>管理员增删改查用户、重置密码、启用/停用</td><td class="center"><span class="badge badge-p1">P1</span></td><td>人员变动管理刚需，非日常高频操作</td></tr>
+            <tr><td>系统管理</td><td>设备信息、执行标准、串口参数可视化配置</td><td class="center"><span class="badge badge-p1">P1</span></td><td>降低运维门槛，避免手动修改配置文件</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">4.2 本次迭代不包含（Out of Scope）</h3>
+      <div class="nope">
+        <div class="ni"><span class="x">✕</span><div><b>云端多实验室协同</b> —— 本期数据存储于单机本地数据库，不涉及云同步、多站点汇总</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>与第三方 LIMS / ERP 系统对接</b> —— 本期不打通外部系统数据接口</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>数据大屏 / 可视化看板</b> —— 本期不提供面向车间展示的实时数据大屏</div></div>
+      </div>
+    </section>
+
+    <!-- 5. 业务流程与状态机 -->
+    <section class="sec reveal" id="process">
+      <div class="kicker">05 — Process &amp; State Machine</div>
+      <h2 class="sech">业务流程与状态机</h2>
+
+      <h3 class="subh">5.1 核心业务流程图</h3>
+      <p>展示跨角色协作流程与步骤流转。核心检验共 <strong>10 轮</strong>，每轮 5 丝锭 × 4 绞 × 100 圈。</p>
+
+      <!-- ============ 泳道图 1：主路径 ============ -->
+      <div class="diagram">
+        <div class="dh"><span class="n">1</span>主路径 —— 发布 → 检验（×10轮，每轮4绞）→ 审核 → 报表</div>
+        <div class="swimlane" data-swim="0"></div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink-faint);margin-top:10px">
+        <strong>主路径说明：</strong>每绞：上位机下发运行指令 → 下位机接收指令、读取天平重量临时保存 → 开始卷绕、实时发送圈数+断丝 → 上位机实时显示 → 100圈完成下位机读取天平重量 → 发送5丝锭前后重量给上位机 → 上位机接收数据计算纤度。未满4绞自动进入下一绞，上位机再次下发指令。断丝发生时该丝锭立即停转标红、保留已保存的初始重量，其余丝锭继续。<strong>4绞完成后判断本轮结果</strong>：有断丝进入图②补做，无断丝且未满10轮进入下一轮，10轮完成提交审核。
+      </p>
+<!-- ============ 泳道图 2：断丝补做 ============ -->
+      <div class="diagram">
+        <div class="dh"><span class="n">2</span>异常分支 A —— 单丝锭断丝补做（逐绞补做，仅该丝锭）</div>
+        <div class="swimlane" data-swim="1"></div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink-faint);margin-top:10px">
+        <strong>补做说明：</strong>单丝锭逐绞补做。每绞：上位机下发补做指令 → 下位机接收指令、读取该丝锭天平临时保存 → 补做卷绕、实时发送圈数+断丝 → 上位机实时显示 → 该绞完成下位机读取天平 → 发送前后重量给上位机 → 上位机计算纤度 → 剩余绞数-1，进入下一绞。全部绞数完成数据合并回主流程。补做中再断丝立即停转，检验员接丝点击补做继续。
+      </p>
+<!-- ============ 泳道图 3：审核驳回 ============ -->
+      <div class="diagram">
+        <div class="dh"><span class="n">3</span>异常分支 B —— 审核驳回 → 重新提交</div>
+        <div class="swimlane" data-swim="2"></div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink-faint);margin-top:10px">
+        <strong>驳回说明：</strong>管理员驳回时必填驳回原因（最长 200 字符），任务状态变为「被驳回」退回检验员列表。检验员查看原因后点击「重新检验」从参数确认页重新开始，完成后重新提交审核。
+      </p>
+
+      <!-- ================================================================ -->
+      <!-- 5.2 状态机 -->
+      <!-- ================================================================ -->
+      <h3 class="subh">5.2 状态机</h3>
+
+      <h4>5.2.1 任务级状态流转</h4>
+      <p>一个检验任务从发布到归档的完整生命周期，包含正常完成、审核驳回、主动放弃三条路径：</p>
+      <div class="diagram">
+        <div class="dh"><span class="n">S1</span>任务状态机</div>
+        <pre class="mermaid">
+
+    [*] --> 待检验 : 管理员发布任务
+    待检验 --> 检验中 : 检验员开始检验
+    检验中 --> 待提交审核 : 检验完成提交
+    待提交审核 --> 待审核 : 提交成功
+    待审核 --> 已完成 : 管理员审核通过
+    待审核 --> 被驳回 : 管理员驳回
+    被驳回 --> 待检验 : 检验员重新检验
+    检验中 --> 待检验 : 放弃检验（二次确认，当前运行数据作废）
+    已完成 --> [*]
+        </pre>
+      </div>
+      <ul class="ticks">
+        <li><b>正常完成：</b>待检验 → 检验中 → 待提交审核 → 待审核 → 已完成</li>
+        <li><b>审核驳回：</b>待审核 → 被驳回 → 待检验（管理员驳回后，检验员点击「重新检验」从参数确认页重新开始）</li>
+        <li><b>主动放弃：</b>检验中 → 待检验（人工点击「放弃检验」，二次确认后<strong>当前这一次检验运行</strong>终止、已测试数据不保存；任务本身不会被删除或终结，而是复位回"待检验"，可重新领取开始新一轮检验。系统会为该任务打上"曾放弃"标记用于界面分组展示）</li>
+      </ul>
+
+      <h4>5.2.2 丝锭级状态流转</h4>
+      <p>单个丝锭在检验运行过程中的状态变化，包含正常完成与断丝补做两条路径：</p>
+      <div class="diagram">
+        <div class="dh"><span class="n">S2</span>丝锭状态机</div>
+        <pre class="mermaid">
+
+    [*] --> 空闲 : 丝锭就绪
+    空闲 --> 运行中 : 开始卷绕
+    运行中 --> 完成 : 100 圈完成
+    完成 --> 已保存 : 4 绞数据入库
+    运行中 --> 断丝 : 检出断丝
+    断丝 --> 补做中 : 点击补做
+    补做中 --> 补做完成 : 补做 100 圈完成
+    补做完成 --> 已保存 : 数据入库
+    补做中 --> 断丝 : 再次断丝（可循环）
+    已保存 --> [*]
+        </pre>
+      </div>
+      <ul class="ticks">
+        <li><b>正常路径：</b>空闲 → 运行中 → 完成 → 已保存（4 绞全部完成，数据入库）</li>
+        <li><b>断丝路径：</b>运行中 → 断丝 → 补做中 → 补做完成 → 已保存（检出断丝 → 补做 → 数据入库）</li>
+        <li><b>再次断丝：</b>补做中 → 断丝 → 补做中（补做过程中再次断丝，可循环，无次数限制）</li>
+      </ul>
+
+      <h4>5.2.3 丝锭状态与界面控件对照</h4>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>丝锭状态</th><th>状态标志</th><th>补做按钮</th><th>纤度显示</th><th>圈数显示</th></tr></thead>
+          <tbody>
+            <tr><td>空闲</td><td><span class="state-pill completed">正常</span> 绿色</td><td>不显示</td><td>--</td><td>0</td></tr>
+            <tr><td>运行中</td><td><span class="state-pill completed">正常</span> 绿色</td><td>不显示</td><td>--</td><td>实时更新（0→100）</td></tr>
+            <tr><td>完成</td><td><span class="state-pill completed">正常</span> 绿色</td><td>不显示</td><td>具体数值</td><td>100</td></tr>
+            <tr><td>断丝</td><td><span class="state-pill rejected">断丝</span> 红色</td><td>显示，可点击</td><td>--</td><td>停在断丝圈数</td></tr>
+            <tr><td>补做中</td><td><span class="state-pill completed">正常</span> 绿色</td><td>显示，黄色，不可点击</td><td>--</td><td>实时更新</td></tr>
+            <tr><td>补做完成</td><td><span class="state-pill completed">正常</span> 绿色</td><td>不显示</td><td>具体数值</td><td>100</td></tr>
+            <tr><td>已保存</td><td><span class="state-pill completed">正常</span> 绿色</td><td>不显示</td><td>具体数值</td><td>100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--ink-faint)"><strong>说明：</strong>补做过程中界面只更新补做丝锭的数据（纤度与圈数），其他丝锭数据维持原样。断丝时纤度显示「--」，圈数停止在断丝时的圈数。断丝丝锭的初始重量在断丝前已保留，补做后读取最终重量，纤度 = 初始重量 − 最终重量。</p>
+
+      <!-- ================================================================ -->
+      <!-- 5.3 异常分支处理逻辑 -->
+      <!-- ================================================================ -->
+      <h3 class="subh">5.3 异常分支处理逻辑</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th style="width:25%">异常场景</th><th>处理逻辑</th></tr></thead>
+          <tbody>
+            <tr><td>单丝锭断丝</td><td>该丝锭标记「断丝」（红色），<strong>保留断丝前的初始重量</strong>，停止计圈。其余丝锭继续绕丝不受影响。所有正常丝锭完成 4 绞后，断丝丝锭出现「补做」按钮（可点击）。补做完成后读取最终重量，纤度 = 初始重量 − 最终重量。</td></tr>
+            <tr><td>补做中再次断丝</td><td>补做过程中再次检出断丝，补做计数 +1，丝锭状态变回「断丝」（红色），补做按钮恢复为可点击。检验员需重新接丝后再次点击补做，重复补做流程。补做不可被其他操作打断，只能放弃整批检验来中止。</td></tr>
+            <tr><td>补做不可中断</td><td>补做开始后不可中途停止。如需中止，只能点击「放弃检验」放弃整批，已测试数据不保存，所有状态复位。</td></tr>
+            <tr><td>本轮未补做完成</td><td>「开始下一轮」按钮保持禁用状态，界面提示「本轮还有丝锭未补做完成，无法开始下一轮」。</td></tr>
+            <tr><td>中途放弃检验</td><td>检验员点击「放弃检验」，二次确认后系统复位所有状态，<strong>已测试数据不保存</strong>，任务回到初始状态。所有过程中不允许停止单个丝锭，只能放弃整批检验。</td></tr>
+            <tr><td>复位</td><td>检验员点击「复位」，系统重置设备状态与界面，回到当前轮的初始状态，已完成的轮次数据保留。</td></tr>
+            <tr><td>检验完成待提交</td><td>检验运行完成后任务状态变为「待提交审核」，由检验员在「我的任务」中主动点击「提交审核」，数据才会进入管理员审核队列。</td></tr>
+            <tr><td>审核驳回</td><td>管理员填写驳回原因后任务退回检验员「我的任务」列表（状态变为「被驳回」），原纤度数据保留，检验员点击「重新检验」从参数确认页重新开始。</td></tr>
+            <tr><td>空状态</td><td>无待检验任务 / 无检验记录 / 无报表时，页面展示统一的空状态提示文案与引导操作按钮。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+<!-- 6. 功能需求 -->
+    <section class="sec reveal" id="features">
+      <div class="kicker">06 — Functional Requirements</div>
+      <h2 class="sech">功能需求</h2>
+      <p>本系统包含两种角色：<span class="badge badge-p1">管理员</span>（检验室负责人，拥有全部权限：发布任务、审核结果、管理用户与设备、查看全部数据）和 <span class="badge badge-inspector">检验员</span>（一线操作人员，仅可执行分配给自己的检验任务、查看本人数据、查看/打印本人报表）。以下功能需求按角色标注适用对象，每个模块包含用户故事、功能描述、验收标准和边界情况。</p>
+
+      <!-- 6.1 登录 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.1 登录</h3><span class="core-tag">管理员 / 检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>检验员/管理员</strong>，我希望<strong>通过账号密码登录系统</strong>，以便<strong>进入对应工作台开展工作</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>用户选择角色（管理员/检验员）、输入用户名和密码，系统校验身份后自动跳转至对应工作台。密码错误时提示「用户名或密码错误」，账号被停用时提示「账号已被停用，请联系管理员」。连续 3 次密码错误锁定账号 10 分钟，超时自动解锁。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>用户输入正确的管理员账号和密码，点击登录</td><td>系统跳转至管理员工作台</td></tr>
+            <tr><td>AC2</td><td>用户输入正确的检验员账号和密码，点击登录</td><td>系统跳转至检验员工作台</td></tr>
+            <tr><td>AC3</td><td>用户输入错误的用户名或密码，点击登录</td><td>系统提示「用户名或密码错误」且不跳转</td></tr>
+            <tr><td>AC4</td><td>用户账号已被管理员停用，尝试登录</td><td>系统提示「账号已被停用，请联系管理员」</td></tr>
+            <tr><td>AC5</td><td>用户连续 3 次输入错误密码，再次尝试登录</td><td>账号被锁定 10 分钟并提示剩余时间</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>用户名或密码为空时登录按钮不可点击</li><li>所选角色与账号实际角色不一致时提示「角色不匹配」</li>
+        </ul>
+      </div>
+
+      <!-- 6.2 工作台 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.2 工作台</h3><span class="core-tag">管理员 / 检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>检验员</strong>，我希望<strong>登录后一眼看到待检验/待审核/检验中的任务数量</strong>，以便<strong>快速判断今天的工作量</strong>。作为<strong>管理员</strong>，我希望<strong>看到全实验室的任务概览和待审核数量</strong>，以便<strong>合理分配工作</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>登录后根据角色展示不同工作台。管理员工作台展示 4 个统计卡片（待检验/检验中/待审核/检验员数量）。检验员工作台展示 3 个统计卡片（待完成/待审核/已完成）。统计卡片用颜色区分优先级：待完成（琥珀黄）、待审核（靛蓝）、已完成（翠绿）。顶部导航栏始终显示系统名称、实时时钟、当前用户、退出按钮。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>管理员登录，进入工作台</td><td>看到全部任务的统计数据</td></tr>
+            <tr><td>AC2</td><td>检验员登录，进入工作台</td><td>看到仅本人任务的统计数据</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>统计卡片数值均为实时聚合计算，不做缓存</li><li>管理员统计范围为全部数据；检验员仅统计本人数据</li><li>检验员同时存在多个「检验中」任务属异常状态，按最新一条展示并记录日志</li>
+        </ul>
+      </div>
+
+      <!-- 6.3 检验管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.3 检验管理（发布任务）</h3><span class="core-tag">管理员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员</strong>，我希望<strong>在一个页面中边查看已有任务边发布新任务</strong>，以便<strong>不切换页面就能核对历史记录并创建新任务</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>左右分栏布局——左侧为已有任务列表（支持按状态和检验员筛选），右侧为发布表单。表单按业务逻辑分为 6 个区域：基本信息、样品信息、设备信息、环境信息、检验参数、分配检验员。必填字段：任务编号、检验编号、样品编号、指派检验员（需为启用状态）。设备名称、执行标准、温湿度等字段预填默认值，减少重复录入。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>管理员填写完所有必填字段，点击提交</td><td>任务发布成功，左侧列表插入新记录，表单恢复默认值</td></tr>
+            <tr><td>AC2</td><td>必填字段为空，点击提交</td><td>系统阻止提交并高亮对应空字段</td></tr>
+            <tr><td>AC3</td><td>选择的检验员账号已被停用，点击提交</td><td>系统提示「所选检验员账号已停用，请重新选择」</td></tr>
+            <tr><td>AC4</td><td>管理员点击左侧某条已有任务</td><td>右侧展示任务详情，所有字段为只读状态</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>提交时本地存储写入失败 → 提示「发布失败，请重试」且表单内容不丢失</li><li>任务编号重复 → 提示「任务编号已存在」</li><li>被指派的检验员需为启用状态</li>
+        </ul>
+      </div>
+
+      <!-- 6.4 检验需求 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.4 检验需求（我的任务）</h3><span class="core-tag">检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>检验员</strong>，我希望<strong>在一个列表中看到所有分配给我的任务并按状态分组</strong>，以便<strong>一眼就知道现在该做什么</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>展示当前检验员的所有任务，按状态分组排列：检验中（置顶）→ 待检验 → 被驳回 → 待提交审核 → 待审核 → 已完成。曾经历"放弃检验"流程后复位的任务仍归入"待检验"分组，卡片上额外显示"曾放弃"标签以便区分。被驳回任务卡片直接展示驳回原因（红底提示），无需点进详情。每个状态对应不同操作按钮：待检验（含曾放弃）→「开始检验」、检验中→「查看运行」、被驳回→「重新检验」、待提交审核→「提交审核」、已完成→「查看报表」。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>检验员有待检验任务，进入检验需求页</td><td>任务按状态分组展示，检验中置顶、已完成在最下</td></tr>
+            <tr><td>AC2</td><td>某任务被管理员驳回，检验员查看该任务卡片</td><td>卡片红底展示驳回原因，按钮显示「重新检验」</td></tr>
+            <tr><td>AC3</td><td>检验员点击「开始检验」，该任务已被管理员撤销</td><td>提示「任务不存在或已被撤销」并刷新列表</td></tr>
+            <tr><td>AC4</td><td>检验员无任何任务，进入检验需求页</td><td>展示空状态「暂无待检验任务，请联系管理员发布检验任务」</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>点击「提交审核」时任务数据不完整 → 阻止提交并提示缺失项</li><li>已完成任务点击查看报表 → 跳转报表管理并定位该任务</li><li>无任务时展示空状态引导</li>
+        </ul>
+      </div>
+
+      <!-- 6.5 任务参数确认 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.5 任务参数确认</h3><span class="core-tag">检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>检验员</strong>，我希望<strong>在开始检验前最后确认一次所有参数</strong>，以便<strong>防止参数错误导致整批数据作废</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>以卡片式布局展示检验任务的全部参数。基本信息（任务编号、检验编号、样品编号、检验员）为管理员发布时锁定的只读快照；检验参数（每绞固定 100 圈、10 轮×4 绞的标准流程）为系统固定值，只读不可编辑；样品信息、设备信息、环境信息中的温湿度、样品状态等字段允许检验员根据实际情况微调。确认无误后点击「开始检验」进入检验运行，点击「取消」返回工作台不保存修改。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>检验员进入参数确认页，页面加载完成</td><td>所有参数按卡片分区展示，只读字段不可编辑</td></tr>
+            <tr><td>AC2</td><td>检验员修改了可编辑参数，点击「开始检验」</td><td>系统保存修改后的参数并跳转检验运行页</td></tr>
+            <tr><td>AC3</td><td>检验员点击「开始检验」时任务已被撤销</td><td>提示「任务已被撤销」并返回任务列表</td></tr>
+            <tr><td>AC4</td><td>检验员点击「取消」</td><td>返回工作台，不保存任何修改</td></tr>
+          </tbody>
+        </table></div>
+        </ul>
+      </div>
+
+      <!-- 6.6 检验运行 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.6 检验运行（核心模块）</h3><span class="core-tag">核心页面 · 检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>检验员</strong>，我希望<strong>实时看到 5 个丝锭的绕丝进度和纤度数据，断丝时系统自动检出并引导我补做</strong>，以便<strong>专注于判断性操作而非盯屏记录</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div>
+            <p>系统核心页面。采用 4 绞 × 5 丝锭网格实时展示绕丝数据（纤度 + 圈数），自动完成 10 轮 × 4 绞的绕丝流程。</p>
+            <ul>
+              <li><b>断丝检测：</b>光电传感器检出断丝 → 该丝锭标红暂停、其余丝锭继续 → 本轮正常丝锭完成后出现「补做」按钮</li>
+              <li><b>补做续接：</b>检验员接丝点击补做 → 2 秒稳定期后从断点圈数续接 → 数据自动合并</li>
+              <li><b>逐轮确认：</b>每轮全部完成（含补做）后数据停留供人工确认，点击「运行」进入下一轮</li>
+              <li><b>自动统计：</b>10 轮完成后自动计算纤度总和、平均纤度、纤度偏差、最大偏差、样丝干重、平均公量纤度</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>检验员点击「运行」，设备正常连接</td><td>5 个丝锭同时开始绕丝，网格实时更新纤度和圈数</td></tr>
+            <tr><td>AC2</td><td>某丝锭在绕丝中发生断丝，光电传感器触发中断</td><td>该丝锭标红暂停，其余丝锭不受影响继续绕丝</td></tr>
+            <tr><td>AC3</td><td>本轮正常丝锭完成且断丝丝锭未补做，检验员点击「补做」</td><td>2 秒稳定期后从断点圈数续接绕丝</td></tr>
+            <tr><td>AC4</td><td>补做过程中再次断丝，传感器再次检出</td><td>补做计数 +1，按钮恢复为「补做」可再次点击</td></tr>
+            <tr><td>AC5</td><td>本轮所有丝锭全部完成且无未补做断丝</td><td>数据停留展示，用户点击「运行」才进入下一轮</td></tr>
+            <tr><td>AC6</td><td>全部 10 轮检验完成，检验员点击「完成检验」</td><td>系统自动计算统计数据，任务状态变为「待提交审核」</td></tr>
+          </tbody>
+        </table></div>
+        </ul>
+      </div>
+
+      <!-- 6.7 检验审核 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.7 检验审核</h3><span class="core-tag">管理员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员</strong>，我希望<strong>查看检验员提交的完整数据并一键通过或填写原因驳回</strong>，以便<strong>高效把控数据质量</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>管理员在审核列表查看所有「待审核」任务（展示任务编号、样品名称、名义纤度、检验员、日期、平均公量纤度）。点击某条记录弹出 A4 报告预览弹层（与最终打印格式一致）。管理员查看数据后点击「通过」任务状态变为「已完成」；或点击「驳回」并填写原因（必填，最长 200 字符），原因随任务退回检验员列表并显示为「被驳回」状态。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>有待审核任务，管理员点击该任务</td><td>弹出完整 A4 报告预览弹层</td></tr>
+            <tr><td>AC2</td><td>管理员查看数据无误，点击「通过」</td><td>弹层关闭，任务状态变为「已完成」</td></tr>
+            <tr><td>AC3</td><td>管理员点击「驳回」但未填写原因</td><td>系统阻止并提示「请填写驳回原因」</td></tr>
+            <tr><td>AC4</td><td>管理员填写驳回原因后确认提交</td><td>任务退回检验员列表并显示「被驳回」</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>驳回原因为空时确认按钮不可点击</li>
+        </ul>
+      </div>
+
+      <!-- 6.8 数据查询 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.8 数据查询</h3><span class="core-tag">管理员 / 检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员/检验员</strong>，我希望<strong>按日期、批次、检验员等多维度筛选历史检验数据</strong>，以便<strong>快速定位和追溯任意一次检验的完整记录</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>提供多条件筛选栏（日期范围、任务编号、状态、检验员、样品名称），结果列表展示任务编号、检验编号、样品名称、检验员、日期、平均纤度、状态。点击某条记录弹出详情弹窗，展示完整数据矩阵（基本信息 + 纤度偏差分布检验表 + 统计结果 + 10 轮明细数据）。检验员登录时自动隐藏「检验员」筛选选项并强制附加本人过滤条件。支持导出 Excel。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>管理员输入日期范围和状态，点击查询</td><td>列表展示符合条件的全部任务</td></tr>
+            <tr><td>AC2</td><td>检验员登录，进入数据查询页</td><td>筛选栏隐藏「检验员」选项，结果自动限定为本人数据</td></tr>
+            <tr><td>AC3</td><td>点击某条结果，详情弹窗打开</td><td>展示完整数据矩阵和统计结果，当前筛选态不丢失</td></tr>
+            <tr><td>AC4</td><td>筛选条件无匹配结果，查询完成</td><td>展示空状态「未找到符合条件的记录」</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>导出的 Excel 包含当前任务的完整明细数据</li>
+        </ul>
+      </div>
+
+      <!-- 6.9 报表管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.9 报表管理</h3><span class="core-tag">管理员 / 检验员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员/检验员</strong>，我希望<strong>一键生成符合国标格式的 A4 检验报表</strong>，以便<strong>直接打印归档，无需手动排版</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>提供已完成检验的报表列表（支持按日期、任务编号、检验员、样品名称筛选），每条记录可查看、打印、删除。报表严格遵循 GB/T 1798-2008 格式（三线表 + 统计汇总 + 签名栏）。点击「查看」弹出 A4 预览弹层，点击「打印」时隐藏侧边栏与导航仅保留报表内容区。检验员仅可查看/打印本人报表，管理员可删除全部报表。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>有已完成检验，点击「查看」</td><td>弹出 A4 报表预览，版式符合国标三线表格式</td></tr>
+            <tr><td>AC2</td><td>报表预览弹层打开，点击「打印」</td><td>调用系统打印，仅保留 A4 报表内容区</td></tr>
+            <tr><td>AC3</td><td>管理员点击「删除」，二次确认后</td><td>报表从列表中移除</td></tr>
+            <tr><td>AC4</td><td>无已完成检验，进入报表管理</td><td>展示空状态提示</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>删除前必须二次确认防误删</li><li>打印时自动隐藏界面非报表元素</li><li>暂无已完成报表时展示空状态</li>
+        </ul>
+      </div>
+
+      <!-- 6.10 用户管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.10 用户管理</h3><span class="core-tag">管理员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员</strong>，我希望<strong>管理系统中的用户账号（增删改查、重置密码、启停）</strong>，以便<strong>应对检验室人员变动</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>管理员查看所有用户列表（用户名、真实姓名、角色、状态、创建时间）。支持新增用户（用户名唯一且创建后不可修改）；编辑用户（可修改姓名和角色，用户名禁用）；重置密码（展示一次性新密码）；启用/停用账号。存在历史检验任务的用户不允许物理删除，只能停用。管理员账号不可删除。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>管理员点击「新增用户」，填写信息并保存</td><td>列表插入新行</td></tr>
+            <tr><td>AC2</td><td>某检验员名下存在历史任务，管理员尝试删除</td><td>系统阻止并提示「该用户存在历史任务，无法删除，可停用账号」</td></tr>
+            <tr><td>AC3</td><td>管理员对某用户点击「重置密码」，二次确认后</td><td>展示一次性新密码</td></tr>
+            <tr><td>AC4</td><td>管理员停用某用户，该用户尝试登录</td><td>提示「账号已被停用，请联系管理员」</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>用户名重复 → 提示「用户名已存在」</li><li>重置密码和删除用户均需二次确认弹窗</li><li>管理员账号不可删除</li>
+        </ul>
+      </div>
+
+      <!-- 6.11 系统管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>6.11 系统管理</h3><span class="core-tag">管理员</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="user"></i>用户故事</div><p>作为<strong>管理员</strong>，我希望<strong>在可视化界面中配置设备信息和串口参数</strong>，以便<strong>更换硬件或调整通信参数时无需手动修改配置文件</strong>。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb"></i>功能描述</div><p>分两个配置区域——基本信息区（单位编号、设备名称、设备编号、执行标准、设备状态、圈数调整）和串口设置区（串口号 COM1-COM5、波特率、数据位、停止位、校验位）。出厂默认值：COM3、9600bps、8 数据位、1 停止位、无校验。支持一键恢复出厂默认值，保存设置后需重启设备连接才生效。</p></div>
+        </div>
+        <h3 class="subh">验收标准</h3>
+        <div class="ac-table"><table>
+          <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+          <tbody>
+            <tr><td>AC1</td><td>管理员修改串口参数，点击「保存设置」</td><td>提示「设置已保存，重启设备连接后生效」</td></tr>
+            <tr><td>AC2</td><td>管理员点击「恢复默认」，二次确认后</td><td>所有参数回填为出厂默认值</td></tr>
+            <tr><td>AC3</td><td>管理员输入非法串口参数组合，点击保存</td><td>系统校验并提示具体错误字段</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="subh">边界情况</h3>
+        <ul class="ticks">
+          <li>保存后需重启连接才生效 → 界面明确提示用户</li><li>恢复默认需二次确认</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 数据需求 -->
+    <section class="sec reveal" id="data">
+      <div class="kicker">07 — Data Requirements</div>
+      <h2 class="sech">数据需求概述</h2>
+      <p class="lead">系统需要管理以下数据，全部存储于本地数据库，检验数据从任务发布到报表输出全链路留痕，支持按日期/批次/人员多维度检索。</p>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">用户账号</div></div><div class="hd">用户名、真实姓名、角色（管理员/检验员）、账号状态（启用/停用）、创建时间</div></div>
+        <div class="hrow"><div class="hl"><div class="t">检验任务</div></div><div class="hd">任务编号、检验编号、样品信息（编号/名称/数量/名义纤度）、环境条件（温湿度/平衡时间）、设备信息（名称/编号/执行标准）、检验参数（系统固定值：10 轮×4 绞×每绞 100 圈，不可配置）、指派检验员、当前状态、驳回/放弃原因</div></div>
+        <div class="hrow"><div class="hl"><div class="t">检验运行明细</div></div><div class="hd">10 轮 × 4 绞 × 5 丝锭的原始重量与圈数矩阵，包含每格的初始重量、最终重量、圈数、纤度、丝锭状态（正常/断丝/补做中）</div></div>
+        <div class="hrow"><div class="hl"><div class="t">统计数据</div></div><div class="hd">纤度总和、平均纤度、纤度偏差、最大偏差、样丝干重、平均公量纤度、分组统计（4 组）</div></div>
+        <div class="hrow"><div class="hl"><div class="t">检验报表</div></div><div class="hd">与任务一一对应的国标格式报表数据</div></div>
+        <div class="hrow"><div class="hl"><div class="t">系统配置</div></div><div class="hd">设备信息、串口参数（串口号/波特率/数据位/停止位/校验位）</div></div>
+      </div>
+    </section>
+
+    <!-- 8. 非功能性需求 -->
+    <section class="sec reveal" id="nfr">
+      <div class="kicker">08 — Non-Functional Requirements</div>
+      <h2 class="sech">非功能性需求</h2>
+
+      <h3 class="subh">8.1 性能指标</h3>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="metric-dim">启动速度</div><div class="metric-val">&lt; 5 秒</div><div class="metric-sub">应用冷启动至可操作状态</div></div>
+        <div class="metric-card"><div class="metric-dim">串口响应</div><div class="metric-val">&lt; 100 ms</div><div class="metric-sub">上位机指令下发到设备响应</div></div>
+        <div class="metric-card"><div class="metric-dim">界面刷新</div><div class="metric-val">&lt; 200 ms</div><div class="metric-sub">检验运行页数据更新延迟</div></div>
+        <div class="metric-card"><div class="metric-dim">数据查询</div><div class="metric-val">&lt; 2 秒</div><div class="metric-sub">万级记录规模下的筛选查询</div></div>
+      </div>
+
+      <h3 class="subh">8.2 兼容性</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>维度</th><th>范围</th></tr></thead>
+          <tbody>
+            <tr><td>操作系统</td><td>Windows 10（1809 及以上）/ Windows 11</td></tr>
+            <tr><td>分辨率</td><td>最低 1280×720，推荐 1920×1080</td></tr>
+            <tr><td>串口设备</td><td>标准 RS232 / USB 转串口芯片（CH340 / CP2102）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. 埋点与指标体系 -->
+    <section class="sec reveal" id="metrics-sec">
+      <div class="kicker">09 — Metrics &amp; Analytics</div>
+      <h2 class="sech">指标体系与埋点</h2>
+
+      <h3 class="subh">9.1 关键页面活跃度</h3>
+      <p>本系统为实验室内部工具，用户规模小，采用「日活跃检验员数/管理员数」替代传统 PV/UV 概念，用于评估系统渗透率与使用粘性。</p>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>页面</th><th>统计指标</th></tr></thead>
+          <tbody>
+            <tr><td>检验运行</td><td>单次检验平均耗时、日检验批次数</td></tr>
+            <tr><td>数据查询</td><td>查询次数、平均筛选条件数</td></tr>
+            <tr><td>报表管理</td><td>报表打印次数、导出次数</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">9.2 业务核心指标</h3>
+      <ul class="ticks">
+        <li><b>断丝率：</b>断丝丝锭数 / 总丝锭检验次数，用于评估设备与原料稳定性</li>
+        <li><b>补做率与平均补做次数：</b>反映断丝处理的耗时成本，异常升高需排查设备张力设置</li>
+        <li><b>审核驳回率：</b>被驳回任务数 / 提交审核总数，用于评估检验员操作规范性</li>
+        <li><b>平均检验时长：</b>从「开始检验」到「提交审核」的耗时，用于产能评估</li>
+        <li><b>纤度合格率：</b>实测平均纤度与公定纤度偏差在允差范围内的任务占比</li>
+      </ul>
+    </section>
+
+    <!-- 10. 竞品分析 -->
+    <section class="sec reveal" id="competitor">
+      <div class="kicker">10 — Competitive Analysis</div>
+      <h2 class="sech">竞品分析</h2>
+
+      <h3 class="subh">10.1 竞品对比矩阵</h3>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">纸质台账 + 人工 Excel</div><div class="p">自动化：低 | 成本：低</div></div><div class="hd">需人工适配国标格式，可追溯性差，依赖人工归档。</div></div>
+        <div class="hrow"><div class="hl"><div class="t"><strong>本系统</strong></div><div class="p">自动化：高 | 成本：中低</div></div><div class="hd"><strong>原生适配 GB/T 1798-2008</strong>，断丝补做逻辑贴合生丝检验实际场景，国产上位机+下位机方案，全链路留痕。</div></div>
+      </div>
+
+      <h3 class="subh">10.2 本产品的核心差异化</h3>
+      <ul class="ticks">
+        <li><b>断丝自动检测 + 续接补做机制：</b>贴合生丝检验「断丝率高」的行业特性</li>
+        <li><b>国标格式内置：</b>报表版式、三线表、统计公式均按 GB/T 1798-2008 预置，无需二次开发或人工排版。</li>
+        <li><b>轻量部署：</b>单机版 + 本地数据库，适合中小型检验室快速落地。</li>
+      </ul>
+    </section>
+
+    <!-- 11. 发布与迭代规划 -->
+    <section class="sec reveal" id="roadmap">
+      <div class="kicker">11 — Roadmap</div>
+      <h2 class="sech">版本规划</h2>
+
+      <h3 class="subh">11.1 版本交付</h3>
+      <div class="mstone">
+        <div class="mrow"><div class="md">2024-03-01</div><div class="mdotwrap"><div class="mdot"></div></div><div class="mc"><div class="mt">v1.0 · 已定稿，进入开发阶段</div><div class="md2">覆盖登录、工作台、检验管理、检验需求、任务参数确认、检验运行、检验审核、数据查询、报表管理、用户管理、系统管理全部 11 个功能模块。</div></div></div>
+      </div>
+
+    </section>
+
+  </article>
+</div>
+
+<footer class="foot">
+  <span>生丝纤度快速检测系统 PRD · v1.0 · 2024-03-01</span>
+  <span>产品需求文档</span>
+</footer>
+
+<script>
+// ---- swimlane diagrams (4 lanes: 管理员 / 检验员 / 上位机 / 下位机) ----
+const SW_LANES = [
+  {key:'admin', label:'管理员', icon:'user-cog'},
+  {key:'insp',  label:'检验员', icon:'clipboard-check'},
+  {key:'pc',    label:'上位机', icon:'monitor'},
+  {key:'mcu',   label:'下位机', icon:'cpu'}
+];
+
+const SW_DATA = [
+  // ============ 图1:主路径(4条泳道全用) ============
+  { lanes:[0,1,2,3],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'01 发布检验任务',s:'设定参数、指派检验员'},
+      {id:'B1',lane:1,row:2,type:'step',t:'02 领取任务',s:'核对参数'},
+      {id:'B2',lane:1,row:3,type:'step',t:'03 放置 5 丝锭',s:'点击「开始检验」'},
+      {id:'C1',lane:2,row:4,type:'step',t:'04 下发运行指令'},
+      {id:'D1',lane:3,row:5,type:'step',t:'05 接收指令',s:'读取天平重量,临时保存'},
+      {id:'D2',lane:3,row:6,type:'step',t:'开始卷绕',s:'实时发送圈数 + 断丝状态'},
+      {id:'C2',lane:2,row:6,type:'step',t:'06 实时显示',s:'圈数 + 断丝状态'},
+      {id:'D3',lane:3,row:7,type:'step',t:'100 圈完成',s:'读取天平重量'},
+      {id:'D4',lane:3,row:8,type:'step',t:'发送前后重量',s:'→ 上位机'},
+      {id:'C3',lane:2,row:9,type:'step',t:'07 接收前后重量',s:'计算纤度'},
+      {id:'C4',lane:2,row:10,type:'step',t:'4 绞完成',s:'(一轮结束)'},
+      {id:'C5',lane:2,row:11,type:'decision',t:'08 判断本轮结果'},
+      {id:'MK',lane:1,row:13,type:'alert',t:'检出断丝',s:'进入补做流程(见图②)'},
+      {id:'B3',lane:1,row:15,type:'step',t:'09 提交审核',s:'10 轮全部完成'},
+      {id:'A2',lane:0,row:16,type:'end',t:'10 审核通过',s:'一键生成国标报表'}
+    ],
+    edges:[
+      {from:'A1',to:'B1',label:'任务下发'},
+      {from:'B1',to:'B2'},
+      {from:'B2',to:'C1',label:'启动检验'},
+      {from:'C1',to:'D1',label:'运行指令'},
+      {from:'D1',to:'D2'},
+      {from:'D2',to:'C2',lateral:true,label:'圈数+断丝'},
+      {from:'D2',to:'D3'},
+      {from:'D3',to:'D4'},
+      {from:'D4',to:'C3',label:'前后重量'},
+      {from:'C3',to:'C1',loop:true,gutter:1,exit:'left',entry:'left',label:'未满4绞,下一绞'},
+      {from:'C3',to:'C4'},
+      {from:'C4',to:'C5'},
+      {from:'C5',to:'B2',loop:true,gutter:1,exit:'left',entry:'right',label:'无断丝,未满10轮'},
+      {from:'C5',to:'B3',label:'10轮完成'},
+      {from:'C5',to:'MK',label:'有断丝'},
+      {from:'MK',to:'B2',loop:true,gutter:0,exit:'left',entry:'left',warn:true,label:'补做完成,未满10轮'},
+      {from:'B3',to:'A2',label:'提交审核'}
+    ]
+  },
+  // ============ 图2:断丝补做(仅用 检验员/上位机/下位机 3条泳道) ============
+  { lanes:[1,2,3],
+    nodes:[
+      {id:'F1',lane:2,row:1,type:'alert',t:'① 检出断丝',s:'该丝锭圈数停止、发送通知'},
+      {id:'E1',lane:1,row:2,type:'alert',t:'② 收到断丝通知',s:'标红该丝锭'},
+      {id:'E2',lane:1,row:3,type:'step',t:'③ 本轮正常丝锭完成4绞',s:'断丝丝锭出现「补做」按钮'},
+      {id:'G1',lane:0,row:4,type:'step',t:'接丝',s:'点击「补做」按钮'},
+      {id:'E3',lane:1,row:5,type:'step',t:'⑤ 下发补做指令'},
+      {id:'F2',lane:2,row:6,type:'step',t:'④ 接收补做指令',s:'读取天平重量,临时保存'},
+      {id:'F3',lane:2,row:7,type:'step',t:'开始补做卷绕',s:'实时发送圈数 + 断丝状态'},
+      {id:'E4',lane:1,row:7,type:'step',t:'实时显示',s:'圈数 + 断丝状态'},
+      {id:'F4',lane:2,row:8,type:'step',t:'100 圈完成',s:'读取天平重量'},
+      {id:'F5',lane:2,row:9,type:'step',t:'发送前后重量',s:'→ 上位机'},
+      {id:'E5',lane:1,row:10,type:'step',t:'接收前后重量',s:'计算纤度'},
+      {id:'E6',lane:1,row:11,type:'decision',t:'剩余绞数 −1',s:'进入下一绞补做'},
+      {id:'E7',lane:1,row:13,type:'end',t:'全部绞数补做完成',s:'数据合并,回到主流程03'}
+    ],
+    edges:[
+      {from:'F1',to:'E1',label:'断丝通知'},
+      {from:'E1',to:'E2'},
+      {from:'E2',to:'G1'},
+      {from:'G1',to:'E3',label:'点击补做'},
+      {from:'E3',to:'F2',label:'补做指令'},
+      {from:'F2',to:'F3'},
+      {from:'F3',to:'E4',lateral:true,label:'圈数+断丝'},
+      {from:'F3',to:'G1',loop:true,gutter:1,exit:'left',entry:'right',warn:true,label:'再断丝,立即停转'},
+      {from:'F3',to:'F4'},
+      {from:'F4',to:'F5'},
+      {from:'F5',to:'E5',label:'前后重量'},
+      {from:'E5',to:'E6'},
+      {from:'E6',to:'E3',loop:true,gutter:0,exit:'left',entry:'left',label:'循环补做下一绞'},
+      {from:'E6',to:'E7',label:'绞数完成'}
+    ]
+  },
+  // ============ 图3:审核驳回(仅用 管理员/检验员 2条泳道) ============
+  { lanes:[0,1],
+    nodes:[
+      {id:'H1',lane:0,row:1,type:'alert',t:'① 审核不通过',s:'填写驳回原因(必填)'},
+      {id:'I1',lane:1,row:2,type:'step',t:'② 查看驳回原因'},
+      {id:'I2',lane:1,row:3,type:'step',t:'②b 点击「重新检验」',s:'从参数确认页重新开始'},
+      {id:'I3',lane:1,row:4,type:'step',t:'②c 完成检验',s:'重新提交审核'},
+      {id:'H2',lane:0,row:6,type:'decision',t:'③ 再次审核'},
+      {id:'DONE',lane:0,row:7,type:'end',t:'已完成'}
+    ],
+    edges:[
+      {from:'H1',to:'I1',label:'退回检验员'},
+      {from:'I1',to:'I2'},
+      {from:'I2',to:'I3'},
+      {from:'I3',to:'H2',label:'重新提交'},
+      {from:'H2',to:'DONE',label:'通过'},
+      {from:'H2',to:'I1',loop:true,gutter:0,exit:'right',entry:'left',warn:true,label:'驳回'}
+    ]
+  }
+];
+
+function swBuild(container, data){
+  container.innerHTML = '';
+  const lanes = data.lanes;               // 该图实际使用的全局泳道索引,如 [1,2,3]
+  const n = lanes.length;
+  const colsStyle = `repeat(${n}, 1fr)`;
+  // 不再强制撑出最小宽度：让 n 条泳道始终按容器实际可用宽度等分（repeat(n,1fr)已保证），
+  // 避免在正文列（.art max-width:760px）内出现横向溢出/滚动条；节点文字换行、行高自动增长兜底窄屏。
+  container.style.width = '100%';
+  container.style.minWidth = '0';
+
+  // headers
+  const headers = document.createElement('div');
+  headers.className = 'sw-headers';
+  headers.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{
+    const l = SW_LANES[gi];
+    const h = document.createElement('div');
+    h.className = 'sw-head'; h.dataset.lane = gi;
+    h.innerHTML = `<span class="ic"><i data-lucide="${l.icon}"></i></span><span>${l.label}</span>`;
+    headers.appendChild(h);
+  });
+  container.appendChild(headers);
+
+  // body wrap
+  const wrap = document.createElement('div');
+  wrap.className = 'sw-body-wrap';
+  const bg = document.createElement('div');
+  bg.className = 'sw-bg';
+  bg.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{ const i2=document.createElement('i'); i2.dataset.lane=gi; bg.appendChild(i2); });
+  wrap.appendChild(bg);
+
+  const body = document.createElement('div');
+  body.className = 'sw-body';
+  body.style.gridTemplateColumns = colsStyle;
+  const maxRow = Math.max(...data.nodes.map(nd=>nd.row));
+  body.style.gridTemplateRows = `repeat(${maxRow}, minmax(0,auto))`;
+
+  const nodeEls = {};
+  data.nodes.forEach(nd=>{
+    const el = document.createElement('div');
+    el.className = `sw-node type-${nd.type}`;
+    el.style.gridColumn = (nd.lane+1);      // 局部泳道位置(该图内的第几列)
+    el.style.gridRow = nd.row;
+    el.dataset.lane = lanes[nd.lane];       // 全局泳道编号(决定配色)
+    el.innerHTML = `<div class="t">${nd.t}</div>` + (nd.s? `<div class="s">${nd.s}</div>`:'');
+    body.appendChild(el);
+    nodeEls[nd.id] = el;
+  });
+
+  wrap.appendChild(body);
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','sw-edges');
+  wrap.appendChild(svg);
+
+  container.appendChild(wrap);
+
+  if(window.lucide) lucide.createIcons();
+
+  // ---- geometry + edge drawing ----
+  requestAnimationFrame(()=>{
+    const cRect = wrap.getBoundingClientRect();
+    const rectOf = (el)=>{
+      const r = el.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left, top:r.top-cRect.top, bottom:r.bottom-cRect.top,
+        cx:(r.left+r.right)/2-cRect.left, cy:(r.top+r.bottom)/2-cRect.top,
+        w:r.width, h:r.height};
+    };
+    const headerEls = headers.querySelectorAll('.sw-head');
+    const laneRects = Array.from(headerEls).map(h=>{
+      const r = h.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left};
+    });
+    const gutterX = (i)=> (laneRects[i].right + laneRects[i+1].left)/2;
+    const gutterUse = {};
+
+    svg.setAttribute('width', wrap.scrollWidth);
+    svg.setAttribute('height', wrap.scrollHeight);
+    const markerId = 'm'+Math.random().toString(36).slice(2,9);
+    const markerWarnId = 'mw'+Math.random().toString(36).slice(2,9);
+    svg.innerHTML = `<defs>
+      <marker id="${markerId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker>
+      <marker id="${markerWarnId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43f5e"/></marker>
+    </defs>`;
+
+    const labels = [];        // {x,y,text,warn}
+    const occupied = data.nodes.map(nd=>{ const r = rectOf(nodeEls[nd.id]); return {l:r.left,r:r.right,t:r.top,b:r.bottom}; });
+
+    data.edges.forEach(e=>{
+      const s = rectOf(nodeEls[e.from]);
+      const t = rectOf(nodeEls[e.to]);
+      let d, midX, midY;
+      const color = e.warn ? '#f43f5e' : '#a8a196';
+      const marker = e.warn ? markerWarnId : markerId;
+      if(e.loop){
+        let gx = gutterX(e.gutter);
+        const key = e.gutter;
+        gutterUse[key] = (gutterUse[key]||0) + 1;
+        // 同一条泳道缝隙里出现多条回环线时,依次错开,避免重合
+        gx += (gutterUse[key]%2===0? 1:-1) * Math.ceil(gutterUse[key]/2) * 15;
+        const sp = e.exit==='left' ? {x:s.left,y:s.cy} : {x:s.right,y:s.cy};
+        const tp = e.entry==='left' ? {x:t.left,y:t.cy} : {x:t.right,y:t.cy};
+        d = `M ${sp.x} ${sp.y} L ${gx} ${sp.y} L ${gx} ${tp.y} L ${tp.x} ${tp.y}`;
+        midX = gx; midY = (sp.y+tp.y)/2;
+      } else if(e.lateral){
+        const leftFirst = s.cx < t.cx;
+        const sp = leftFirst ? {x:s.right,y:s.cy} : {x:s.left,y:s.cy};
+        const tp = leftFirst ? {x:t.left,y:t.cy} : {x:t.right,y:t.cy};
+        d = `M ${sp.x} ${sp.y} L ${tp.x} ${tp.y}`;
+        midX = (sp.x+tp.x)/2; midY = (sp.y+tp.y)/2;
+      } else {
+        const sy = s.bottom, ty = t.top;
+        // 折点尽量靠近目标节点上方的空隙,避开中间可能存在的其它节点
+        let my = ty - 18;
+        if(my <= sy+8) my = (sy+ty)/2;
+        d = `M ${s.cx} ${sy} L ${s.cx} ${my} L ${t.cx} ${my} L ${t.cx} ${ty}`;
+        midX = t.cx; midY = my;
+      }
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke', color);
+      path.setAttribute('stroke-width', e.warn? '1.6':'1.4');
+      path.setAttribute('stroke-linejoin','round');
+      path.setAttribute('stroke-linecap','round');
+      if(e.loop) path.setAttribute('stroke-dasharray','5,4');
+      path.setAttribute('marker-end', `url(#${marker})`);
+      svg.appendChild(path);
+      if(e.label) labels.push({x:midX, y:midY, text:e.label, warn:e.warn});
+    });
+
+    // ---- 标签防重叠:与节点卡片、已放置的标签逐一碰撞检测,必要时垂直/水平微调 ----
+    const estW = (txt)=> Math.min(150, txt.length*11 + 14);
+    const estH = 18;
+    const placed = [];
+    const overlaps = (a,b)=> a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    labels.forEach(l=>{
+      let w = estW(l.text), h = estH;
+      let x = l.x, y = l.y;
+      let box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+      let tries = 0;
+      while(tries < 10 && (occupied.some(o=>overlaps(box,o)) || placed.some(p=>overlaps(box,p)))){
+        y += 15;
+        box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+        tries++;
+      }
+      placed.push(box);
+      l.x = x; l.y = y;
+    });
+
+    labels.forEach(l=>{
+      const el = document.createElement('div');
+      el.className = 'sw-edge-label' + (l.warn? ' warn':'');
+      el.style.left = l.x+'px';
+      el.style.top = l.y+'px';
+      el.textContent = l.text;
+      wrap.appendChild(el);
+    });
+  });
+}
+
+
+function initSwimlanes(){
+  const containers = document.querySelectorAll('.swimlane[data-swim]');
+  if(!containers.length) return;
+  containers.forEach(c=> swBuild(c, SW_DATA[+c.dataset.swim]));
+}
+
+let __swResizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(__swResizeTimer);
+  __swResizeTimer = setTimeout(initSwimlanes, 200);
+});
+
+function bootSwimlanes(){
+  if(!window.lucide){ return setTimeout(bootSwimlanes,120); }
+  initSwimlanes();
+}
+bootSwimlanes();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=> setTimeout(initSwimlanes,60)); }
+
+// ---- mermaid ----
+function initMermaid(){
+  if(!window.__mermaid){ return setTimeout(initMermaid,120); }
+  window.__mermaid.initialize({
+    startOnLoad:false, securityLevel:'loose', theme:'base',
+    fontFamily:"'Noto Sans SC',sans-serif",
+    themeVariables:{
+      primaryColor:'#eef2ff', primaryBorderColor:'#6366f1', primaryTextColor:'#3730a3',
+      lineColor:'#94a3b8', fontSize:'13px',
+      secondaryColor:'#fff1f2', tertiaryColor:'#ecfdf5'
+    }
+  });
+  window.__mermaid.run({ querySelector:'.mermaid' });
+}
+initMermaid();
+
+// ---- lucide ----
+function relucide(){ if(window.lucide){ lucide.createIcons(); } else setTimeout(relucide,120); }
+relucide();
+
+// ---- scroll spy ----
+const links = [...document.querySelectorAll('.sidx a')];
+const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[e.target.id]?.classList.add('active'); }});
+},{rootMargin:'-20% 0px -70% 0px'});
+['doc-control','overview','personas','scope','process','features','data','nfr','metrics-sec','competitor','roadmap'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+// ---- reveal on scroll ----
+const rev = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+</body>
+</html>

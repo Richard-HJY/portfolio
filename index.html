@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品集</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F5F1;
+    --ink:#16161A;
+    --sub:#6E6E76;
+    --line:#E4E2DA;
+    --accent:#E0572C;
+    --accent-soft:#FBE7DD;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC','PingFang SC',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .disp{font-family:'Space Grotesk','Noto Sans SC',sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 40px;}
+
+  /* ===== hero ===== */
+  .hero{padding:60px 0 0;}
+  .hero .kicker{
+    font-family:'Space Grotesk',sans-serif; font-size:15px; letter-spacing:.18em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:28px;
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(40px,7vw,84px);
+    line-height:1.04;
+    letter-spacing:-0.02em;
+    margin:0 0 50px;
+  }
+  .hero h1 .light{color:var(--sub); font-weight:400;}
+
+  /* ===== work list ===== */
+  .work{padding:90px 0 40px;}
+  .work-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;}
+  .work-head h2{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--sub); margin:0;}
+  .work-head span{font-size:13px; color:var(--sub);}
+
+  .case{
+    border-top:1px solid var(--line);
+    padding:46px 0;
+    display:grid;
+    grid-template-columns:64px 1fr 280px;
+    gap:36px;
+    align-items:start;
+    position:relative;
+    transition:background .2s;
+  }
+  .case:hover{background:#FFFEFC;}
+  .case:hover .case-title{color:var(--accent);}
+  .case:last-child{border-bottom:1px solid var(--line);}
+
+  .case .num{
+    font-family:'Space Grotesk',sans-serif; font-size:14px; color:var(--sub);
+    padding-top:6px;
+  }
+  .case-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:clamp(24px,3vw,32px); margin:0 0 14px; transition:color .2s;
+  }
+  .case-desc{font-size:15px; line-height:1.7; color:#4A4A50; max-width:560px; margin:0 0 18px;}
+  .case-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .case-tags span{
+    font-size:11.5px; padding:5px 11px; border-radius:20px;
+    background:var(--accent-soft); color:var(--accent);
+    font-family:'Space Grotesk',sans-serif;
+  }
+
+  .case-actions{display:flex; flex-direction:column; gap:10px; padding-top:6px;}
+  .case-actions a{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13.5px; padding:13px 18px; border:1px solid var(--line); border-radius:8px;
+    transition:all .18s;
+  }
+  .case-actions a.primary{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .case-actions a.primary:hover{background:var(--accent); border-color:var(--accent);}
+  .case-actions a.ghost:hover{border-color:var(--ink);}
+  .case-actions a .arrow{font-family:'Space Grotesk',sans-serif;}
+
+  /* ===== skills-section ===== */
+  .skills-section{padding:60px 0 100px;}
+  .skills-card{
+    background:#FFFEFC;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:42px;
+  }
+  .skills{display:grid; grid-template-columns:1fr 1fr; gap:24px 28px; align-content:start;}
+  .skill-item{
+    border-left:3px solid transparent;
+    padding:6px 0 6px 20px;
+    transition:border-color .25s;
+  }
+  .skill-item:hover{border-left-color:var(--accent);}
+  .skill-item .t{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    margin-bottom:8px;
+  }
+  .skill-item .d{
+    font-size:13.5px;
+    color:var(--sub);
+    line-height:1.7;
+  }
+
+  @media (max-width:860px){
+    .wrap{padding:0 22px;}
+    .case{grid-template-columns:1fr; gap:16px;}
+    .case .num{padding-top:0;}
+    .skills-card{padding:30px;}
+    .skills{grid-template-columns:1fr; gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">PRODUCT MANAGER PORTFOLIO</div>
+    <h1>把模糊的需求，<br><span class="light">变成可验证的产品。</span></h1>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>Selected Work</h2>
+      <span>完整 PRD + 可交互 Demo</span>
+    </div>
+
+    <div class="case">
+      <div class="num disp">01</div>
+      <div>
+        <h3 class="case-title disp">JobHunt OS</h3>
+        <p class="case-desc">一站式本地求职管理工具，把碎片化的投递流程结构化为可追踪的看板，用数据驱动复盘，让求职像管理一个项目。</p>
+        <div class="case-tags">
+          <span>数据看板</span><span>投递记录</span><span>日程管理</span>
+        </div>
+      </div>
+      <div class="case-actions">
+        <a class="primary" href="JobHunt/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="ghost" href="JobHunt/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
+        <a class="ghost" href="https://github.com/Richard-HJY/jobhunt-os" target="_blank"><span>GitHub</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="num disp">02</div>
+      <div>
+        <h3 class="case-title disp">生丝纤度快速检测系统</h3>
+        <p class="case-desc">将检验人员从重复性记录中解放出来，让人专注于「判断」而非「记录」，设计检测流程以提升效率与一致性。</p>
+        <div class="case-tags">
+          <span>流程设计</span><span>效率优化</span><span>异常处理</span>
+        </div>
+      </div>
+      <div class="case-actions">
+        <a class="primary" href="Silk/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="ghost" href="Silk/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="num disp">03</div>
+      <div>
+        <h3 class="case-title disp">蚕茧三维电子样照系统</h3>
+        <p class="case-desc">基于三维点云技术构建的蚕茧电子样照管理与虚拟实训平台，解决传统检验依赖实物样照、易损耗、难标准化的行业痛点。</p>
+        <div class="case-tags">
+          <span>统一标准</span><span>电子样照</span><span>数字化转型</span>
+        </div>
+      </div>
+      <div class="case-actions">
+        <a class="primary" href="Cocoon/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="ghost" href="Cocoon/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>Skills</h2>
+      <span>产品能力矩阵</span>
+    </div>
+    <div class="skills-card">
+      <div class="skills">
+      <div class="skill-item">
+        <div class="t disp">产品设计</div>
+        <div class="d">PRD 撰写、业务流程设计、功能模块拆解、交互原型设计、权限模型设计。</div>
+      </div>
+      <div class="skill-item">
+        <div class="t disp">数据与分析</div>
+        <div class="d">SQL 操作、ER 建模、数据指标设计、数据驱动迭代。</div>
+      </div>
+      <div class="skill-item">
+        <div class="t disp">协作与推进</div>
+        <div class="d">跨团队沟通、需求评审、项目推进、问题闭环、软硬件协同、技术方案评审。</div>
+      </div>
+      <div class="skill-item">
+        <div class="t disp">AI 工具</div>
+        <div class="d">熟练使用 Codex、Claude Code 等工具，借助 AI 进行需求分析、PRD 撰写与产品原型快速验证。</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

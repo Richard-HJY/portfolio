@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蚕茧三维电子样照系统 · PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..600&family=Space+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.__mermaid = mermaid;
+</script>
+<style>
+/* ══════════════════════════════════════════ Group A: Global Foundation ══════════════════════════════════════════ */
+
+:root{
+  --paper:#faf7f2; --paper-2:#f0ebe0; --ink:#1c1a17; --ink-soft:#4a463f;
+  --ink-faint:#8a8378; --line:#d9d3c6; --line-soft:#e6e1d6;
+  --indigo-50:#f0fdfa; --indigo-100:#ccfbf1; --indigo-400:#2dd4bf;
+  --indigo-500:#14b8a6; --indigo-600:#0d9488; --indigo-700:#0f766e;
+  --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6;
+  --g50:#f8fafc; --g100:#f1f5f9; --g200:#e2e8f0; --g300:#cbd5e1;
+  --g400:#94a3b8; --g500:#64748b; --g600:#475569; --g700:#334155;
+  --g800:#1e293b; --g900:#0f172a;
+  --clay:#d97706; --clay-soft:#f59e0b;
+  --serif:'Fraunces','Noto Serif SC',Georgia,serif;
+  --sans:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Space Mono','Noto Sans SC',monospace;
+  --shadow-plate:0 1px 0 var(--line),0 18px 40px -20px rgba(28,26,23,.28),0 4px 12px -6px rgba(28,26,23,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(13,148,136,.05),transparent 38%),
+    radial-gradient(circle at 88% 30%,rgba(217,119,6,.045),transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+::selection{background:var(--indigo-500);color:#fff}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════ Group B: Layout Shell ══════════════════════════════════════════ */
+
+/* ===== top bar ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:60;
+  display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(250,247,242,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.topbar .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--indigo-500),var(--indigo-700));
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px;box-shadow:0 4px 10px -3px rgba(13,148,136,.5)}
+.topbar .tnav{margin-left:auto;display:flex;gap:2px}
+.topbar .tnav a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;
+  padding:6px 11px;border-radius:7px;transition:.15s}
+.topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
+@media(max-width:900px){.topbar .tnav{display:none}}
+
+/* ===== shell ===== */
+.shell{max-width:1180px;margin:0 auto;padding:56px 26px 120px;display:grid;
+  grid-template-columns:212px 1fr;gap:48px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr;gap:0}}
+
+/* ===== side index ===== */
+.sidx{position:sticky;top:84px;align-self:start}
+@media(max-width:900px){.sidx{display:none}}
+.sidx .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.sidx ol{list-style:none;counter-reset:s}
+.sidx li{counter-increment:s}
+.sidx a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);
+  font-size:13.5px;padding:7px 0;border-bottom:1px dashed transparent;transition:.18s}
+.sidx a::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);transition:.18s}
+.sidx a:hover{color:var(--ink);padding-left:4px}
+.sidx a.active{color:var(--indigo-600);font-weight:500}
+.sidx a.active::before{color:var(--indigo-500)}
+
+/* ===== article ===== */
+.art{min-width:0;max-width:760px}
+.sec{padding:64px 0;border-top:1px solid var(--line-soft);scroll-margin-top:84px}
+.sec:first-of-type{border-top:none;padding-top:8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--clay)}
+h1.disp{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.025em}
+h2.sech{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}
+h3.subh{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:30px 0 12px}
+.lead{font-size:18px;color:var(--ink-soft)}
+.art p{font-size:15.5px;color:var(--ink-soft);margin:12px 0}
+.art strong{color:var(--ink);font-weight:600}
+
+/* ===== hero ===== */
+.hero{padding:74px 0 30px}
+.hero .scrollcue{margin-top:42px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-faint);
+  display:flex;align-items:center;gap:8px}
+
+/* ══════════════════════════════════════════ Group C: Common Reusable Blocks ══════════════════════════════════════════ */
+
+/* ===== generic blocks ===== */
+.note{border-left:3px solid var(--indigo-500);background:linear-gradient(90deg,var(--indigo-50),transparent);
+  padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink-soft)}
+ul.ticks{list-style:none;margin:14px 0;display:grid;gap:9px}
+ul.ticks li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-soft)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;
+  background:var(--clay);transform:rotate(45deg)}
+ul.ticks li b{color:var(--ink);font-weight:600}
+
+/* persona cards */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+@media(max-width:680px){.personas{grid-template-columns:1fr}}
+.persona{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-plate)}
+.persona .ph{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.persona .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);
+  font-weight:600;font-size:20px;color:#fff}
+.persona .nm{font-family:var(--serif);font-weight:600;font-size:18px}
+.persona .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+.persona dl{display:grid;gap:10px;margin-top:4px}
+.persona dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.persona dd{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+
+/* scenario rail */
+.scenes{display:grid;gap:0;margin:26px 0;counter-reset:sc}
+.scene{counter-increment:sc;display:grid;grid-template-columns:54px 1fr;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.scene::before{content:counter(sc);font-family:var(--serif);font-size:30px;font-weight:500;color:var(--indigo-400);line-height:1}
+.scene h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.scene p{margin:0;font-size:14px}
+
+/* ══════════════════════════════════════════ Group D: Feature Module System ══════════════════════════════════════════ */
+
+/* ===== feature module ===== */
+.fmod{margin:38px 0;padding-top:30px;border-top:1px solid var(--line-soft)}
+.fmod-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+.fmod h3{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.015em}
+.fmod .core-tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:999px}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:680px){.fgrid{grid-template-columns:1fr}}
+.fbox{background:#fffdf8;border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.fbox .ft{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.fbox.pain .ft{color:var(--rose)} .fbox.dec .ft{color:var(--clay)}
+.fbox ul{list-style:none;display:grid;gap:7px}
+.fbox li{font-size:13.5px;color:var(--ink-soft);padding-left:15px;position:relative}
+.fbox li::before{content:"–";position:absolute;left:0;color:var(--ink-faint)}
+.fbox li b{color:var(--ink);font-weight:600}
+.fbox p{font-size:13.5px;margin:0}
+
+/* ══════════════════════════════════════════ Group E: Data Display Components ══════════════════════════════════════════ */
+
+/* ===== 数据表 dtable ===== */
+.dtable-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;box-shadow:var(--shadow-plate)}
+table.dtable{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px;min-width:520px}
+table.dtable th{background:linear-gradient(135deg,var(--indigo-50),transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dtable td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+table.dtable tr:last-child td{border-bottom:none}
+table.dtable td.ok{color:var(--emerald);font-weight:700;text-align:center}
+table.dtable td.no{color:var(--ink-faint);text-align:center}
+table.dtable td.center{text-align:center}
+table.dtable code{font-family:var(--mono);font-size:11.5px;background:var(--g100);padding:1px 6px;border-radius:4px;color:var(--indigo-700)}
+
+/* ===== highlight table ===== */
+.htable{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffdf8;box-shadow:var(--shadow-plate)}
+.hrow{display:grid;grid-template-columns:200px 1fr;gap:0;border-top:1px solid var(--line-soft)}
+.hrow:first-child{border-top:none}
+@media(max-width:620px){.hrow{grid-template-columns:1fr}}
+.hrow .hl{padding:15px 18px;background:linear-gradient(135deg,var(--indigo-50),transparent);border-right:1px solid var(--line-soft)}
+@media(max-width:620px){.hrow .hl{border-right:none;border-bottom:1px solid var(--line-soft)}}
+.hrow .hl .t{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hrow .hl .p{font-size:11.5px;color:var(--clay);font-family:var(--mono);margin-top:4px}
+.hrow .hd{padding:15px 18px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== AC table ===== */
+.ac-table{margin:18px 0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-plate)}
+.ac-table table{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px}
+.ac-table th{background:linear-gradient(135deg,#ecfdf5,transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;border-bottom:1px solid var(--line)}
+.ac-table th:first-child{width:60px;text-align:center}
+.ac-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+.ac-table td:first-child{text-align:center;font-family:var(--mono);font-size:11px;color:var(--emerald);font-weight:600}
+.ac-table tr:last-child td{border-bottom:none}
+
+/* ══════════════════════════════════════════ Group F: Diagram & Swimlane ══════════════════════════════════════════ */
+
+/* mermaid */
+.diagram{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0;box-shadow:var(--shadow-plate);overflow-x:auto}
+.mermaid svg{max-width:100%;height:auto}
+pre.mermaid{white-space:pre-wrap;word-break:break-word}
+.diagram .dh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.diagram .dh .n{width:22px;height:22px;border-radius:6px;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+.mermaid{display:flex;justify-content:center;font-family:var(--sans)!important}
+
+/* ===== swimlane（自绘协作流程组件，替代 mermaid） ===== */
+.swimlane{--lane-0-bg:#eff6ff;--lane-0-line:#3b82f6;--lane-0-ink:#1e40af;
+  --lane-1-bg:#f0fdf4;--lane-1-line:#22c55e;--lane-1-ink:#166534;
+  --lane-2-bg:#f5f3ff;--lane-2-line:#8b5cf6;--lane-2-ink:#5b21b6;
+  --lane-3-bg:#eff6ff;--lane-3-line:#3b82f6;--lane-3-ink:#1e40af;
+  --lane-4-bg:#f0fdfa;--lane-4-line:#14b8a6;--lane-4-ink:#115e59;
+  --lane-5-bg:#f5f3ff;--lane-5-line:#8b5cf6;--lane-5-ink:#5b21b6;
+  position:relative;width:100%;min-width:0}
+.swimlane .sw-headers{display:grid;column-gap:30px;padding:0 16px;border-radius:10px 10px 0 0;overflow:hidden}
+.swimlane .sw-head{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 11px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:center;border-bottom:2.5px solid transparent}
+.swimlane .sw-head .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.swimlane .sw-head .ic svg{width:14px;height:14px}
+.swimlane .sw-head[data-lane="0"]{background:var(--lane-0-bg);border-color:var(--lane-0-line);color:var(--lane-0-ink)}
+.swimlane .sw-head[data-lane="0"] .ic{background:var(--lane-0-line);color:#fff}
+.swimlane .sw-head[data-lane="1"]{background:var(--lane-1-bg);border-color:var(--lane-1-line);color:var(--lane-1-ink)}
+.swimlane .sw-head[data-lane="1"] .ic{background:var(--lane-1-line);color:#fff}
+.swimlane .sw-head[data-lane="2"]{background:var(--lane-2-bg);border-color:var(--lane-2-line);color:var(--lane-2-ink)}
+.swimlane .sw-head[data-lane="2"] .ic{background:var(--lane-2-line);color:#fff}
+.swimlane .sw-head[data-lane="3"]{background:var(--lane-3-bg);border-color:var(--lane-3-line);color:var(--lane-3-ink)}
+.swimlane .sw-head[data-lane="3"] .ic{background:var(--lane-3-line);color:#fff}
+.swimlane .sw-head[data-lane="4"]{background:var(--lane-4-bg);border-color:var(--lane-4-line);color:var(--lane-4-ink)}
+.swimlane .sw-head[data-lane="4"] .ic{background:var(--lane-4-line);color:#fff}
+.swimlane .sw-head[data-lane="5"]{background:var(--lane-5-bg);border-color:var(--lane-5-line);color:var(--lane-5-ink)}
+.swimlane .sw-head[data-lane="5"] .ic{background:var(--lane-5-line);color:#fff}
+.swimlane .sw-body-wrap{position:relative;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.swimlane .sw-bg{position:absolute;inset:0;display:grid;column-gap:30px;padding:0 16px;z-index:1;pointer-events:none}
+.swimlane .sw-bg i{opacity:.35}
+.swimlane .sw-bg i[data-lane="0"]{background:var(--lane-0-bg)}
+.swimlane .sw-bg i[data-lane="1"]{background:var(--lane-1-bg)}
+.swimlane .sw-bg i[data-lane="2"]{background:var(--lane-2-bg)}
+.swimlane .sw-bg i[data-lane="3"]{background:var(--lane-3-bg)}
+.swimlane .sw-bg i[data-lane="4"]{background:var(--lane-4-bg)}
+.swimlane .sw-bg i[data-lane="5"]{background:var(--lane-5-bg)}
+.swimlane .sw-body{position:relative;z-index:2;display:grid;column-gap:30px;
+  row-gap:46px;padding:26px 16px;grid-auto-rows:minmax(0,auto)}
+.swimlane svg.sw-edges{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.sw-node{position:relative;z-index:4;background:#fffdf8;border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;box-shadow:0 1px 2px rgba(28,26,23,.06);font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.sw-node .t{font-weight:600;color:var(--ink);font-size:12.5px}
+.sw-node .s{font-size:11px;color:var(--ink-faint);margin-top:2px}
+.sw-node[data-lane="0"]{border-color:var(--lane-0-line);background:linear-gradient(180deg,#fff,var(--lane-0-bg) 220%)}
+.sw-node[data-lane="1"]{border-color:var(--lane-1-line);background:linear-gradient(180deg,#fff,var(--lane-1-bg) 220%)}
+.sw-node[data-lane="2"]{border-color:var(--lane-2-line);background:linear-gradient(180deg,#fff,var(--lane-2-bg) 220%)}
+.sw-node[data-lane="3"]{border-color:var(--lane-3-line);background:linear-gradient(180deg,#fff,var(--lane-3-bg) 220%)}
+.sw-node[data-lane="4"]{border-color:var(--lane-4-line);background:linear-gradient(180deg,#fff,var(--lane-4-bg) 220%)}
+.sw-node[data-lane="5"]{border-color:var(--lane-5-line);background:linear-gradient(180deg,#fff,var(--lane-5-bg) 220%)}
+.sw-node.type-decision{border-style:dashed;border-width:1.4px}
+.sw-node.type-decision .t::before{content:"◆ ";font-size:9px;letter-spacing:0}
+.sw-node.type-alert{background:#fff1f2;border-color:#ef4444;color:#991b1b}
+.sw-node.type-alert .t{color:#991b1b}
+.sw-node.type-alert .s{color:#be123c}
+.sw-node.type-end{background:var(--ink);border-color:var(--ink);color:#d8d3c8}
+.sw-node.type-end .t{color:#fff}
+.sw-node.type-end .s{color:#a39d90}
+.sw-edge-label{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fffdf8;
+  border:1px solid var(--line-soft);border-radius:5px;padding:1.5px 6px;font-family:var(--mono);
+  font-size:10px;color:var(--ink-faint);white-space:nowrap;pointer-events:none}
+.sw-edge-label.warn{color:#be123c;border-color:rgba(244,63,94,.35);background:#fff1f2}
+@media(max-width:680px){
+  .swimlane .sw-headers,.swimlane .sw-bg,.swimlane .sw-body{column-gap:12px}
+  .swimlane .sw-headers,.swimlane .sw-bg{padding:0 8px}
+  .swimlane .sw-body{padding:16px 8px;row-gap:36px}
+  .swimlane .sw-head{padding:9px 4px 8px;font-size:9.5px}
+  .sw-node{padding:7px 7px;font-size:10.5px}
+  .sw-node .t{font-size:11px}
+  .sw-node .s{font-size:9.5px}
+}
+
+/* ══════════════════════════════════════════ Group G: Roadmap & Timeline ══════════════════════════════════════════ */
+
+/* ===== roadmap ===== */
+.road{display:grid;gap:14px;margin:24px 0}
+.rcard{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow-plate);position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.rcard.p0::before{background:var(--clay)}.rcard.p1::before{background:var(--indigo-500)}.rcard.p2::before{background:var(--g300)}
+.rcard .rt{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.rcard .pr{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:6px}
+.rcard.p0 .pr{background:var(--clay);color:#fff}.rcard.p1 .pr{background:var(--indigo-500);color:#fff}.rcard.p2 .pr{background:var(--g200);color:var(--g600)}
+.rcard h4{font-family:var(--serif);font-size:18px;font-weight:600}
+.rcard p{font-size:13.5px;margin:6px 0}
+.rcard .why{font-size:12.5px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:9px;margin-top:10px}
+.rcard .why b{color:var(--clay)}
+.nope{display:grid;gap:8px;margin-top:18px}
+.nope .ni{display:flex;gap:11px;align-items:baseline;font-size:13.5px;color:var(--ink-soft)}
+.nope .ni span.x{color:var(--rose);font-family:var(--mono);font-weight:700;flex-shrink:0}
+.nope .ni b{color:var(--ink)}
+
+/* ===== 里程碑时间线 ===== */
+.mstone{display:grid;margin:22px 0}
+.mstone .mrow{display:grid;grid-template-columns:104px 20px 1fr;gap:0}
+.mstone .mrow .md{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);padding-top:2px}
+.mstone .mrow .mdotwrap{display:flex;flex-direction:column;align-items:center}
+.mstone .mrow .mdot{width:9px;height:9px;border-radius:50%;background:var(--indigo-500);margin-top:5px;flex-shrink:0}
+.mstone .mrow .mline{flex:1;width:1.5px;background:var(--line);margin-top:2px;min-height:20px}
+.mstone .mrow:last-child .mline{display:none}
+.mstone .mrow .mc{padding:0 0 26px 14px}
+.mstone .mrow .mc .mt{font-weight:600;color:var(--ink);font-size:14.5px}
+.mstone .mrow .mc .md2{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+/* ══════════════════════════════════════════ Group H: Metrics ══════════════════════════════════════════ */
+
+/* ===== metrics ===== */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+@media(max-width:620px){.metrics{grid-template-columns:1fr}}
+.metric{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow-plate)}
+.metric .mdim{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.metric .mname{font-family:var(--serif);font-size:17px;font-weight:600;margin:5px 0 6px}
+.metric p{font-size:13px;margin:0}
+.northstar{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.northstar::after{content:"★";position:absolute;right:-10px;bottom:-26px;font-size:120px;color:rgba(13,148,136,.16);line-height:1}
+.northstar .nl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-400)}
+.northstar .nv{font-family:var(--serif);font-size:26px;font-weight:600;margin:6px 0 8px}
+.northstar p{color:#cdc8bd;font-size:14px;position:relative;z-index:2}
+
+/* ══════════════════════════════════════════ Group I: Utilities & Footer ══════════════════════════════════════════ */
+
+/* lead-warn */
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+</style>
+
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="mark">茧</span>蚕茧样照系统</div>
+  <nav class="tnav">
+    <a href="#ch1">文档</a><a href="#ch2">概述</a><a href="#ch3">用户</a><a href="#ch4">范围</a>
+    <a href="#ch5">架构</a><a href="#ch6">流程</a><a href="#ch7">功能</a>
+    <a href="#ch8">数据</a><a href="#ch9">NFR</a>
+    <a href="#ch10">埋点</a><a href="#ch11">竞品</a><a href="#ch12">异常</a><a href="#ch13">规划</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="sidx">
+    <div class="lbl">目录 / Contents</div>
+    <ol>
+      <li><a href="#ch1">文档信息</a></li>
+      <li><a href="#ch2">产品概述</a></li>
+      <li><a href="#ch3">用户画像与场景</a></li>
+      <li><a href="#ch4">项目范围</a></li>
+      <li><a href="#ch5">信息架构 / 站点地图</a></li>
+      <li><a href="#ch6">业务流程与状态机</a></li>
+      <li><a href="#ch7">功能需求</a></li>
+      <li><a href="#ch8">数据需求概述</a></li>
+      <li><a href="#ch9">非功能性需求</a></li>
+      <li><a href="#ch10">指标体系与埋点</a></li>
+      <li><a href="#ch11">竞品分析</a></li>
+      <li><a href="#ch12">异常与边界场景</a></li>
+      <li><a href="#ch13">版本规划</a></li>
+    </ol>
+  </aside>
+
+  <article class="art">
+
+    <!-- HERO -->
+    <header class="hero reveal" id="top">
+      <div class="kicker">Product Requirements Document · v1.0 · 2024-05-10</div>
+      <h1 class="disp">三维点云赋能<br>蚕茧检验数字化。</h1>
+      <p class="lead" style="margin-top:22px">蚕茧三维电子样照虚拟实训系统 · 将传统实物样照转化为三维电子样照，通过在线查看、考核评估、协同管理，实现蚕茧检验的数字化转型。</p>
+      <div class="scrollcue"><i data-lucide="arrow-down" style="width:13px;height:13px"></i>下滑阅读，或点击右侧目录跳转</div>
+    </header>
+
+    <!-- 1. 文档控制信息 -->
+    <section class="sec reveal" id="ch1">
+      <div class="kicker">01 — Document Control</div>
+      <h2 class="sech">文档信息</h2>
+
+      <div class="dtable-wrap" style="margin-bottom:22px">
+        <table class="dtable">
+          <thead><tr><th>项目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>产品名称</b></td><td>蚕茧三维电子样照虚拟实训系统</td></tr>
+            <tr><td><b>文档版本</b></td><td>v1.0</td></tr>
+            <tr><td><b>编写人</b></td><td>产品经理</td></tr>
+            <tr><td><b>文档状态</b></td><td>正式版</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.1 修订历史记录</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>版本</th><th>日期</th><th>作者</th><th>变更说明</th></tr></thead>
+          <tbody>
+            <tr><td>v1.0</td><td>2024-05-10</td><td>产品团队</td><td>定稿发布，v1.0 开发阶段启动</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.2 术语表与缩写词</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>术语</th><th>缩写</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>PRD</td><td>—</td><td>Product Requirements Document — 产品需求文档</td></tr>
+            <tr><td>PLY</td><td>—</td><td>一种三维数据文件格式，用于存储点云数据</td></tr>
+            <tr><td>点云</td><td>—</td><td>三维空间中大量点的集合，用于表示物体表面形状。本系统使用 PLY 格式存储蚕茧三维扫描数据</td></tr>
+            <tr><td>样照</td><td>—</td><td>用于蚕茧质量检验的标准参照物，每个类型×等级对应一个标准样照</td></tr>
+            <tr><td>上车茧</td><td>SCJ</td><td>可供缫丝厂用于生产正品生丝的蚕茧，是品质最好的一类</td></tr>
+            <tr><td>黄斑茧</td><td>HBJ</td><td>茧层上因蚕尿、蛹油等污染，形成严重黄色斑块的茧</td></tr>
+            <tr><td>条柴印茧</td><td>TCYJ</td><td>茧层表面因簇具（条簇）挤压形成条状凹陷印痕的茧</td></tr>
+            <tr><td>平板柴印茧</td><td>PBYJ</td><td>茧层表面因簇具（平板簇）挤压形成片状凹陷印痕的茧</td></tr>
+            <tr><td>印头茧</td><td>YTJ</td><td>污渍印出茧层的茧</td></tr>
+            <tr><td>口茧</td><td>KJ</td><td>茧层上存在孔洞的茧，通常由蚕蛾破茧或病害导致</td></tr>
+            <tr><td>双宫茧</td><td>SGJ</td><td>由两头或两头以上的蚕共同结成的茧，茧形较大</td></tr>
+            <tr><td>纤检所</td><td>—</td><td>纤维质量监督检验机构，负责蚕茧等纤维产品的质量检测和分级</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 产品概述 -->
+    <section class="sec reveal" id="ch2">
+      <div class="kicker">02 — Overview</div>
+      <h2 class="sech">产品概述</h2>
+
+      <h3 class="subh">2.1 项目背景</h3>
+      <p>蚕茧质量检验是纤维检验机构的核心工作。目前全国绝大多数纤检所仍依赖<b>实物样照</b>进行比对判定。</p>
+      <p>实物样照的使用方式：检验员将待检蚕茧与标准实物样照放在一起，肉眼观察比对，判断蚕茧类型和质量等级。每份实物样照需要精选实物、专业封装，保存在恒温恒湿环境中。这种方式已经沿用了数十年，但随着检验量增长和人员流动加快，问题越来越突出。</p>
+
+      <h3 class="subh">2.2 业务痛点</h3>
+      <p><b>保存成本高，寿命短。</b>实物样照对温湿度敏感，易受虫害侵蚀，保存期限通常只有 1-2 年。到期后需要重新采集、制作、封装，各机构每年在样照维护上的投入可观。</p>
+      <p><b>无法随身携带。</b>检验人员外出抽检时，不可能把所有类型、所有等级的样照都带上。到了现场才发现缺少参照标准，只能凭经验判断，检验结果缺乏客观依据。</p>
+      <p><b>培训效率低。</b>新检验员上岗培训依赖老员工"手把手"带教，周期长达 1-2 个月。培训过程中使用的样照可能和实际标准有偏差，导致不同师傅带出来的徒弟判断标准不一致。培训效果好坏，管理者无从量化。</p>
+      <p><b>标准不统一。</b>各纤检所自行制备样照，质量参差不齐。同一个蚕茧送到不同机构检验，可能会得到不同的判定结果。这对纤检机构的公信力是根本性的伤害。</p>
+      <p><b>管理决策缺数据。</b>管理者无法量化回答"全国检验员的平均能力水平如何""哪个机构最薄弱""培训投入是否有效"这些问题。决策全靠经验判断。</p>
+
+      <h3 class="subh">2.3 产品目标</h3>
+      <p>用<b>三维点云技术</b>替代实物样照，为纤检机构提供一套覆盖"样照管理—在线查看—考核评估—数据分析"全链路的数字化解决方案。服务于三类用户：</p>
+      <ul class="ticks">
+        <li><b>系统管理员</b>（上级主管部门）：统一全国样照标准，通过跨机构联考横向对比各机构检验能力</li>
+        <li><b>机构管理员</b>（纤检所管理者）：在线管理样照和人员，标准化考核，量化团队能力</li>
+        <li><b>检验员</b>（一线执行人员）：随时随地查看标准样照，自测学习，通过上岗考核</li>
+      </ul>
+
+      <h3 class="subh">2.4 北极星指标</h3>
+      <div class="northstar">
+        <div class="nl">★ North Star</div>
+        <div class="nv">检验员能力提升率</div>
+        <p>通过考核成绩的前后对比，衡量使用系统后检验员能力的实际提升幅度。<b>目标：使用系统 3 个月后，检验员平均考核成绩较首次考核提升 ≥20%。</b></p>
+      </div>
+      <p style="margin-top:12px">选择这个指标的原因：它同时衡量了"用户是否真的在用"（需要参加多次考核才产生对比数据）和"产品是否真的有效"（成绩提升说明样照查看+考核培训起到了作用），无法通过刷量造假。</p>
+
+      <h3 class="subh">2.5 核心运营指标</h3>
+      <ul class="ticks">
+        <li><b>样照库覆盖完整度：</b>各机构×各类别×各等级的样照齐全率</li>
+        <li><b>月度活跃考核场次：</b>参考人次、考核完成率</li>
+        <li><b>检验员平均判定准确率趋势：</b>按机构、按类别维度</li>
+        <li><b>样照审核平均时长：</b>提交待审核 → 审核通过/拒绝</li>
+        <li><b>各机构样照贡献量：</b>各机构当月新增上传（含草稿）样照数排行</li>
+      </ul>
+
+      <h3 class="subh">2.6 需求来源</h3>
+      <p>本项目的需求来自以下渠道：</p>
+      <ul class="ticks">
+        <li><b>纤检机构实地走访</b>：走访了山东、广西、四川、江苏等 6 家纤检所，现场观察检验流程，访谈机构负责人和一线检验员共 18 人</li>
+        <li><b>行业痛点归纳</b>：走访中发现"样照不好保存""新手培训难""标准不统一"是被提及频率最高的三个问题（分别被 6/6、5/6、4/6 家机构提及）</li>
+        <li><b>政策导向</b>：国家标准 GB/T 19113《桑蚕鲜茧分级》持续推进检验标准化，数字化是行业共识方向</li>
+      </ul>
+    </section>
+
+    <!-- 3. 用户画像与使用场景 -->
+    <section class="sec reveal" id="ch3">
+      <div class="kicker">03 — Users & Scenarios</div>
+      <h2 class="sech">用户画像与场景</h2>
+
+      <h3 class="subh">3.1 角色定义</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>角色</th><th>标识</th><th>说明</th><th>归属范围</th></tr></thead>
+          <tbody>
+            <tr><td><b>系统管理员</b></td><td><code>sysadmin</code></td><td>跨机构联考与机构管理员账号管理，主管单位/平台运营人员</td><td>全平台，不隶属任何单一机构</td></tr>
+            <tr><td><b>机构管理员</b></td><td><code>admin</code></td><td>各纤检机构的管理员，负责本机构样照与人员管理</td><td>归属单一机构</td></tr>
+            <tr><td><b>检验员</b></td><td><code>inspector</code></td><td>一线检验人员，系统主要使用者</td><td>归属单一机构</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">3.2 权限矩阵</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>功能模块</th><th>系统管理员</th><th>机构管理员</th><th>检验员</th></tr></thead>
+          <tbody>
+            <tr><td>统计看板</td><td>全平台数据</td><td>本机构数据</td><td>个人数据</td></tr>
+            <tr><td>样照总览（浏览/三维查看）</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+            <tr><td>样照上传</td><td class="ok">✓</td><td class="ok">✓</td><td class="no">✕</td></tr>
+            <tr><td>样照审核（通过/拒绝）</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+            <tr><td>样照编辑（重新提交审核）</td><td class="ok">✓</td><td class="ok">✓（仅本机构）</td><td class="no">✕</td></tr>
+            <tr><td>样照下架</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+            <tr><td>类别（蚕茧品种）管理</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+            <tr><td>考核发布</td><td class="ok">✓（仅跨机构联考，≥2机构）</td><td class="ok">✓（仅本机构）</td><td class="no">✕</td></tr>
+            <tr><td>参加考核</td><td>—</td><td>—</td><td class="ok">✓</td></tr>
+            <tr><td>考核成绩查看</td><td class="ok">✓（参与本人创建联考的检验员）</td><td class="ok">✓（仅本机构检验员）</td><td class="ok">✓（仅本人）</td></tr>
+            <tr><td>模拟练习</td><td class="no">✕</td><td class="no">✕</td><td class="ok">✓（仅本人可见，不计统计）</td></tr>
+            <tr><td>用户管理</td><td class="ok">✓（仅机构管理员）</td><td class="ok">✓（仅本机构检验员）</td><td class="no">✕</td></tr>
+            <tr><td>机构管理（新建/编辑/停禁用）</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+          </tbody>
+        </table>
+      </div>
+ 
+      <div class="note" style="margin-top:16px"><strong>考核可见与控制权限细化 —</strong> 机构管理员可看到本机构参与的所有考核（含自己创建、同机构其他管理员创建、系统管理员发起的联考），但<b>编辑/删除仅限本人创建</b>的考核，他人创建的只能查看。系统管理员<b>仅能看到和管理自己创建的考核</b>，且创建时必须选择 ≥2 个参与机构（职能限定为"只管跨机构联考"）。同一机构可有多个管理员账号，数量不限。</div>
+
+      <h3 class="subh">3.3 用户画像</h3>
+      <p>目标用户覆盖蚕茧检验体系的三层角色：</p>
+      <div class="personas">
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#0d9488,#0f766e)">张</div>
+            <div><div class="nm">张主任</div><div class="role">系统管理员 · 全局管控</div></div>
+          </div>
+          <dl>
+            <div><dt>身份</dt><dd>上级主管部门负责人，负责全国蚕茧检验标准的制定与执行监督</dd></div>
+            <div><dt>核心困扰</dt><dd>各机构上报的数据格式不统一，很难做横向对比。机构检验能力衡量没有统一标准</dd></div>
+            <div><dt>使用动机</dt><dd>统一标准是抓手，量化对比是手段，数据驱动决策是目的</dd></div>
+            <div><dt>使用频率</dt><dd>每周 2-3 次，集中在审核样照和查看跨机构联考统计</dd></div>
+          </dl>
+        </div>
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#d97706,#b45309)">李</div>
+            <div><div class="nm">李所长</div><div class="role">机构管理员 · 团队管理</div></div>
+          </div>
+          <dl>
+            <div><dt>身份</dt><dd>某纤检所负责人，管理 5-10 人的检验团队</dd></div>
+            <div><dt>核心困扰</dt><dd>每批新员工培训要花 1-2 个月，自己亲自带太耗时间，交给老员工带又怕标准走样。每年样照到期更换，光是联系采集和封装就够头疼</dd></div>
+            <div><dt>使用动机</dt><dd>样照数字化解决存放和更换问题；在线考核让自己从重复带教中解放出来；成绩数据让团队能力一目了然</dd></div>
+            <div><dt>使用频率</dt><dd>每月创建 1-2 次考核，日常查看团队成绩和管理样照</dd></div>
+          </dl>
+        </div>
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#6366f1,#4338ca)">王</div>
+            <div><div class="nm">小王</div><div class="role">检验员 · 一线执行</div></div>
+          </div>
+          <dl>
+            <div><dt>身份</dt><dd>刚入职 3 个月的新人检验员，蚕茧分级经验不足</dd></div>
+            <div><dt>核心困扰</dt><dd>实物样照只有上班时在检验室才能看到，回家想复习没有途径。师傅讲的要点容易忘，想自己多练练却没有标准的自测方式</dd></div>
+            <div><dt>使用动机</dt><dd>随时用手机/电脑看标准样照，反复看、多角度对比；通过自测考核检验自己的学习效果，知道哪里薄弱就重点攻克</dd></div>
+            <div><dt>使用频率</dt><dd>培训期每天使用，上岗后每周 1-2 次自检学习</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 项目范围 -->
+    <section class="sec reveal" id="ch4">
+      <div class="kicker">04 — Scope</div>
+      <h2 class="sech">项目范围</h2>
+
+      <h3 class="subh">4.1 本次迭代包含</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>模块</th><th>功能范围</th><th>优先级</th></tr></thead>
+          <tbody>
+            <tr><td>3D 样照在线查看</td><td>支持 PLY 点云旋转、缩放、视角切换、缺陷点云同步对比</td><td class="center">P0</td></tr>
+            <tr><td>样照全生命周期管理</td><td>上传→编辑→提交审核→审核通过/拒绝→发布→下架，完整流转</td><td class="center">P0</td></tr>
+            <tr><td>在线考核与自动评分</td><td>管理员创建考核→检验员在线答题→系统自动判分→成绩统计分析</td><td class="center">P0</td></tr>
+            <tr><td>模拟练习</td><td>检验员自主发起，随机抽题，不计成绩不入统计，用于日常自测</td><td class="center">P0</td></tr>
+            <tr><td>用户与机构管理</td><td>三级角色（系统管理员/机构管理员/检验员），机构间数据隔离</td><td class="center">P0</td></tr>
+            <tr><td>统计看板</td><td>按角色展示不同维度的关键指标和趋势图表</td><td class="center">P1</td></tr>
+            <tr><td>蚕茧类别管理</td><td>系统管理员可新增/编辑/软删除蚕茧类型</td><td class="center">P1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">4.2 本次迭代不包含</h3>
+      <div class="nope">
+        <div class="ni"><span class="x">✕</span><div><b>移动端原生 App</b> —— V1.0 先验证 Web 端核心流程能否跑通。移动端 H5 适配在市场验证后投入。<b>后续：V1.2</b></div></div>
+        <div class="ni"><span class="x">✕</span><div><b>点云在线编辑</b> —— 需要专业的点云处理引擎，研发投入大。样照预处理可在外部工具完成后再上传。<b>后续：V2.0</b></div></div>
+        <div class="ni"><span class="x">✕</span><div><b>AI 智能识别</b> —— 需要大量标注数据训练模型。当前行业连数字化基础都没有，直接上 AI 不现实。<b>后续：V2.0</b></div></div>
+        <div class="ni"><span class="x">✕</span><div><b>第三方登录</b> —— 纤检所内部系统对第三方登录需求弱。账号密码认证完全满足当前场景。<b>后续：未排期</b></div></div>
+        <div class="ni"><span class="x">✕</span><div><b>消息推送通知</b> —— V1.0 使用者规模小，系统内通知即可覆盖。消息推送是规模化后的需求。<b>后续：V1.2</b></div></div>
+      </div>
+      <div class="note"><strong>边界决策原则 —</strong> 凡未列入 In Scope 的功能，V1.0 不做。试用期内若有 ≥3 家机构独立提出同一项需求，可在评估后提前纳入后续版本。</div>
+    </section>
+
+    <!-- 5. 信息架构 / 站点地图 -->
+    <section class="sec reveal" id="ch5">
+      <div class="kicker">05 — Information Architecture</div>
+      <h2 class="sech">信息架构 / 站点地图</h2>
+      <div class="diagram">
+        <div class="dh"><span class="n">S</span>站点地图（按角色动态显示菜单）</div>
+        <pre style="font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--ink-soft);margin:0">
+登录页
+ └─ 主应用（顶部导航栏，按角色显示菜单）
+     ├─ 统计看板（首页）
+     ├─ 样照总览（网格视图：类别 × 等级）
+     │    └─ 样照详情（三维查看 + 缺陷标注 + 同类轮播）
+     ├─ 样照管理（仅系统管理员/机构管理员可见）
+     │    ├─ 上传样照
+     │    ├─ 编辑样照（触发重新审核）
+     │    ├─ 审核（通过/拒绝，仅系统管理员）
+     │    └─ 下架
+     ├─ 考核管理
+     │    ├─ 考核列表（进行中/未开始/已结束）
+     │    ├─ 发布考核（仅系统管理员/机构管理员，仅创建人可在未开始状态编辑/删除）
+     │    ├─ 考核答题（仅检验员）
+     │    └─ 考核结果/成绩详情
+     ├─ 模拟练习
+     │    ├─ 发起练习（自选题量与时长，随机抽题）
+     │    ├─ 练习答题（仅本人可见，不计入任何排名）
+     │    └─ 练习历史与结果
+     ├─ 用户管理（仅系统管理员/机构管理员）
+     └─ 机构管理（仅系统管理员）</pre>
+      </div>
+      <p>导航菜单按角色动态显示，检验员不可见"样照管理""用户管理""机构管理"；机构管理员不可见"机构管理"。</p>
+    </section>
+
+    <!-- 6. 业务流程与状态机 -->
+    <section class="sec reveal" id="ch6">
+      <div class="kicker">06 — Process & State Machine</div>
+      <h2 class="sech">业务流程与状态机</h2>
+
+      <h3 class="subh">6.1 样照生命周期（状态机）</h3>
+      <ul class="ticks">
+        <li><b>草稿</b>：机构管理员或系统管理员创建但未提交审核，仅创建者及其所在机构可见（系统管理员创建的草稿全平台可见）</li>
+        <li><b>待审核</b>：已提交，等待系统管理员审核，样照文件已上传至对象存储并完成入库</li>
+        <li><b>已发布</b>：审核通过，进入"样照总览"网格，向全平台机构开放浏览，可被抽取为考核题目</li>
+        <li><b>审核拒绝</b>：系统管理员拒绝并写明拒绝原因，需机构管理员编辑后重新提交</li>
+        <li><b>已下架</b>：已发布样照被主动下架，不再展示于总览网格，也不再被抽取为新考核题目；历史考核记录不受影响，仍可追溯查看</li>
+      </ul>
+      <p style="margin-top:12px">草稿状态的样照可自由编辑，不影响状态。<b>已发布</b>或<b>审核拒绝</b>状态的样照被编辑后，统一转为"待审核"，需重新走审核流程，且系统保留完整的修改历史（修改人、修改时间、修改说明、修改前后字段差异）。</p>
+
+      <h3 class="subh" style="font-size:17px;margin-top:22px">样照上传-审核-发布协作流程</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">2</span>样照协作流程</div>
+        <div class="swimlane" data-swim="0"></div>
+      </div>
+
+      <h3 class="subh">6.2 蚕茧类别（品种）软删除机制</h3>
+      <ul class="ticks">
+        <li>类别删除后进入 <b>3 天宽限期</b>，宽限期内可在"类别管理"中恢复，恢复后其名下样照同步恢复展示</li>
+        <li>宽限期结束后，由后台定时任务扫描并永久清除该类别下未被引用的样照数据（含数据库记录与对象存储中的点云文件）；<b>已被正式考核或模拟练习引用的样照不物理删除</b>，连同其所属类别一并保留（仍处于软删除状态），等待引用解除后下次任务再次尝试清理</li>
+        <li>删除操作需二次确认，弹窗明确告知将连带影响的样照数量，避免误操作导致数据损失</li>
+      </ul>
+
+      <h3 class="subh">6.3 考核状态机与流程</h3>
+      <ul class="ticks">
+        <li><b>未开始</b>：已创建，当前时间早于开考时间。题目已按类别/等级比例锁定，全体参与者共用同一套题；此状态下创建人可编辑参数（编辑保存后重新锁定题目）或删除该考核</li>
+        <li><b>进行中</b>：当前时间处于开考时间与结束时间之间。检验员可开始作答；参数与题目不可再变更，不可删除，保证考核的严肃性与已产生作答记录的可追溯性</li>
+        <li><b>已结束</b>：当前时间晚于结束时间。不可再开始新的作答，历史成绩与作答明细仍可查看</li>
+      </ul>
+      <p style="margin-top:12px">以上状态由开考时间、结束时间与当前时间实时计算得出，不单独存储，避免状态与时间字段不一致。</p>
+
+      <h3 class="subh" style="font-size:17px;margin-top:16px">跨角色协作流程</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">3</span>考核协作流程</div>
+        <div class="swimlane" data-swim="1"></div>
+      </div>
+
+      <h3 class="subh" style="font-size:17px">流程说明</h3>
+      <div class="scenes">
+        <div class="scene"><div><h4>创建考核</h4><p>机构管理员设置考核名称、题目数量、单人作答时长、开考时间与结束时间，参与范围默认限定本机构，创建后仅本人可编辑/删除。系统管理员只能创建跨机构联合考核（须选择 ≥2 个参与机构），且仅能看到和管理自己创建的考核。系统按类别/等级比例从全平台已发布样照中锁定题目，若可用样照总量不满足题目数量或比例要求则不允许创建，需调整题数或比例后重试。</p></div></div>
+        <div class="scene"><div><h4>开始答题</h4><p>检验员在"考核管理"中看到自己机构范围内的考核，按状态（进行中/未开始/已结束）区分可操作项。点击"开始考核"后，开始作答，生成本人专属的考核作答记录。</p></div></div>
+        <div class="scene"><div><h4>逐题作答</h4><p>检验员在三维查看器中旋转/缩放/切换视角观察样照，选择"蚕茧类别 + 质量等级"两项作为答案；支持"跳过"、随时切题、答题进度面板可视化，作答过程实时同步至服务端。</p></div></div>
+        <div class="scene"><div><h4>交卷与判分</h4><p>倒计时到零自动交卷，用户也可手动交卷（未答题目需二次确认）。系统自动判分——类别与等级需全部答对该题才计分，生成成绩记录与逐题作答明细并持久化存储。</p></div></div>
+        <div class="scene"><div><h4>成绩查看</h4><p>交卷后即时跳转成绩详情页。管理员可在考核列表中查看本场所有参与人员的成绩汇总；检验员仅可查看自己的成绩与历史记录。</p></div></div>
+      </div>
+
+      <h3 class="subh">6.4 模拟练习流程</h3>
+      <ul class="ticks">
+        <li>检验员在"模拟练习"页自选题量与单题时长，点击即可发起，无需管理员审批，随时可发起、可重复发起</li>
+        <li>系统从全平台已发布样照中随机抽题，每次发起独立随机（不像正式考核那样创建时锁定共享题目）</li>
+        <li>交卷后立即显示正确率与逐题解析，记录仅发起人本人可见，不生成机构级或平台级汇总，不参与统计看板与排名</li>
+      </ul>
+
+      <h3 class="subh">6.5 用户与机构管理流程</h3>
+      <ul class="ticks">
+        <li>系统管理员仅管理各机构的机构管理员账号（新建/编辑/重置密码/启停用），不管理检验员账号；机构管理员只能创建和管理本机构检验员账号</li>
+        <li>新建账号系统生成/管理员设定初始密码，密码以加密形式存储，并强制标记"需重置密码"，用户下次登录时需修改初始密码方可继续使用</li>
+        <li>管理员可对用户执行：编辑姓名、重置密码、启用/停用；<b>不可停用当前登录账号本身</b></li>
+        <li>机构由系统管理员新建/编辑/禁用；机构禁用后其下所有用户账号同步停止登录能力，其机构已发布样照从样照总览与考核抽题池中隐藏（不删除数据），机构恢复启用后自动恢复可见</li>
+      </ul>
+    </section>
+
+    <!-- 7. 功能需求详述 -->
+    <section class="sec reveal" id="ch7">
+      <div class="kicker">07 — Functional Requirements</div>
+      <h2 class="sech">功能需求</h2>
+
+
+      <!-- 7.1 登录模块 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.1 登录模块</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>统一账号认证入口，按角色路由至对应首页，安全策略保障账号体系可信。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>账号密码登录：</b>服务端校验通过后签发登录凭证（Token/Session）</li>
+              <li><b>角色路由：</b>登录后按角色（系统管理员/机构管理员/检验员）路由至对应统计看板</li>
+              <li><b>安全策略：</b>密码不可逆哈希加密、全站 HTTPS、连续登录失败阈值锁定、会话超时与自动续期</li>
+              <li><b>异常统一提示：</b>账号或密码错误（不区分原因，防账号枚举）；账号被停用/机构被禁用分别提示</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>输入正确账号密码点击登录</td><td>校验通过，跳转至对应角色统计看板</td></tr>
+              <tr><td>AC2</td><td>输入错误密码点击登录</td><td>提示"账号或密码错误"（不区分具体原因）</td></tr>
+              <tr><td>AC3</td><td>连续登录失败达到阈值</td><td>账号短时锁定并提示</td></tr>
+              <tr><td>AC4</td><td>已停用账号尝试登录</td><td>提示"账号已停用，请联系系统管理员"</td></tr>
+              <tr><td>AC5</td><td>所属机构已禁用时登录</td><td>提示"所属机构已停用，请联系系统管理员"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7.2 统计看板 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.2 统计看板</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>用户登录后需要第一时间了解整体进展，管理者需要快速定位异常（待审核积压、机构成绩下滑），检验员需要看到个人成长轨迹。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>系统管理员视角：</b>4 项概览卡片（全国样照/机构/用户/待审核数），待审核数 >0 标红可点击跳转，近 6 月均分趋势折线图，等级分布柱状图可点击下钻</li>
+              <li><b>机构管理员视角：</b>数据限定本机构范围，趋势图 + 等级分布仅统计本机构已发布样照</li>
+              <li><b>检验员视角：</b>个人维度卡片（参加次数/最高分/均分/最近得分），个人历次得分折线图</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>系统管理员登录后进入统计看板</td><td>4 张概览卡片显示全国全量数据，待审核数 >0 时红色显示</td></tr>
+              <tr><td>AC2</td><td>系统管理员点击待审核卡片</td><td>跳转至样照管理页，自动筛选"待审核"状态</td></tr>
+              <tr><td>AC3</td><td>机构管理员登录后进入统计看板</td><td>所有数据限定为本机构，看不到其他机构数据</td></tr>
+              <tr><td>AC4</td><td>本机构无任何样照时进入统计看板</td><td>概览卡片显示"0"，趋势图显示"暂无数据"</td></tr>
+              <tr><td>AC5</td><td>检验员从未参加过考核时进入统计看板</td><td>均分显示"—"，趋势图显示"暂无数据"</td></tr>
+              <tr><td>AC6</td><td>任一角色图表加载失败</td><td>显示"加载失败，点击重试"，支持手动刷新</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>数值 ≥10000 时显示"9999+"，防止布局溢出</li>
+        </ul>
+      </div>
+
+      <!-- 7.3 样照总览与3D查看 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.3 样照总览与 3D 查看</h3><span class="core-tag">核心模块</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>实物样照只能看固定角度，缺陷难以立体呈现；样照覆盖情况不透明，管理者不知道哪些类型×等级的样照还有缺口。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>样照矩阵总览：</b>类型×等级二维矩阵，有数据单元格显示缩略图和数量角标，点击进入 3D 详情</li>
+              <li><b>3D 点云查看：</b>支持旋转/缩放视角切换，右侧信息面板展示元数据</li>
+              <li><b>缺陷同步对比：</b>缺陷点云与主体在同一场景同步旋转，立体呈现缺陷空间位置</li>
+              <li><b>类别管理（仅系统管理员）：</b>新增/编辑/软删除蚕茧类型，3 天内可恢复</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>任一角色进入样照总览，页面加载完成</td><td>类型×等级矩阵正常展示，已发布样照在对应位置显示缩略图</td></tr>
+              <tr><td>AC2</td><td>点击无样照的单元格</td><td>弹出"该类型暂无样照"，不跳转</td></tr>
+              <tr><td>AC3</td><td>点击有样照的单元格</td><td>跳转至 3D 详情页</td></tr>
+              <tr><td>AC4</td><td>在 3D 详情页拖拽旋转和滚轮缩放点云</td><td>点云实时响应用户交互</td></tr>
+              <tr><td>AC5</td><td>旋转附带缺陷文件的样照</td><td>缺陷点云与主体点云同步旋转</td></tr>
+              <tr><td>AC6</td><td>同类型同等级有多份样照时点击左右箭头</td><td>页内切换至上一份/下一份</td></tr>
+              <tr><td>AC7</td><td>点云加载超过 15 秒</td><td>中止加载，提示"加载超时，请刷新重试"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li><b>文件格式</b>：仅支持 PLY 格式。格式不符时阻止加载并提示</li>
+          <li><b>文件大小</b>：单文件 ≤5MB，超限拦截并提示</li>
+          <li><b>顶点数</b>：点云 ≤50 万顶点。超限时弹出确认并提供简化渲染选项</li>
+          <li><b>帧率保护</b>：渲染帧率持续低于 15fps 时自动降低渲染密度</li>
+          <li><b>空状态</b>：某类型×等级无样照时单元格显示"暂无"</li>
+        </ul>
+      </div>
+
+      <!-- 7.4 样照管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.4 样照管理</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>样照上传、审核、发布流程缺乏标准化管理手段；已发布样照被随意修改会导致考核标准失准。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>上传：</b>选择类型+等级（自动预览编号），上传 PLY 文件（必填）+ 缺陷文件（选填），保存草稿或提交审核</li>
+              <li><b>编辑管控：</b>草稿可自由编辑，不影响状态；已发布或审核拒绝样照编辑后须填写修改说明，提交后状态自动回退"待审核"，杜绝标准被随意篡改</li>
+              <li><b>审核工作流：</b>筛选栏即时过滤，预览 3D 点云，通过 / 拒绝（须填理由 ≤200 字）/ 下架（二次确认）</li>
+              <li><b>删除规则：</b>仅草稿和已下架状态可删除，二次确认后不可恢复；若该样照已被任意正式考核或模拟练习引用，禁止物理删除</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>机构管理员点击"上传样照"</td><td>打开上传弹窗，样照编号根据所选类型和等级自动预览生成</td></tr>
+              <tr><td>AC2</td><td>未选择样照文件时查看按钮状态</td><td>"保存草稿"和"提交审核"按钮置灰不可点击</td></tr>
+              <tr><td>AC3</td><td>必填字段（类型、等级、采集日期）为空时提交</td><td>对应字段标红并提示"请填写必填项"</td></tr>
+              <tr><td>AC4</td><td>编辑已发布样照，未填写"修改说明"就提交</td><td>提交按钮置灰，无法提交</td></tr>
+              <tr><td>AC5</td><td>编辑已发布样照后成功提交</td><td>样照状态变为"待审核"，不再对检验员可见</td></tr>
+              <tr><td>AC6</td><td>系统管理员点击待审核样照"通过"</td><td>状态变为"已发布"，对检验员可见</td></tr>
+              <tr><td>AC7</td><td>系统管理员点击"拒绝"但未填拒绝理由</td><td>无法确认拒绝</td></tr>
+              <tr><td>AC8</td><td>系统管理员点击已发布样照"下架"并二次确认</td><td>状态变为"已下架"，对检验员不可见</td></tr>
+              <tr><td>AC9</td><td>上传过程中网络中断，重试 3 次均失败</td><td>提示上传失败并保留已选文件信息</td></tr>
+              <tr><td>AC10</td><td>删除一份已被正式考核或模拟练习引用的"已下架"样照</td><td>删除按钮禁止操作或提交后报错，提示"该样照已被考核或练习引用，无法删除"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>编辑已发布样照时状态自动回退"待审核"——这是保障标准稳定性的关键设计</li>
+          <li>草稿状态样照不会被任何考核/练习引用，因此恒可删除；已下架样照需先校验引用关系</li>
+        </ul>
+      </div>
+
+      <!-- 7.5 考核管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.5 考核管理</h3><span class="core-tag">核心模块</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>传统培训考核依赖人工出题和评分，效率低、标准不统一，考核结果可信度存疑。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>创建考核：</b>参数化设置（名称/题数/单人作答时长/开考时间/结束时间/参与范围），随机抽题 + 手动调节类别等级比例；题目在创建（或编辑保存）时即锁定，同一场考核所有参与者作答同一套题</li>
+              <li><b>全屏答题：</b>左侧 3D 点云查看器 + 预设视角，右侧类别等级判定，底部进度网格可点击跳转，顶部倒计时</li>
+              <li><b>评分规则：</b>类型和等级同时正确才得分，任一错误计 0 分——与实际检验标准一致</li>
+              <li><b>作答保障：</b>倒计时归零自动交卷 · 每 30 秒自动暂存，防止意外关闭或网络中断导致答案丢失</li>
+              <li><b>成绩查看：</b>大号得分 + 通过标记 + 逐题解析 + 按类别/等级正确率进度条，系统管理员可按机构筛选</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>管理员点击"发布考核"</td><td>弹出考核设置弹窗，所有参数有默认值</td></tr>
+              <tr><td>AC2</td><td>开启随机模式</td><td>类别和等级比例自动均分，输入框置灰不可修改</td></tr>
+              <tr><td>AC3</td><td>关闭随机模式，手动设类别比例合计不为 100%</td><td>提示"类别比例合计须为 100%"，无法创建</td></tr>
+              <tr><td>AC4</td><td>管理员完成所有参数设置，点击"创建考核"</td><td>考核立即出现在列表中；开考时间早于等于当前时间则状态为"进行中"，否则为"未开始"</td></tr>
+              <tr><td>AC5</td><td>检验员点击进行中且未参加过的考核的"开始考核"</td><td>进入全屏答题界面</td></tr>
+              <tr><td>AC6</td><td>答题中选择类别和等级后点击"保存并下一题"</td><td>当前题在进度网格中标记为绿色，跳至下一题</td></tr>
+              <tr><td>AC7</td><td>倒计时 ≤5 分钟</td><td>倒计时数字变为红色闪烁</td></tr>
+              <tr><td>AC8</td><td>答题时类别正确但等级错误</td><td>该题得 0 分</td></tr>
+              <tr><td>AC9</td><td>检验员得分 ≥60 查看成绩页</td><td>得分显示绿色并标注"恭喜通过"</td></tr>
+              <tr><td>AC10</td><td>系统管理员查看考核成绩时按机构筛选</td><td>仅显示所选机构的检验员成绩</td></tr>
+              <tr><td>AC11</td><td>创建人编辑一场"未开始"的考核并保存</td><td>参数更新，题目按新参数重新锁定；"进行中""已结束"的考核无编辑入口</td></tr>
+              <tr><td>AC12</td><td>管理员删除一场"未开始"且尚无人作答的考核</td><td>二次确认后删除成功，从列表移除</td></tr>
+              <tr><td>AC13</td><td>机构管理员创建考核时尝试勾选本机构以外的机构</td><td>机构复选框禁用/不可选，只能面向本机构；跨机构联合考核仅系统管理员可发起</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>可用样照数少于设定题数、或按当前类别/等级比例无法凑齐题数时，提示调整题数或比例，不允许创建</li>
+          <li><b>仅"未开始"状态的考核可编辑参数或删除</b>；一旦进入"进行中"（到达开考时间），参数与题目均不可再变更，删除入口消失，以保证考核的严肃性和已产生作答记录的可追溯性</li>
+          <li>删除"未开始"考核前需校验无人作答；正常情况下未开始的考核不可能有作答记录</li>
+          <li>检验员不可重复参加同一场考核</li>
+          <li>未答题目标记为"跳过"，得分 0，不影响其他题目计分</li>
+        </ul>
+      </div>
+
+      <!-- 7.6 模拟练习 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.6 模拟练习</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>检验员日常需要低门槛的自主练习手段来熟悉三维样照判读，正式考核次数有限、心理压力大，不适合作为日常训练工具；需要一个不计成绩、可随时开始的练习通道。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>自主发起：</b>检验员自选题目数量与单题时长，点击即可开始，无需管理员审批</li>
+              <li><b>随机抽题：</b>系统从全平台已发布样照中随机抽取，不做机构范围限制，每次发起独立随机，不像正式考核那样锁定共享题目</li>
+              <li><b>仅个人可见：</b>练习结果只有本人可见，不计入任何排名或统计报表，不作为培训档案的一部分</li>
+              <li><b>练习历史：</b>可查看历次练习的题量、用时、正确率与逐题解析</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>检验员在"模拟练习"页选择题量与单题时长并发起</td><td>立即进入练习答题界面，无需等待审批</td></tr>
+              <tr><td>AC2</td><td>练习中倒计时归零或点击交卷</td><td>自动/手动交卷，跳转至练习结果页，显示正确率与逐题解析</td></tr>
+              <tr><td>AC3</td><td>检验员查看"练习历史"</td><td>仅显示本人发起的历次练习记录，不显示他人数据</td></tr>
+              <tr><td>AC4</td><td>管理员查看统计看板或成绩报表</td><td>模拟练习数据不参与统计，不与正式考核成绩混淆</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>已发布样照总量少于所选题量时，提示减少题量后重试</li>
+          <li>练习记录仅保存于练习发起人可见范围内，不支持跨用户查看，不生成机构级汇总</li>
+          <li>练习不受"重复参加"限制，同一用户可随时反复发起</li>
+        </ul>
+      </div>
+
+      <!-- 7.7 权限与组织管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><h3>7.7 权限与组织管理</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>多机构场景下缺乏灵活的角色权限和数据隔离机制；机构接入流程繁琐，管理员账号创建和机构注册分离导致体验断裂。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>用户管理：</b>搜索 + 多维度筛选（角色/机构/状态），角色权限控制可见范围和可操作项</li>
+              <li><b>机构管理：</b>卡片网格展示，新建机构同步创建管理员账号，一步完成接入</li>
+              <li><b>安全约束：</b>不可停用自己 · 删除机构须先清空用户 · 停用机构后所有用户会话即时失效 · 关键操作留日志</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>系统管理员在用户管理页查看筛选栏</td><td>有机构下拉筛选器，可筛选任意机构的机构管理员</td></tr>
+              <tr><td>AC2</td><td>机构管理员在用户管理页查看筛选栏</td><td>没有机构下拉筛选器，表格仅显示本机构用户</td></tr>
+              <tr><td>AC3</td><td>系统管理员新建用户选择角色</td><td>仅出现"机构管理员"一个选项</td></tr>
+              <tr><td>AC4</td><td>新建机构但未填写管理员账号/密码就提交</td><td>提示必填，无法创建</td></tr>
+              <tr><td>AC5</td><td>删除机构但该机构下仍有活跃用户</td><td>提示"该机构下还有 N 个用户，请先转移或删除所有用户"</td></tr>
+              <tr><td>AC6</td><td>系统管理员停用某机构并确认</td><td>该机构所有用户 5 秒后强制登出</td></tr>
+              <tr><td>AC7</td><td>任一管理员尝试停用自己的账号</td><td>按钮置灰不可点击或提示"不可停用自己"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>用户名唯一，新增/编辑时实时校验，已存在时提示</li>
+          <li>新建机构管理员账号时，账号/姓名/密码三者皆必填，一步完成机构+管理员创建</li>
+          <li>停用机构后当前在线用户 5 秒内强制下线——权限变更即时生效，不留窗口期</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. 数据需求概述 -->
+    <section class="sec reveal" id="ch8">
+      <div class="kicker">08 — Data Requirements</div>
+      <h2 class="sech">数据需求概述</h2>
+      <p class="lead">系统需要管理五类核心数据实体：</p>
+
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">用户数据</div></div><div class="hd">账号、角色（系统管理员/机构管理员/检验员）、所属机构、状态（启用/停用）。用户按机构归属，角色决定操作权限</div></div>
+        <div class="hrow"><div class="hl"><div class="t">样照数据</div></div><div class="hd">蚕茧类型、质量等级（1-7 级）、样照点云文件、可选的缺陷点云文件、采集日期、备注说明。样照有 5 种状态（草稿/待审核/已发布/审核拒绝/已下架），按机构隔离。已有审核记录的样照需保留审核人、审核时间及拒绝理由</div></div>
+        <div class="hrow"><div class="hl"><div class="t">考核数据</div></div><div class="hd">考核名称、参与机构范围、总题数、单人作答时长、开考时间与结束时间，以及题目锁定列表（创建/编辑保存时生成，全体参与者共用）。状态（未开始/进行中/已结束）由开考/结束时间与当前时间实时计算得出，不单独存储；仅"未开始"状态可编辑或删除</div></div>
+        <div class="hrow"><div class="hl"><div class="t">考核记录数据</div></div><div class="hd">每次答题产生一条记录，包含所属考核、答题用户、得分、逐题答案详情、提交时间和答题耗时。这是个人能力评估和团队统计分析的数据基础</div></div>
+        <div class="hrow"><div class="hl"><div class="t">模拟练习数据</div></div><div class="hd">练习场次（发起人、题量、单题时长、发起时间）与逐题作答详情。仅发起人本人可见，不参与任何统计报表或排名，与正式考核数据完全隔离</div></div>
+      </div>
+      <p>数据按机构隔离，机构管理员只能访问本机构范围内的数据；系统管理员可查看全平台汇总统计及本人创建的跨机构联考数据。关键操作（删除、审核、重置密码、停用机构等）需记录操作日志。</p>
+    </section>
+
+    <!-- 9. 非功能性需求 -->
+    <section class="sec reveal" id="ch9">
+      <div class="kicker">09 — Non-Functional Requirements</div>
+      <h2 class="sech">非功能性需求</h2>
+
+      <h3 class="subh">9.1 性能要求</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>指标</th><th>目标</th><th>用户可感知性</th></tr></thead>
+          <tbody>
+            <tr><td>点云加载</td><td>50 万顶点（上限）&lt; 3s</td><td>用户点击样照后的等待感</td></tr>
+            <tr><td>3D 操作流畅度</td><td>渲染帧率 ≥30fps</td><td>操作跟手，不卡顿</td></tr>
+            <tr><td>页面切换</td><td>&lt; 1s</td><td>浏览连贯，不出现长时间白屏</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">9.2 兼容性</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>维度</th><th>范围</th></tr></thead>
+          <tbody>
+            <tr><td>浏览器</td><td>Chrome 89+ / Edge 89+ / Firefox 108+</td></tr>
+            <tr><td>操作系统</td><td>Windows 10+ / macOS 11+ / Linux 主流发行版</td></tr>
+            <tr><td>屏幕</td><td>PC ≥1024px（最佳体验 1280px+）</td></tr>
+            <tr><td>WebGL</td><td>需支持 WebGL 2.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">9.3 安全要求</h3>
+      <ul class="ticks">
+        <li>用户密码不明文存储</li>
+        <li>机构间数据严格隔离。考核可见范围：机构管理员可看到本机构参与的所有考核（不论创建人），但仅能编辑/删除自己创建的；系统管理员仅能看到和管理自己创建的跨机构联考（≥2机构）；检验员只能看到本机构参与的考核。同一机构允许多个管理员账号</li>
+        <li>关键操作（删除、下架、重置密码）需二次确认</li>
+        <li>关键操作日志可追溯</li>
+      </ul>
+    </section>
+
+    <!-- 10. 指标体系与埋点 -->
+    <section class="sec reveal" id="ch10">
+      <div class="kicker">10 — Metrics & Analytics</div>
+      <h2 class="sech">指标体系与埋点</h2>
+
+      <h3 class="subh">10.1 核心页面 PV/UV</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>页面</th><th>路由</th><th>统计口径</th></tr></thead>
+          <tbody>
+            <tr><td>登录页</td><td><code>/login</code></td><td>登录成功/失败率，日活 UV</td></tr>
+            <tr><td>统计看板</td><td><code>/dashboard</code></td><td>各角色使用频率差异</td></tr>
+            <tr><td>样照总览</td><td><code>/samples</code></td><td>高频查看的类别，筛选行为</td></tr>
+            <tr><td>样照详情（3D）</td><td><code>/samples/:id</code></td><td>查看时长，视角切换次数（衡量 3D 功能使用深度）</td></tr>
+            <tr><td>样照管理</td><td><code>/samples/manage</code></td><td>上传/编辑/审核的操作频次和耗时</td></tr>
+            <tr><td>考核答题页</td><td><code>/exams/:id/answer</code></td><td>开始时间、答题进度、中断和恢复事件。是转化漏斗的关键节点</td></tr>
+            <tr><td>考核成绩页</td><td><code>/exams/:id/result</code></td><td>得分分布、各板块的查看时长</td></tr>
+            <tr><td>模拟练习页</td><td><code>/practice</code></td><td>发起次数、题量分布，衡量检验员自主学习活跃度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">10.2 三大转化漏斗</h3>
+      <div class="scenes">
+        <div class="scene"><div><h4>漏斗一：样照查看路径</h4><p>登录 → 进入样照总览 → 打开 3D 查看 → 切换视角/对比缺陷。关注「总览→3D 查看」转化率，若低于 30% 需优化矩阵入口设计。</p></div></div>
+        <div class="scene"><div><h4>漏斗二：考核完成路径</h4><p>进入考核页面 → 开始答题 → 完成所有题目 → 提交 → 查看成绩。关注「开始→完成」转化率，若退出率高于 40% 需分析题目难度和技术中断原因。</p></div></div>
+        <div class="scene"><div><h4>漏斗三：样照上架路径</h4><p>开始上传 → 保存草稿 → 提交审核 → 审核通过 → 正式发布。关注「提交审核→通过」的平均耗时，若超过 48 小时需优化审核流程。</p></div></div>
+      </div>
+
+      <h3 class="subh">10.3 业务核心指标</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="mdim">Usage</div>
+          <div class="mname">用户活跃度</div>
+          <p><b>目标：</b>上线 6 个月内覆盖 5 家机构，月活跃用户 ≥50 人，检验员月均登录 ≥8 次</p>
+        </div>
+        <div class="metric">
+          <div class="mdim">Coverage</div>
+          <div class="mname">样照覆盖度</div>
+          <p><b>目标：</b>7 种类型×7 个等级的样照覆盖率 ≥80%，每家机构至少上传 10 份样照</p>
+        </div>
+        <div class="metric">
+          <div class="mdim">Performance</div>
+          <div class="mname">考核通过率</div>
+          <p><b>目标：</b>整体通过率 ≥70%</p>
+        </div>
+        <div class="metric">
+          <div class="mdim">Efficiency</div>
+          <div class="mname">培训效率</div>
+          <p><b>目标：</b>新员工上岗培训周期从 1-2 个月缩短至 1 个月以内</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 11. 竞品分析 -->
+    <section class="sec reveal" id="ch11">
+      <div class="kicker">11 — Competitive Analysis</div>
+      <h2 class="sech">竞品分析</h2>
+
+      <h3 class="subh">11.1 现有方案对比</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>方案</th><th>3D 点云</th><th>在线考核</th><th>多机构管理</th><th>标准化</th><th>费用</th></tr></thead>
+          <tbody>
+            <tr><td>实物样照（目前主流）</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td>高（维护成本）</td></tr>
+            <tr><td>2D 照片替代</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td>低</td></tr>
+            <tr><td><b>蚕茧三维样照系统</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>中等</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">11.2 差异化优势</h3>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">3D 点云渲染</div><div class="p">核心壁垒</div></div><div class="hd">目前市场上没有面向蚕茧检验的 PLY 点云在线查看产品。这是本系统的核心壁垒</div></div>
+        <div class="hrow"><div class="hl"><div class="t">缺陷同步对比</div><div class="p">独有能力</div></div><div class="hd">主体点云与缺陷点云在同一场景中同步旋转，立体呈现缺陷的空间位置和形态</div></div>
+        <div class="hrow"><div class="hl"><div class="t">考核闭环</div><div class="p">完整链路</div></div><div class="hd">创建考核 → 自动抽题 → 3D 答题 → 自动评分 → 成绩统计，完整链路不依赖任何外部系统</div></div>
+        <div class="hrow"><div class="hl"><div class="t">原生多机构架构</div><div class="p">组织适配</div></div><div class="hd">数据按机构隔离的同时支持跨机构数据对比，适配全国纤检体系的组织架构</div></div>
+      </div>
+    </section>
+
+    <!-- 12. 异常与边界场景 -->
+    <section class="sec reveal" id="ch12">
+      <div class="kicker">12 — Edge Cases & Exceptions</div>
+      <h2 class="sech">异常与边界场景</h2>
+      <p class="lead">正常流程之外的异常情况处理策略，确保系统在边界条件下的鲁棒性。</p>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">上传中断</div><div class="p">网络断开</div></div><div class="hd">自动重试 3 次，间隔递增（2s/4s/8s），全失败后提示用户并保留已选文件信息</div></div>
+        <div class="hrow"><div class="hl"><div class="t">连续驳回</div><div class="p">同一份被拒 3 次</div></div><div class="hd">系统标记并提示机构管理员"请核实样照质量后重新采集"</div></div>
+        <div class="hrow"><div class="hl"><div class="t">考核中断</div><div class="p">关闭浏览器</div></div><div class="hd">已答题目每 30 秒自动暂存。重新登录后弹窗"检测到未完成的考核，是否继续？"</div></div>
+        <div class="hrow"><div class="hl"><div class="t">考核超时</div><div class="p">倒计时归零</div></div><div class="hd">已答题目自动提交，未答题目标记为跳过（0 分）</div></div>
+        <div class="hrow"><div class="hl"><div class="t">并发编辑</div><div class="p">两人同时编辑</div></div><div class="hd">后保存者提示"该样照已被他人修改，请刷新后重新编辑"</div></div>
+        <div class="hrow"><div class="hl"><div class="t">删除保护</div><div class="p">机构仍有用户</div></div><div class="hd">禁止删除，提示"该机构下还有 N 个用户，请先转移或删除所有用户"</div></div>
+        <div class="hrow"><div class="hl"><div class="t">样照被下架</div><div class="p">已被抽入考核</div></div><div class="hd">已生成的考核题目与成绩不受影响；仅停止该样照被抽取进入新考核</div></div>
+        <div class="hrow"><div class="hl"><div class="t">删除已被引用的样照</div><div class="p">草稿/已下架状态</div></div><div class="hd">若该样照已被任意正式考核或模拟练习引用，禁止物理删除，提示"该样照已被考核或练习引用，无法删除"</div></div>
+        <div class="hrow"><div class="hl"><div class="t">类别被删除</div><div class="p">进入宽限期</div></div><div class="hd">宽限期内类别及样照从总览和考核池隐藏，历史记录仍可追溯查看</div></div>
+        <div class="hrow"><div class="hl"><div class="t">类别宽限期已到但样照仍被引用</div><div class="p">后台定时清理</div></div><div class="hd">未被引用的样照按计划物理清除；已被考核/练习引用的样照及其所属类别保留（仍处于软删除状态），待引用解除后下次自动重试清理，管理端提示受影响样照数量</div></div>
+        <div class="hrow"><div class="hl"><div class="t">机构被禁用</div><div class="p">即时生效</div></div><div class="hd">该机构下已登录用户后续请求被拒绝并强制登出，样照与考核数据保留但隐藏，恢复启用后自动恢复</div></div>
+        <div class="hrow"><div class="hl"><div class="t">用户重置密码</div><div class="p">管理员操作</div></div><div class="hd">重置后强制下次登录修改密码，避免弱密码长期使用</div></div>
+      </div>
+    </section>
+
+    <!-- 13. 版本规划 -->
+    <section class="sec reveal" id="ch13">
+      <div class="kicker">13 — Roadmap</div>
+      <h2 class="sech">版本规划</h2>
+
+      <h3 class="subh">13.1 V1.0 交付时间表</h3>
+      <div class="mstone">
+        <div class="mrow"><div class="md">第 1-2 周</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">M1 · 原型设计</div><div class="md2">交互原型、PRD V1.0 定稿。6 大模块低保真原型覆盖核心用户路径</div></div></div>
+        <div class="mrow"><div class="md">第 3-6 周</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">M2 · 核心开发</div><div class="md2">统计看板、样照总览（含 3D 渲染）、样照管理（含审核状态机）、考核管理（含答题+评分）、模拟练习</div></div></div>
+        <div class="mrow"><div class="md">第 7-8 周</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">M3 · 集成测试</div><div class="md2">权限模型验证、数据隔离测试、边界异常用例测试、性能基线测试。修复所有 P0/P1 级别 Bug</div></div></div>
+        <div class="mrow"><div class="md">第 9-10 周</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">M4 · 内部验证</div><div class="md2">第一阶段灰度上线（1 家友好纤检所）。收集真实使用反馈，修复阻断性问题</div></div></div>
+        <div class="mrow"><div class="md">第 11-14 周</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">M5 · 小范围灰度</div><div class="md2">第二阶段灰度上线（3-5 家纤检所）。验证多机构场景，达到关键指标基线后准备全量上线</div></div></div>
+        <div class="mrow"><div class="md">第 15 周</div><div class="mdotwrap"><div class="mdot"></div></div><div class="mc"><div class="mt">M6 · 全量上线</div><div class="md2">面向所有目标纤检所开放。进入持续运营与迭代优化阶段</div></div></div>
+      </div>
+
+      <h3 class="subh">13.2 灰度策略</h3>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">第一阶段</div><div class="p">内部验证 · 第 9-10 周（2 周）</div></div><div class="hd"><b>范围</b>：项目组内部 + 1 家友好纤检所（白名单机制）。<b>目标</b>：验证核心链路可用性，收集严重 Bug</div></div>
+        <div class="hrow"><div class="hl"><div class="t">第二阶段</div><div class="p">小范围灰度 · 第 11-14 周（4 周）</div></div><div class="hd"><b>范围</b>：3-5 家纤检所，按机构维度灰度。验证多机构数据隔离、并发考核、权限模型</div></div>
+        <div class="hrow"><div class="hl"><div class="t">第三阶段</div><div class="p">全量上线 · 第 15 周起</div></div><div class="hd"><b>前提</b>：零 P0 Bug，关键漏斗达标（样照查看转化率 ≥25%，考核完成率 ≥60%），安全审计通过</div></div>
+      </div>
+
+      <h3 class="subh">13.3 后续版本方向</h3>
+      <div class="road">
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">V1.0</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-faint)">原型版本 · 当前</span></div>
+          <h4>核心功能验证</h4>
+          <p>完成 6 大核心模块：统计看板、样照总览、样照管理、考核管理、模拟练习、权限与组织管理。覆盖登录系统。验证产品可行性和用户接受度。</p>
+          <div class="why"><b>目标：</b>完成原型验证，收集 3-5 家纤检所使用反馈。<b>优先级：P0</b></div>
+        </div>
+        <div class="rcard p1">
+          <div class="rt"><span class="pr">V1.2</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-faint)">中期规划 · 6-12 个月</span></div>
+          <h4>体验优化与扩展</h4>
+          <p>移动端 H5 适配、数据大屏展示、批量导入导出 Excel、通知提醒系统、外部 API 接口开放。</p>
+          <div class="why"><b>目标：</b>支持外出检验场景，提升移动端体验；开放数据对接能力。<b>优先级：P1</b></div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">V2.0</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-faint)">远期规划 · 12 个月+</span></div>
+          <h4>智能化升级</h4>
+          <p>AI 辅助缺陷识别（基于点云的机器学习分类）、检验员能力画像、跨机构数据对比分析、点云在线编辑工具。</p>
+          <div class="why"><b>目标：</b>引入 AI 能力，实现智能化检验辅助。<b>优先级：P2</b></div>
+        </div>
+      </div>
+
+      <div class="note"><strong>迭代原则 —</strong> 每个版本发布后收集使用数据与用户反馈 2-4 周，再确定下一版本优先级。不包含的需求若被 ≥3 家机构共同提出，可提前纳入当前版本。V1.0 原型阶段完成后，根据反馈决定是否需要 V1.1 修复版本再做 V1.2 功能版本。</div>
+    </section>
+
+  </article>
+</div>
+
+<footer class="foot" style="max-width:1180px;margin:0 auto;padding:24px 26px 48px 238px;">
+  <span>蚕茧三维电子样照系统 PRD · v1.0 · 2024-05-10</span>
+  <span>产品需求文档</span>
+</footer>
+
+<script>
+// ==================== 自绘协作流程组件 ====================
+const SW_LANES = [
+  {icon:'building-2',  label:'机构管理员'},                 // 0
+  {icon:'shield-check',label:'系统管理员'},                 // 1
+  {icon:'cpu',         label:'系统'},                       // 2
+  {icon:'users',       label:'机构管理员 / 系统管理员'},     // 3
+  {icon:'user-check',  label:'检验员'},                     // 4
+  {icon:'cpu',         label:'系统（服务端）'}                // 5
+];
+
+const SW_DATA = [
+  // ============ 图2：样照协作流程 ============
+  { lanes:[0,1],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'① 上传样照',s:'选择类别/等级，上传 PLY 点云文件'},
+      {id:'B1',lane:1,row:3,type:'step',t:'③ 查看待审核样照'},
+      {id:'B2',lane:1,row:4,type:'decision',t:'④ 审核判断'},
+      {id:'C2',lane:1,row:5,type:'step',t:'⑤ 审核通过 · 已发布',s:'进入样照总览 + 考核抽题池'},
+      {id:'B4',lane:1,row:5,type:'alert',t:'⑥ 审核拒绝',s:'含拒绝原因'},
+      {id:'A2',lane:0,row:7,type:'step',t:'⑦ 查看原因，编辑重提交',s:'修正后重新提交审核 → 回到步骤②'},
+    ],
+    edges:[
+      {from:'A1',to:'B1'},
+      {from:'B1',to:'B2'},
+      {from:'B2',to:'C2',label:'通过'},
+      {from:'B2',to:'B4',label:'拒绝'},
+      {from:'B4',to:'A2'},
+    ]
+  },
+  // ============ 图3：考核协作流程 ============
+  { lanes:[3,4,5],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'① 创建考核',s:'名称/范围/题量/时长/开考·结束时间'},
+      {id:'A2',lane:0,row:2,type:'step',t:'② 按比例锁定题目',s:'校验已发布样照总量是否满足'},
+      {id:'B1',lane:1,row:3,type:'step',t:'③ 查看进行中考核'},
+      {id:'B2',lane:1,row:4,type:'step',t:'④ 点击开始考核'},
+      {id:'C1',lane:2,row:5,type:'step',t:'⑤ 读取已锁定题目',s:'生成本人专属作答记录'},
+      {id:'B3',lane:1,row:6,type:'step',t:'⑥ 逐题作答',s:'三维查看 + 选择类别/等级'},
+      {id:'C2',lane:2,row:7,type:'step',t:'实时保存作答进度'},
+      {id:'B4',lane:1,row:7,type:'step',t:'⑦ 交卷',s:'手动 或 倒计时自动'},
+      {id:'C3',lane:2,row:8,type:'step',t:'⑧ 自动判分',s:'生成成绩记录 + 作答明细'},
+      {id:'B5',lane:1,row:9,type:'step',t:'查看个人成绩与逐题明细'},
+      {id:'A6',lane:0,row:9,type:'end',t:'查看本场考核成绩汇总'}
+    ],
+    edges:[
+      {from:'A1',to:'A2'},
+      {from:'A2',to:'B1'},
+      {from:'B1',to:'B2'},
+      {from:'B2',to:'C1'},
+      {from:'C1',to:'B3'},
+      {from:'B3',to:'C2',label:'实时同步'},
+      {from:'B3',to:'B4'},
+      {from:'B4',to:'C3'},
+      {from:'C3',to:'B5'},
+      {from:'C3',to:'A6'}
+    ]
+  }
+];
+
+function swBuild(container, data){
+  container.innerHTML = '';
+  const lanes = data.lanes;
+  const n = lanes.length;
+  const colsStyle = `repeat(${n}, 1fr)`;
+  // 始终按容器实际可用宽度等分泳道，不强制最小宽度，避免横向溢出/滚动条
+  container.style.width = '100%';
+  container.style.minWidth = '0';
+
+  const headers = document.createElement('div');
+  headers.className = 'sw-headers';
+  headers.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{
+    const l = SW_LANES[gi];
+    const h = document.createElement('div');
+    h.className = 'sw-head'; h.dataset.lane = gi;
+    h.innerHTML = `<span class="ic"><i data-lucide="${l.icon}"></i></span><span>${l.label}</span>`;
+    headers.appendChild(h);
+  });
+  container.appendChild(headers);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'sw-body-wrap';
+  const bg = document.createElement('div');
+  bg.className = 'sw-bg';
+  bg.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{ const i2=document.createElement('i'); i2.dataset.lane=gi; bg.appendChild(i2); });
+  wrap.appendChild(bg);
+
+  const body = document.createElement('div');
+  body.className = 'sw-body';
+  body.style.gridTemplateColumns = colsStyle;
+  const maxRow = Math.max(...data.nodes.map(nd=>nd.row));
+  body.style.gridTemplateRows = `repeat(${maxRow}, minmax(0,auto))`;
+
+  const nodeEls = {};
+  // 按 (lane, row) 分组，同一格多个节点均分宽度
+  const cellMap = {};
+  data.nodes.forEach(nd=>{
+    const k = nd.lane+'-'+nd.row;
+    if(!cellMap[k]) cellMap[k] = [];
+    cellMap[k].push(nd);
+  });
+  Object.values(cellMap).forEach(group=>{
+    const wrapper = document.createElement('div');
+    const first = group[0];
+    wrapper.style.gridColumn = (first.lane+1);
+    wrapper.style.gridRow = first.row;
+    if(group.length > 1){
+      wrapper.style.display = 'flex';
+      wrapper.style.gap = '10px';
+      wrapper.className = 'sw-cell-group';
+    }
+    body.appendChild(wrapper);
+    group.forEach(nd=>{
+      const el = document.createElement('div');
+      el.className = `sw-node type-${nd.type}`;
+      if(group.length > 1) el.style.flex = '1';
+      el.dataset.lane = lanes[nd.lane];
+      el.innerHTML = `<div class="t">${nd.t}</div>` + (nd.s? `<div class="s">${nd.s}</div>`:'');
+      wrapper.appendChild(el);
+      nodeEls[nd.id] = el;
+    });
+  });
+
+  wrap.appendChild(body);
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','sw-edges');
+  wrap.appendChild(svg);
+
+  container.appendChild(wrap);
+
+  if(window.lucide) lucide.createIcons();
+
+  requestAnimationFrame(()=>{
+    const cRect = wrap.getBoundingClientRect();
+    const rectOf = (el)=>{
+      const r = el.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left, top:r.top-cRect.top, bottom:r.bottom-cRect.top,
+        cx:(r.left+r.right)/2-cRect.left, cy:(r.top+r.bottom)/2-cRect.top,
+        w:r.width, h:r.height};
+    };
+    const headerEls = headers.querySelectorAll('.sw-head');
+    const laneRects = Array.from(headerEls).map(h=>{
+      const r = h.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left};
+    });
+    const gutterX = (i)=> (laneRects[i].right + laneRects[i+1].left)/2;
+    const gutterUse = {};
+
+    svg.setAttribute('width', wrap.scrollWidth);
+    svg.setAttribute('height', wrap.scrollHeight);
+    const markerId = 'm'+Math.random().toString(36).slice(2,9);
+    const markerWarnId = 'mw'+Math.random().toString(36).slice(2,9);
+    svg.innerHTML = `<defs>
+      <marker id="${markerId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker>
+      <marker id="${markerWarnId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43f5e"/></marker>
+    </defs>`;
+
+    const labels = [];
+    const occupied = data.nodes.map(nd=>{ const r = rectOf(nodeEls[nd.id]); return {l:r.left,r:r.right,t:r.top,b:r.bottom}; });
+
+    data.edges.forEach(e=>{
+      const s = rectOf(nodeEls[e.from]);
+      const t = rectOf(nodeEls[e.to]);
+      let d, midX, midY;
+      const color = e.warn ? '#f43f5e' : '#a8a196';
+      const marker = e.warn ? markerWarnId : markerId;
+      if(e.loop){
+        let gx = gutterX(e.gutter);
+        const key = e.gutter;
+        gutterUse[key] = (gutterUse[key]||0) + 1;
+        gx += (gutterUse[key]%2===0? 1:-1) * Math.ceil(gutterUse[key]/2) * 15;
+        const sp = e.exit==='left' ? {x:s.left,y:s.cy} : {x:s.right,y:s.cy};
+        const tp = e.entry==='left' ? {x:t.left,y:t.cy} : {x:t.right,y:t.cy};
+        d = `M ${sp.x} ${sp.y} L ${gx} ${sp.y} L ${gx} ${tp.y} L ${tp.x} ${tp.y}`;
+        midX = gx; midY = (sp.y+tp.y)/2;
+      } else if(e.lateral){
+        const leftFirst = s.cx < t.cx;
+        const sp = leftFirst ? {x:s.right,y:s.cy} : {x:s.left,y:s.cy};
+        const tp = leftFirst ? {x:t.left,y:t.cy} : {x:t.right,y:t.cy};
+        d = `M ${sp.x} ${sp.y} L ${tp.x} ${tp.y}`;
+        midX = (sp.x+tp.x)/2; midY = (sp.y+tp.y)/2;
+      } else {
+        const sy = s.bottom, ty = t.top;
+        let my = ty - 18;
+        if(my <= sy+8) my = (sy+ty)/2;
+        d = `M ${s.cx} ${sy} L ${s.cx} ${my} L ${t.cx} ${my} L ${t.cx} ${ty}`;
+        midX = t.cx; midY = my;
+      }
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke', color);
+      path.setAttribute('stroke-width', e.warn? '1.6':'1.4');
+      path.setAttribute('stroke-linejoin','round');
+      path.setAttribute('stroke-linecap','round');
+      if(e.loop || e.dashed) path.setAttribute('stroke-dasharray','5,4');
+      path.setAttribute('marker-end', `url(#${marker})`);
+      svg.appendChild(path);
+      if(e.label) labels.push({x:midX, y:midY, text:e.label, warn:e.warn});
+    });
+
+    const estW = (txt)=> Math.min(150, txt.length*11 + 14);
+    const estH = 18;
+    const placed = [];
+    const overlaps = (a,b)=> a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    labels.forEach(l=>{
+      let w = estW(l.text), h = estH;
+      let x = l.x, y = l.y;
+      let box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+      let tries = 0;
+      while(tries < 10 && (occupied.some(o=>overlaps(box,o)) || placed.some(p=>overlaps(box,p)))){
+        y += 15;
+        box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+        tries++;
+      }
+      placed.push(box);
+      l.x = x; l.y = y;
+    });
+
+    labels.forEach(l=>{
+      const el = document.createElement('div');
+      el.className = 'sw-edge-label' + (l.warn? ' warn':'');
+      el.style.left = l.x+'px';
+      el.style.top = l.y+'px';
+      el.textContent = l.text;
+      wrap.appendChild(el);
+    });
+  });
+}
+
+function initSwimlanes(){
+  const containers = document.querySelectorAll('.swimlane[data-swim]');
+  if(!containers.length) return;
+  containers.forEach(c=> swBuild(c, SW_DATA[+c.dataset.swim]));
+}
+
+let __swResizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(__swResizeTimer);
+  __swResizeTimer = setTimeout(initSwimlanes, 200);
+});
+
+function bootSwimlanes(){
+  if(!window.lucide){ return setTimeout(bootSwimlanes,120); }
+  initSwimlanes();
+}
+bootSwimlanes();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=> setTimeout(initSwimlanes,60)); }
+
+// ---- mermaid ----
+function initMermaid(){
+  if(!window.__mermaid){ return setTimeout(initMermaid,120); }
+  window.__mermaid.initialize({
+    startOnLoad:false, securityLevel:'loose', theme:'base',
+    fontFamily:"'Noto Sans SC',sans-serif",
+    themeVariables:{
+      primaryColor:'#f0fdfa', primaryBorderColor:'#14b8a6', primaryTextColor:'#0f766e',
+      lineColor:'#94a3b8', fontSize:'13px',
+      secondaryColor:'#fff1f2', tertiaryColor:'#ecfdf5'
+    }
+  });
+  window.__mermaid.run({ querySelector:'.mermaid' });
+}
+initMermaid();
+
+// ---- lucide ----
+function relucide(){ if(window.lucide){ lucide.createIcons(); } else setTimeout(relucide,120); }
+relucide();
+
+// ---- scroll spy ----
+const links = [...document.querySelectorAll('.sidx a')];
+const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[e.target.id]?.classList.add('active'); }});
+},{rootMargin:'-20% 0px -70% 0px'});
+['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13','ch14'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+// ---- reveal on scroll ----
+const rev = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+</body>
+</html>

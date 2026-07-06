@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobHunt OS — PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..600&family=Space+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.__mermaid = mermaid;
+</script>
+<style>
+/* ══════════════════════════════════════ Group A: Global Foundation ══════════════════════════════════════ */
+
+
+:root{
+  --paper:#f4f1ea; --paper-2:#ebe6da; --ink:#1c1a17; --ink-soft:#4a463f;
+  --ink-faint:#8a8378; --line:#d9d3c6; --line-soft:#e6e1d6;
+  --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-400:#818cf8;
+  --indigo-500:#6366f1; --indigo-600:#4f46e5; --indigo-700:#4338ca;
+  --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; --violet:#8b5cf6;
+  --g50:#f8fafc; --g100:#f1f5f9; --g200:#e2e8f0; --g300:#cbd5e1;
+  --g400:#94a3b8; --g500:#64748b; --g600:#475569; --g700:#334155;
+  --g800:#1e293b; --g900:#0f172a;
+  --clay:#c2502e; --clay-soft:#e07a52;
+  --serif:'Fraunces','Noto Serif SC',Georgia,serif;
+  --sans:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Space Mono','Noto Sans SC',monospace;
+  --shadow-plate:0 1px 0 var(--line),0 18px 40px -20px rgba(28,26,23,.28),0 4px 12px -6px rgba(28,26,23,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(99,102,241,.05),transparent 38%),
+    radial-gradient(circle at 88% 30%,rgba(194,80,46,.045),transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+::selection{background:var(--indigo-500);color:#fff}
+
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+
+
+/* ══════════════════════════════════════ Group B: Layout Shell ══════════════════════════════════════ */
+
+/* ===== top bar ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:60;
+  display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(244,241,234,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.topbar .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--indigo-500),var(--indigo-700));
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px;box-shadow:0 4px 10px -3px rgba(79,70,229,.5)}
+.topbar .tnav{margin-left:auto;display:flex;gap:2px}
+.topbar .tnav a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;
+  padding:6px 11px;border-radius:7px;transition:.15s}
+.topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
+@media(max-width:900px){.topbar .tnav{display:none}}
+
+
+/* ===== shell ===== */
+.shell{max-width:1180px;margin:0 auto;padding:56px 26px 120px;display:grid;
+  grid-template-columns:212px 1fr;gap:48px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr;gap:0}}
+
+
+/* ===== side index ===== */
+.sidx{position:sticky;top:84px;align-self:start}
+@media(max-width:900px){.sidx{display:none}}
+.sidx .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.sidx ol{list-style:none;counter-reset:s}
+.sidx li{counter-increment:s}
+.sidx a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);
+  font-size:13.5px;padding:7px 0;border-bottom:1px dashed transparent;transition:.18s}
+.sidx a::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);transition:.18s}
+.sidx a:hover{color:var(--ink);padding-left:4px}
+.sidx a.active{color:var(--indigo-600);font-weight:500}
+.sidx a.active::before{color:var(--indigo-500)}
+
+
+/* ===== article ===== */
+.art{min-width:0;max-width:760px}
+.sec{padding:64px 0;border-top:1px solid var(--line-soft);scroll-margin-top:84px}
+.sec:first-of-type{border-top:none;padding-top:8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--clay)}
+h1.disp{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.025em}
+h2.sech{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}
+h3.subh{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:30px 0 12px}
+.lead{font-size:18px;color:var(--ink-soft)}
+.art p{font-size:15.5px;color:var(--ink-soft);margin:12px 0}
+.art strong{color:var(--ink);font-weight:600}
+.art a.inl{color:var(--indigo-600);text-decoration:none;border-bottom:1.5px solid var(--indigo-100)}
+
+
+/* ===== hero ===== */
+.hero{padding:74px 0 30px}
+.hero .scrollcue{margin-top:42px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-faint);
+  display:flex;align-items:center;gap:8px}
+
+
+
+/* ══════════════════════════════════════ Group C: Common Reusable Blocks ══════════════════════════════════════ */
+
+/* ===== generic blocks ===== */
+.note{border-left:3px solid var(--indigo-500);background:linear-gradient(90deg,var(--indigo-50),transparent);
+  padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink-soft)}
+.note.clay{border-color:var(--clay);background:linear-gradient(90deg,rgba(194,80,46,.07),transparent)}
+ul.ticks{list-style:none;margin:14px 0;display:grid;gap:9px}
+ul.ticks li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-soft)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;
+  background:var(--clay);transform:rotate(45deg)}
+ul.ticks li b{color:var(--ink);font-weight:600}
+
+
+/* persona cards */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+@media(max-width:680px){.personas{grid-template-columns:1fr}}
+.persona{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-plate)}
+.persona .ph{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.persona .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);
+  font-weight:600;font-size:20px;color:#fff}
+.persona .nm{font-family:var(--serif);font-weight:600;font-size:18px}
+.persona .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+.persona dl{display:grid;gap:10px;margin-top:4px}
+.persona dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.persona dd{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+
+
+/* scenario rail */
+.scenes{display:grid;gap:0;margin:26px 0;counter-reset:sc}
+.scene{counter-increment:sc;display:grid;grid-template-columns:54px 1fr;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.scene::before{content:counter(sc);font-family:var(--serif);font-size:30px;font-weight:500;color:var(--indigo-400);line-height:1}
+.scene h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.scene p{margin:0;font-size:14px}
+
+
+
+/* ══════════════════════════════════════ Group D: Feature Module System ══════════════════════════════════════ */
+
+/* ===== feature module ===== */
+.fmod{margin:38px 0;padding-top:30px;border-top:1px solid var(--line-soft)}
+.fmod-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+.fmod-no{font-family:var(--mono);font-size:12px;color:var(--ink-faint)}
+.fmod-ic{width:38px;height:38px;border-radius:10px;background:var(--indigo-50);border:1px solid var(--indigo-100);
+  display:grid;place-items:center;color:var(--indigo-600)}
+.fmod-ic svg{width:19px;height:19px}
+.fmod h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.015em}
+.fmod .core-tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:999px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:680px){.fgrid{grid-template-columns:1fr}}
+.fbox{background:#fffdf8;border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.fbox .ft{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.fbox.pain .ft{color:var(--rose)} .fbox.feat .ft{color:var(--indigo-600)} .fbox.dec .ft{color:var(--clay)}
+.fbox.wide{grid-column:1/-1}
+.fbox ul{list-style:none;display:grid;gap:7px}
+.fbox li{font-size:13.5px;color:var(--ink-soft);padding-left:15px;position:relative}
+.fbox li::before{content:"–";position:absolute;left:0;color:var(--ink-faint)}
+.fbox li b{color:var(--ink);font-weight:600}
+.fbox p{font-size:13.5px;margin:0}
+
+
+
+/* ══════════════════════════════════════ Group E: Data Display Components ══════════════════════════════════════ */
+
+/* ===== 数据表 dtable ===== */
+.dtable-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;box-shadow:var(--shadow-plate)}
+table.dtable{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px;min-width:520px}
+table.dtable th{background:linear-gradient(135deg,var(--indigo-50),transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dtable td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+table.dtable tr:last-child td{border-bottom:none}
+table.dtable td.ok{color:var(--emerald);font-weight:700;text-align:center}
+table.dtable td.no{color:var(--ink-faint);text-align:center}
+table.dtable td.center{text-align:center}
+table.dtable code{font-family:var(--mono);font-size:11.5px;background:var(--g100);padding:1px 6px;border-radius:4px;color:var(--indigo-700)}
+
+
+/* ===== highlight table ===== */
+.htable{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffdf8;box-shadow:var(--shadow-plate)}
+.hrow{display:grid;grid-template-columns:200px 1fr;gap:0;border-top:1px solid var(--line-soft)}
+.hrow:first-child{border-top:none}
+@media(max-width:620px){.hrow{grid-template-columns:1fr}}
+.hrow .hl{padding:15px 18px;background:linear-gradient(135deg,var(--indigo-50),transparent);border-right:1px solid var(--line-soft)}
+@media(max-width:620px){.hrow .hl{border-right:none;border-bottom:1px solid var(--line-soft)}}
+.hrow .hl .t{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hrow .hl .p{font-size:11.5px;color:var(--clay);font-family:var(--mono);margin-top:4px}
+.hrow .hd{padding:15px 18px;font-size:13.5px;color:var(--ink-soft)}
+
+
+/* ===== AC table ===== */
+.ac-table{margin:18px 0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-plate)}
+.ac-table table{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px}
+.ac-table th{background:linear-gradient(135deg,#ecfdf5,transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;border-bottom:1px solid var(--line)}
+.ac-table th:first-child{width:60px;text-align:center}
+.ac-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+.ac-table td:first-child{text-align:center;font-family:var(--mono);font-size:11px;color:var(--emerald);font-weight:600}
+.ac-table tr:last-child td{border-bottom:none}
+
+
+
+/* ══════════════════════════════════════ Group F: Diagram (Mermaid) ══════════════════════════════════════ */
+
+/* mermaid */
+.diagram{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0;box-shadow:var(--shadow-plate);overflow-x:auto}
+.mermaid svg{max-width:100%;height:auto}
+pre.mermaid{white-space:pre-wrap;word-break:break-word}
+.diagram .dh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.diagram .dh .n{width:22px;height:22px;border-radius:6px;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+.mermaid{display:flex;justify-content:center;font-family:var(--sans)!important}
+
+
+
+/* ══════════════════════════════════════ Group G: Roadmap & Timeline ══════════════════════════════════════ */
+
+/* ===== roadmap ===== */
+.road{display:grid;gap:14px;margin:24px 0}
+.rcard{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow-plate);position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.rcard.p0::before{background:var(--clay)}.rcard.p1::before{background:var(--indigo-500)}.rcard.p2::before{background:var(--g300)}
+.rcard .rt{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.rcard .pr{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:6px}
+.rcard.p0 .pr{background:var(--clay);color:#fff}.rcard.p1 .pr{background:var(--indigo-500);color:#fff}.rcard.p2 .pr{background:var(--g200);color:var(--g600)}
+.rcard h4{font-family:var(--serif);font-size:18px;font-weight:600}
+.rcard p{font-size:13.5px;margin:6px 0}
+.rcard .why{font-size:12.5px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:9px;margin-top:10px}
+.rcard .why b{color:var(--clay)}
+.nope{display:grid;gap:8px;margin-top:18px}
+.nope .ni{display:flex;gap:11px;align-items:baseline;font-size:13.5px;color:var(--ink-soft)}
+.nope .ni span.x{color:var(--rose);font-family:var(--mono);font-weight:700;flex-shrink:0}
+.nope .ni b{color:var(--ink)}
+
+
+/* ===== 里程碑时间线 ===== */
+.mstone{display:grid;margin:22px 0}
+.mstone .mrow{display:grid;grid-template-columns:104px 20px 1fr;gap:0}
+.mstone .mrow .md{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);padding-top:2px}
+.mstone .mrow .mdotwrap{display:flex;flex-direction:column;align-items:center}
+.mstone .mrow .mdot{width:9px;height:9px;border-radius:50%;background:var(--indigo-500);margin-top:5px;flex-shrink:0}
+.mstone .mrow .mline{flex:1;width:1.5px;background:var(--line);margin-top:2px;min-height:20px}
+.mstone .mrow:last-child .mline{display:none}
+.mstone .mrow .mc{padding:0 0 26px 14px}
+.mstone .mrow .mc .mt{font-weight:600;color:var(--ink);font-size:14.5px}
+.mstone .mrow .mc .md2{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+
+
+/* ══════════════════════════════════════ Group H: Metrics ══════════════════════════════════════ */
+
+/* ===== metrics ===== */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+@media(max-width:620px){.metrics{grid-template-columns:1fr}}
+.metric{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow-plate)}
+.metric .mdim{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.metric .mname{font-family:var(--serif);font-size:17px;font-weight:600;margin:5px 0 6px}
+.metric p{font-size:13px;margin:0}
+.northstar{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.northstar::after{content:"★";position:absolute;right:-10px;bottom:-26px;font-size:120px;color:rgba(99,102,241,.16);line-height:1}
+.northstar .nl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-400)}
+.northstar .nv{font-family:var(--serif);font-size:26px;font-weight:600;margin:6px 0 8px}
+.northstar p{color:#cdc8bd;font-size:14px;position:relative;z-index:2}
+
+/* ===== swimlane（自绘泳道图组件，替代 mermaid 泳道图） ===== */
+.swimlane{--lane-0-bg:#eff6ff;--lane-0-line:#3b82f6;--lane-0-ink:#1e40af;
+  --lane-1-bg:#f0fdf4;--lane-1-line:#22c55e;--lane-1-ink:#166534;
+  --lane-2-bg:#f5f3ff;--lane-2-line:#8b5cf6;--lane-2-ink:#5b21b6;
+  --lane-3-bg:#eff6ff;--lane-3-line:#3b82f6;--lane-3-ink:#1e40af;
+  --lane-4-bg:#f0fdfa;--lane-4-line:#14b8a6;--lane-4-ink:#115e59;
+  --lane-5-bg:#f5f3ff;--lane-5-line:#8b5cf6;--lane-5-ink:#5b21b6;
+  position:relative;width:100%;min-width:0}
+.swimlane .sw-headers{display:grid;column-gap:30px;padding:0 16px;border-radius:10px 10px 0 0;overflow:hidden}
+.swimlane .sw-head{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 11px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:center;border-bottom:2.5px solid transparent}
+.swimlane .sw-head .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.swimlane .sw-head .ic svg{width:14px;height:14px}
+.swimlane .sw-head[data-lane="0"]{background:var(--lane-0-bg);border-color:var(--lane-0-line);color:var(--lane-0-ink)}
+.swimlane .sw-head[data-lane="0"] .ic{background:var(--lane-0-line);color:#fff}
+.swimlane .sw-head[data-lane="1"]{background:var(--lane-1-bg);border-color:var(--lane-1-line);color:var(--lane-1-ink)}
+.swimlane .sw-head[data-lane="1"] .ic{background:var(--lane-1-line);color:#fff}
+.swimlane .sw-head[data-lane="2"]{background:var(--lane-2-bg);border-color:var(--lane-2-line);color:var(--lane-2-ink)}
+.swimlane .sw-head[data-lane="2"] .ic{background:var(--lane-2-line);color:#fff}
+.swimlane .sw-head[data-lane="3"]{background:var(--lane-3-bg);border-color:var(--lane-3-line);color:var(--lane-3-ink)}
+.swimlane .sw-head[data-lane="3"] .ic{background:var(--lane-3-line);color:#fff}
+.swimlane .sw-head[data-lane="4"]{background:var(--lane-4-bg);border-color:var(--lane-4-line);color:var(--lane-4-ink)}
+.swimlane .sw-head[data-lane="4"] .ic{background:var(--lane-4-line);color:#fff}
+.swimlane .sw-head[data-lane="5"]{background:var(--lane-5-bg);border-color:var(--lane-5-line);color:var(--lane-5-ink)}
+.swimlane .sw-head[data-lane="5"] .ic{background:var(--lane-5-line);color:#fff}
+.swimlane .sw-body-wrap{position:relative;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.swimlane .sw-bg{position:absolute;inset:0;display:grid;column-gap:30px;padding:0 16px;z-index:1;pointer-events:none}
+.swimlane .sw-bg i{opacity:.35}
+.swimlane .sw-bg i[data-lane="0"]{background:var(--lane-0-bg)}
+.swimlane .sw-bg i[data-lane="1"]{background:var(--lane-1-bg)}
+.swimlane .sw-bg i[data-lane="2"]{background:var(--lane-2-bg)}
+.swimlane .sw-bg i[data-lane="3"]{background:var(--lane-3-bg)}
+.swimlane .sw-bg i[data-lane="4"]{background:var(--lane-4-bg)}
+.swimlane .sw-bg i[data-lane="5"]{background:var(--lane-5-bg)}
+.swimlane .sw-body{position:relative;z-index:2;display:grid;column-gap:30px;
+  row-gap:46px;padding:26px 16px;grid-auto-rows:minmax(0,auto)}
+.swimlane svg.sw-edges{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.sw-node{position:relative;z-index:4;background:#fffdf8;border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;box-shadow:0 1px 2px rgba(28,26,23,.06);font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.sw-node .t{font-weight:600;color:var(--ink);font-size:12.5px}
+.sw-node .s{font-size:11px;color:var(--ink-faint);margin-top:2px}
+.sw-node[data-lane="0"]{border-color:var(--lane-0-line);background:linear-gradient(180deg,#fff,var(--lane-0-bg) 220%)}
+.sw-node[data-lane="1"]{border-color:var(--lane-1-line);background:linear-gradient(180deg,#fff,var(--lane-1-bg) 220%)}
+.sw-node[data-lane="2"]{border-color:var(--lane-2-line);background:linear-gradient(180deg,#fff,var(--lane-2-bg) 220%)}
+.sw-node[data-lane="3"]{border-color:var(--lane-3-line);background:linear-gradient(180deg,#fff,var(--lane-3-bg) 220%)}
+.sw-node[data-lane="4"]{border-color:var(--lane-4-line);background:linear-gradient(180deg,#fff,var(--lane-4-bg) 220%)}
+.sw-node[data-lane="5"]{border-color:var(--lane-5-line);background:linear-gradient(180deg,#fff,var(--lane-5-bg) 220%)}
+.sw-node.type-decision{border-style:dashed;border-width:1.4px}
+.sw-node.type-decision .t::before{content:"◆ ";font-size:9px;letter-spacing:0}
+.sw-node.type-alert{background:#fff1f2;border-color:#ef4444;color:#991b1b}
+.sw-node.type-alert .t{color:#991b1b}
+.sw-node.type-alert .s{color:#be123c}
+.sw-node.type-alert-amber{background:#fff7ed;border-color:#f97316;color:#9a3412}
+.sw-node.type-alert-amber .t{color:#9a3412}
+.sw-node.type-alert-amber .s{color:#c2410c}
+.sw-node.type-end{background:var(--ink);border-color:var(--ink);color:#d8d3c8}
+.sw-node.type-end .t{color:#fff}
+.sw-node.type-end .s{color:#a39d90}
+.sw-edge-label{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fffdf8;
+  border:1px solid var(--line-soft);border-radius:5px;padding:1.5px 6px;font-family:var(--mono);
+  font-size:10px;color:var(--ink-faint);white-space:nowrap;pointer-events:none}
+.sw-edge-label.warn{color:#be123c;border-color:rgba(244,63,94,.35);background:#fff1f2}
+.sw-edge-label.warn-amber{color:#9a3412;border-color:rgba(249,115,22,.35);background:#fff7ed}
+@media(max-width:680px){
+  .swimlane .sw-headers,.swimlane .sw-bg,.swimlane .sw-body{column-gap:12px}
+  .swimlane .sw-headers,.swimlane .sw-bg{padding:0 8px}
+  .swimlane .sw-body{padding:16px 8px;row-gap:36px}
+  .swimlane .sw-head{padding:9px 4px 8px;font-size:9.5px}
+  .sw-node{padding:7px 7px;font-size:10.5px}
+  .sw-node .t{font-size:11px}
+  .sw-node .s{font-size:9.5px}
+}
+
+
+
+
+
+/* ══════════════════════════════════════ Group I: Footer ══════════════════════════════════════ */
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+</style>
+
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="mark">J</span>JobHunt OS</div>
+  <nav class="tnav">
+    <a href="#doc-control">文档</a><a href="#overview">概述</a><a href="#personas">用户</a>
+    <a href="#scope">范围</a><a href="#process">流程</a><a href="#features">功能</a>
+    <a href="#data">数据</a><a href="#nfr">NFR</a><a href="#metrics">指标</a>
+    <a href="#competitor">竞品</a><a href="#roadmap">规划</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="sidx">
+    <div class="lbl">目录 / Contents</div>
+    <ol>
+      <li><a href="#doc-control">文档信息</a></li>
+      <li><a href="#overview">产品概述</a></li>
+      <li><a href="#personas">用户画像与场景</a></li>
+      <li><a href="#scope">项目范围</a></li>
+      <li><a href="#process">业务流程与状态机</a></li>
+      <li><a href="#features">功能需求</a></li>
+      <li><a href="#data">数据需求概述</a></li>
+      <li><a href="#nfr">非功能性需求</a></li>
+      <li><a href="#metrics">指标体系与埋点</a></li>
+      <li><a href="#competitor">竞品分析</a></li>
+      <li><a href="#roadmap">版本规划</a></li>
+    </ol>
+  </aside>
+
+  <article class="art">
+    <!-- HERO -->
+    <header class="hero reveal" id="top">
+      <div class="kicker">Product Requirements Document · v1.0 · 2026-05-01</div>
+      <h1 class="disp">像管理项目一样，<br>管理你的求职。</h1>
+      <p class="lead" style="margin-top:22px">JobHunt OS 把简历制作、投递追踪、面试日程管理与 AI 简历优化整合进一块看板——本地优先、数据自持、零技术门槛。</p>
+      <div class="scrollcue"><i data-lucide="arrow-down" style="width:13px;height:13px"></i>下滑阅读，或点击右侧目录跳转</div>
+    </header>
+
+    <!-- 1. 文档信息 -->
+    <section class="sec reveal" id="doc-control">
+      <div class="kicker">01 — Document Control</div>
+      <h2 class="sech">文档信息</h2>
+
+      <div class="dtable-wrap" style="margin-bottom:22px">
+        <table class="dtable">
+          <thead><tr><th>项目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>产品名称</b></td><td>JobHunt OS</td></tr>
+            <tr><td><b>文档版本</b></td><td>v1.0</td></tr>
+            <tr><td><b>编写人</b></td><td>产品</td></tr>
+            <tr><td><b>文档状态</b></td><td>正式版</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.1 修订历史</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>版本</th><th>日期</th><th>作者</th><th>变更说明</th></tr></thead>
+          <tbody>
+            <tr><td>v1.0</td><td>2026-05-01</td><td>产品</td><td>初版定稿</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">1.2 术语说明</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>术语</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>JD（Job Description）</td><td>目标岗位的职位描述，AI 优化以此为依据</td></tr>
+            <tr><td>母版简历 / 定制简历</td><td>母版为维护中的主简历，定制版为针对具体岗位派生的版本</td></tr>
+            <tr><td>投递阶段</td><td>求职从投递到最终结果的状态节点（初筛→笔试→面试→Offer 等）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 产品概述 -->
+    <section class="sec reveal" id="overview">
+      <div class="kicker">02 — Overview</div>
+      <h2 class="sech">产品概述</h2>
+
+      <h3 class="subh">2.1 产品定位</h3>
+      <p>JobHunt OS 是一站式求职管理工具，帮助求职者把<strong>投递记录、简历版本、面试日程</strong>三件事管在一个地方，并通过数据复盘优化求职策略。</p>
+      <div class="note clay"><strong>核心原则：</strong>数据自持、隐私优先、零门槛启动。</div>
+
+      <h3 class="subh">2.2 需求来源</h3>
+      <p>求职季的典型问题来自对目标用户的访谈和自身经验：</p>
+      <ul class="ticks">
+        <li>投了几十上百家公司，进度散落在招聘 App、邮箱、Excel 里，记不清谁该跟进</li>
+        <li>多家面试时间冲突，临场才知道撞车</li>
+        <li>一份简历海投所有岗位，缺乏针对性</li>
+        <li>求职结束后想复盘"哪个渠道最有效、哪版简历邀面率最高"，却没有数据</li>
+      </ul>
+
+      <h3 class="subh">2.3 四大模块</h3>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">首页看板</div></div><div class="hd">打开就能看到整体进展、待办事项、数据复盘</div></div>
+        <div class="hrow"><div class="hl"><div class="t">简历管理</div></div><div class="hd">维护一份主简历，针对重点岗位快速派生定制版</div></div>
+        <div class="hrow"><div class="hl"><div class="t">投递看板</div></div><div class="hd">每家公司投递进度不遗漏，拖拽推进，自动提醒</div></div>
+        <div class="hrow"><div class="hl"><div class="t">日程看板</div></div><div class="hd">面试不撞车，点开就知道哪家公司、怎么进会议</div></div>
+      </div>
+
+      <h3 class="subh">2.4 北极星指标</h3>
+      <div class="northstar"><div class="nl">★ North Star</div><div class="nv">面试邀请率</div><p>它直接连接产品价值（更好的简历 + 更系统的管理）与用户真实目标（拿到面试）。</p></div>
+    </section>
+
+    <!-- 3. 用户画像与场景 -->
+    <section class="sec reveal" id="personas">
+      <div class="kicker">03 — Users & Scenarios</div>
+      <h2 class="sech">用户画像与场景</h2>
+
+      <h3 class="subh">3.1 用户画像</h3>
+      <p>目标用户是需要同时投递多家、想系统化管理求职过程的求职者，应届与社招通用，不限行业和岗位。</p>
+      <div class="personas">
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#6366f1,#4338ca)">林</div>
+            <div><div class="nm">小林</div><div class="role">应届生 · 海投型</div></div>
+          </div>
+          <dl>
+            <div><dt>状态</dt><dd>秋招/春招季，同时投 50+ 家，跨城市跨岗位</dd></div>
+            <div><dt>痛点</dt><dd>进度记不清、面试撞车、不知道哪版简历有效</dd></div>
+            <div><dt>诉求</dt><dd>一个地方看清全部进度，面试不漏不撞，简历快速调整</dd></div>
+          </dl>
+        </div>
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#c2502e,#e07a52)">哲</div>
+            <div><div class="nm">阿哲</div><div class="role">社招跳槽 · 精投型</div></div>
+          </div>
+          <dl>
+            <div><dt>状态</dt><dd>在职找工作，目标明确，投递量小但每家都重视</dd></div>
+            <div><dt>痛点</dt><dd>简历按 JD 精修太慢，面试协调和记录耗时</dd></div>
+            <div><dt>诉求</dt><dd>AI 按 JD 高效优化简历，每家公司面试历程完整留档</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="subh">3.2 核心使用场景</h3>
+      <div class="scenes">
+        <div class="scene"><div><h4>录入与追踪</h4><p>新建投递卡片（公司/岗位/渠道/薪资），拖拽推进阶段，系统自动标记需跟进项。</p></div></div>
+        <div class="scene"><div><h4>简历优化</h4><p>进入 AI 工作区，粘贴 JD，批量或逐条优化经历，对比改动后逐条采纳，导出针对该岗位的 PDF。</p></div></div>
+        <div class="scene"><div><h4>面试日程联动</h4><p>投递推进到面试阶段时弹窗建议创建日程，周/月视图查看，冲突预警，一键进入会议链接。</p></div></div>
+        <div class="scene"><div><h4>求职复盘</h4><p>首页看板查看阶段转化漏斗、渠道效能排行、简历邀面率，识别最优渠道和最佳简历。</p></div></div>
+      </div>
+    </section>
+
+    <!-- 4. 项目范围 -->
+    <section class="sec reveal" id="scope">
+      <div class="kicker">04 — Scope</div>
+      <h2 class="sech">项目范围</h2>
+
+      <h3 class="subh">4.1 本期包含（v1.0）</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>模块</th><th>功能范围</th><th>优先级</th></tr></thead>
+          <tbody>
+            <tr><td>首页看板</td><td>关键指标卡、近期日程、待跟进列表、数据分析（漏斗+渠道+简历效能）</td><td class="center">P0</td></tr>
+            <tr><td>简历管理</td><td>母版编辑、定制版派生、PDF 导出、AI简历优化</td><td class="center">P0</td></tr>
+            <tr><td>投递看板</td><td>看板/列表双视图、拖拽推进、跟进记录、与日程联动</td><td class="center">P0</td></tr>
+            <tr><td>日程看板</td><td>周/月视图、新建/编辑/取消、冲突检测、今日提醒</td><td class="center">P0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>优先级依据：</strong>四大模块构成求职管理的闭环，用户从投递到复盘的核心链路。</div>
+
+      <h3 class="subh">4.2 本期不做</h3>
+      <div class="nope">
+        <div class="ni"><span class="x">✕</span><div><b>用户账号体系 / 云端同步</b> —— 违背"数据自持、隐私优先"定位，本期单机单用户</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>国际化简历模板 / 多语言</b> —— 非核心用户需求</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>移动端原生 App</b> —— 本期仅桌面浏览器</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>招聘方/HR 视角功能</b> —— 产品定位为求职者工具</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>自动批量投递 / 爬虫</b> —— 平台合规风险</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>系统日历同步（.ics 导出）</b> —— 列入 P2 后续规划</div></div>
+      </div>
+    </section>
+
+    <!-- 5. 业务流程与状态机 -->
+    <section class="sec reveal" id="process">
+      <div class="kicker">05 — Process & State Machine</div>
+      <h2 class="sech">业务流程与状态机</h2>
+
+      <h3 class="subh">5.1 投递 → 日程联动</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">1</span>投递 → 日程联动</div>
+        <div class="swimlane" data-swim="0"></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-faint);margin-top:10px">
+        <strong>流程说明：</strong>用户拖拽投递卡片推进阶段后，系统判断目标阶段类型——进入笔试/面试类阶段时弹窗建议创建日程，用户确认后系统创建日程并与投递记录关联，日程详情页可一键打开会议链接；进入终止态（已拒绝/已淘汰）时系统静默取消该投递所有未完成日程，无需用户二次确认。
+      </p>
+
+      <h3 class="subh">5.2 简历 → 效能统计</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">2</span>简历 → 效能统计</div>
+        <pre class="mermaid">flowchart TD
+    A["在线简历(母版)"] -->|"深拷贝"| B["定制简历(派生版)"]
+    H2["上传型简历(PDF解析)"] -.->|"手动设为母版"| A
+    A --> C["投递时关联简历"]
+    B --> C
+    H2 --> C
+    C --> D["投递记录"]
+    D --> E["统计使用次数"]
+    D --> F["统计面试邀请数"]
+    E --> G["邀面率 = 邀面数 / 使用数"]
+    F --> G
+    G --> H["标记最佳简历 → 首页展示"]
+    style G fill:#ecfdf5,stroke:#10b981
+    style H fill:#eef2ff,stroke:#6366f1</pre>
+      </div>
+
+      <h3 class="subh">5.3 AI 优化流程</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">3</span>AI 优化流程</div>
+        <div class="swimlane" data-swim="1"></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-faint);margin-top:10px">
+        <strong>流程说明：</strong>用户选择优化模式（JD匹配/自定义指令）与作用范围（批量/单条）后，系统将请求转发至用户自行配置的 AI 服务；AI 服务返回改写建议后，系统解析并生成增/删高亮的改动对比供用户逐条确认，采纳后写入简历，放弃则保留原文。请求超时或失败（普通模型 60s、推理模型 300s）时，用户会看到提示并可重试。
+      </p>
+
+      <h3 class="subh">5.4 数据聚合 → 看板</h3>
+      <div class="diagram">
+        <div class="dh"><span class="n">4</span>数据聚合 → 看板</div>
+        <pre class="mermaid">flowchart TD
+    A["全部投递记录"] --> B["数据分析"]
+    A --> C["待办与概览"]
+    B --> D["阶段转化漏斗\n各环节转化率"]
+    B --> E["渠道效能表\n按渠道分组"]
+    B --> F["简历效能表\n按简历分组"]
+    C --> G["待跟进提醒\n7天/14天两级"]
+    C --> H["关键指标卡\n本周 vs 上周趋势"]
+    style B fill:#eef2ff,stroke:#6366f1
+    style C fill:#ecfdf5,stroke:#10b981</pre>
+      </div>
+
+      <h3 class="subh">5.5 状态机</h3>
+      <p style="font-weight:600;color:var(--ink);margin-top:20px;">投递阶段状态流转：</p>
+      <ul class="ticks">
+        <li><b>初筛</b>：投递创建后的默认起始阶段，代表简历已投出、等待对方筛选反馈</li>
+        <li><b>笔试</b>：进入笔试环节，也可跳过直接进入某一轮面试</li>
+        <li><b>一面 / 二面 / 三面</b>：面试轮次</li>
+        <li><b>Offer</b>：收到录用通知，投递流程的正向终点</li>
+        <li><b>已拒绝</b>：终止态，指用户<b>主动放弃</b>该机会（如拒绝 Offer、主动退出流程），可在任意阶段发生</li>
+        <li><b>已淘汰</b>：终止态，指用户在该阶段被<b>被动淘汰</b>（如简历/表现未达标准被系统性刷掉），可在任意阶段发生，与"已拒绝"流转规则完全对称</li>
+      </ul>
+      <div class="diagram">
+        <div class="dh"><span class="n">5</span>投递阶段状态流转</div>
+        <div class="swimlane" data-swim="2"></div>
+      </div>
+      <p style="margin-top:12px">允许有限跳跃式推进（如初筛可直接进入一面），但仍需经过某一面试环节才能进入 Offer。<b>已拒绝</b>与<b>已淘汰</b>两条终止通道可在初筛~三面任一阶段发生，进入后自动清理关联的未完成日程。</p>
+
+      <p style="font-weight:600;color:var(--ink);margin-top:20px;">日程事件状态流转：</p>
+      <ul class="ticks">
+        <li><b>待完成</b>：日程创建后的默认状态，可编辑时间、地点、关联投递等核心字段</li>
+        <li><b>已完成</b>：用户手动标记完成后进入的终止态，不可再修改</li>
+        <li><b>已取消</b>：用户主动取消，或投递进入终止态时系统自动取消；可通过"恢复"重新回到待完成</li>
+      </ul>
+      <div class="diagram">
+        <div class="dh"><span class="n">6</span>日程事件状态机</div>
+        <pre class="mermaid">stateDiagram-v2
+    [*] --> 待完成
+    待完成 --> 已完成
+    待完成 --> 已取消
+    已取消 --> 待完成 : 恢复
+    已完成 --> [*]
+    已取消 --> [*]</pre>
+      </div>
+      <p style="margin-top:12px">已完成不可再改；已取消可恢复；仅待完成状态支持编辑核心字段。投递进入终止态时系统自动取消关联的未完成日程。</p>
+
+      <!-- ================================================================ -->
+      <!-- 5.6 异常分支处理逻辑 -->
+      <!-- ================================================================ -->
+      <h3 class="subh">5.6 异常分支处理逻辑</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th style="width:28%">异常场景</th><th>处理逻辑</th></tr></thead>
+          <tbody>
+            <tr><td>投递被拖回前一阶段</td><td>允许回退，不触发日程清理；已存在的后续阶段日程不会被自动取消，需用户在日程看板中手动处理</td></tr>
+            <tr><td>简历被删除但仍被投递记录引用</td><td>投递记录中该简历显示为"已失效简历"（标红），不影响投递本身的阶段推进与统计</td></tr>
+            <tr><td>母版简历被删除，存在由其派生的定制版</td><td>定制版为深拷贝而非引用，母版删除不影响已派生定制版的内容，仅该定制版的"来源简历"链接失效</td></tr>
+            <tr><td>AI 优化请求超时或失败</td><td>提示用户可重试，不影响已保存的简历原文，未采纳的改动不会写入</td></tr>
+            <tr><td>新建日程与已有日程时间冲突</td><td>软提示冲突，不阻止创建，由用户自行判断是否调整</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 功能需求 -->
+    <section class="sec reveal" id="features">
+      <div class="kicker">06 — Functional Requirements</div>
+      <h2 class="sech">功能需求</h2>
+
+      <!-- 6.1 首页看板 -->
+      <div class="fmod">
+        <div class="fmod-head"><span class="fmod-no">6.1</span><span class="fmod-ic"><i data-lucide="layout-dashboard"></i></span><h3>首页看板</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>用户打开应用后需要第一时间知道"整体进展如何、今天要做什么"。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li>欢迎区 + 快捷操作（新建投递、添加日程）</li>
+              <li>4 张关键指标卡（总投递/邀面率/Offer率/响应天数 + 本周趋势）</li>
+              <li>近期日程时间线 + 待跟进投递列表（7天/14天两级预警）</li>
+              <li>数据分析区：转化漏斗 + 渠道效能表 + 简历效能表，支持筛选</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>用户首次打开，无任何投递数据</td><td>"总投递"卡片显示 0；"邀面率/Offer率/响应天数"卡片显示"—"（分母为 0 无法计算），并展示"新建第一条投递"引导按钮</td></tr>
+              <tr><td>AC2</td><td>用户已有投递数据</td><td>4 张指标卡正确展示数值及趋势方向</td></tr>
+              <tr><td>AC3</td><td>某投递最后阶段变更距今 ≥7 天且状态为进行中</td><td>该投递出现在待跟进列表，标记为黄色</td></tr>
+              <tr><td>AC4</td><td>某投递最后阶段变更距今 ≥14 天且状态为进行中</td><td>该投递出现在待跟进列表，标记为红色</td></tr>
+              <tr><td>AC5</td><td>用户调整日期筛选为"近 7 天"</td><td>漏斗图、渠道表、简历表数据仅基于该时段内投递计算</td></tr>
+              <tr><td>AC6</td><td>点击待跟进项的"跟进"按钮</td><td>打开该投递的跟进弹窗</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>无投递数据时展示引导状态</li>
+          <li>投递超 1000 条时数据分析不卡顿</li>
+          <li>数据加载失败时提示重试，不展示陈旧数据</li>
+        </ul>
+      </div>
+
+      <!-- 6.2 简历管理 -->
+      <div class="fmod">
+        <div class="fmod-head"><span class="fmod-no">6.2</span><span class="fmod-ic"><i data-lucide="file-text"></i></span><h3>简历管理</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>一份简历海投命中率低；针对每个岗位手工改简历费时；多版本难以管理。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>三种简历来源：</b>母版维护 + 定制版派生（克隆自母版）+ PDF 上传（独立类型，不依赖母版）</li>
+              <li><b>结构化编辑：</b>5 区块表单（基本信息/教育/工作/项目/证书技能）</li>
+              <li><b>可见性控制：</b>每条经历可独立隐藏，导出时自动排除</li>
+              <li><b>效能统计：</b>每份简历关联投递数、邀面率，自动标记最佳</li>
+              <li><b>PDF 导出</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>用户未创建任何简历，进入简历管理页</td><td>引导创建简历（可选"新建母版"或"上传 PDF"两种方式）；从母版派生定制版的入口置灰（因无母版可派生），PDF 上传入口始终可用</td></tr>
+              <tr><td>AC2</td><td>用户创建一份母版，填写所有区块</td><td>完整度进度条反映各区块填写情况</td></tr>
+              <tr><td>AC3</td><td>用户从母版新建定制版</td><td>深拷贝母版全部内容，来源标记为克隆，可独立编辑</td></tr>
+              <tr><td>AC4</td><td>用户上传 PDF 文件（≤10MB）</td><td>生成独立的"上传型简历"卡片，不依赖任何母版，也不计入"定制版"统计</td></tr>
+              <tr><td>AC5</td><td>上传非 PDF 格式或超 10MB</td><td>拒绝上传并提示原因</td></tr>
+              <tr><td>AC6</td><td>新建/重命名简历时名称已存在</td><td>禁止保存，高亮提示"该名称已被使用"</td></tr>
+              <tr><td>AC7</td><td>一份定制简历被删除</td><td>引用该简历的投递记录中显示"已失效简历"标红</td></tr>
+              <tr><td>AC8</td><td>导出 PDF</td><td>隐藏标记的条目不出现在导出文件中</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>简历名称全局唯一，改名会影响已有投递的关联引用</li>
+          <li>同一简历在两处同时编辑时，后保存者覆盖，先保存者收到提示</li>
+        </ul>
+      </div>
+
+      <!-- 6.3 投递看板 -->
+      <div class="fmod">
+        <div class="fmod-head"><span class="fmod-no">6.3</span><span class="fmod-ic"><i data-lucide="send"></i></span><h3>投递看板</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>海投后进度散落各处；被拒后相关面试日程需要手工清理，容易遗漏。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>看板视图：</b>按阶段分列拖拽，6 内置列 + 终止态 + 自定义列（最多 5 个，支持新建/重命名/删除，新建时需选择映射到某一固定阶段用于统计口径，可插入看板中任意位置）</li>
+              <li><b>列表视图：</b>表格 + 分页 + 多维筛选 + 批量操作</li>
+              <li><b>拖拽推进：</b>进入面试类列弹窗建议创建日程</li>
+              <li><b>终止态自动清理：</b>拖入已拒绝/已淘汰自动取消关联日程</li>
+              <li><b>详情 + 跟进：</b>分阶段进度时间线，支持追加跟进记录</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>用户新建投递</td><td>卡片默认进入"初筛"列</td></tr>
+              <tr><td>AC2</td><td>用户拖拽卡片从"初筛"到"一面"</td><td>自动弹出日程创建确认窗；确认后跳转日程看板并预填新建表单</td></tr>
+              <tr><td>AC3</td><td>用户拖拽卡片到"已拒绝"列</td><td>系统静默取消该投递所有待完成日程</td></tr>
+              <tr><td>AC4</td><td>同一公司+同一岗位重复录入</td><td>软提示"可能重复投递"，不阻断创建</td></tr>
+              <tr><td>AC5</td><td>用户手动将卡片拖回前一列</td><td>允许回退，不触发日程清理</td></tr>
+              <tr><td>AC6</td><td>列表视图下勾选 3 条，点击批量删除</td><td>3 条投递被删除，批量操作栏显示已选数量</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>无投递时展示空状态引导</li>
+        </ul>
+      </div>
+
+      <!-- 6.4 日程看板 -->
+      <div class="fmod">
+        <div class="fmod-head"><span class="fmod-no">6.4</span><span class="fmod-ic"><i data-lucide="calendar"></i></span><h3>日程看板</h3></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>多家面试时间易冲突；面试和投递信息分离，临场才找链接；被拒后日程不会自动消失。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>周/月双视图：</b>事件按时间定位，颜色编码区分类型</li>
+              <li><b>今日提醒：</b>独立区域列出当日日程，可直接加入会议、标记完成</li>
+              <li><b>新建/编辑：</b>关联投递后自动带出公司岗位，冲突检测并提示</li>
+              <li><b>双向联动：</b>关联投递后保存时间推进阶段；投递终止时自动取消日程</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>用户点击空白时间格</td><td>打开新建日程弹窗并预填对应日期和时间</td></tr>
+              <tr><td>AC2</td><td>用户在新建日程中选择关联投递</td><td>自动带出该公司和岗位信息</td></tr>
+              <tr><td>AC3</td><td>新建日程与已有事件时间重叠</td><td>弹出冲突警告，用户可选择"仍要创建"</td></tr>
+              <tr><td>AC4</td><td>用户在今日提醒中点击"完成"</td><td>事件状态变为已完成，从提醒列表中消失</td></tr>
+              <tr><td>AC5</td><td>关联的投递被标记为已拒绝</td><td>该投递的所有待完成日程自动取消</td></tr>
+              <tr><td>AC6</td><td>日程被取消后用户想恢复</td><td>从详情弹窗中可恢复为待完成状态</td></tr>
+              <tr><td>AC7</td><td>单日事件超过 4 条</td><td>月视图折叠展示"+N 条"，点击展开</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>允许补录历史日期的事件</li>
+          <li>关联投递被删除后，日程保留但标注"投递已删除"</li>
+        </ul>
+      </div>
+
+      <!-- 6.5 AI 简历优化 -->
+      <div class="fmod">
+        <div class="fmod-head"><span class="fmod-no">6.5</span><span class="fmod-ic"><i data-lucide="sparkles"></i></span><h3>AI 简历优化</h3><span class="core-tag">核心模块</span></div>
+        <div class="fgrid">
+          <div class="fbox pain"><div class="ft"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i>需求来源</div><p>针对 JD 手工精修简历耗时且缺乏经验参照；通用 AI 工具改完是黑箱，不知道改了什么、为什么。</p></div>
+          <div class="fbox dec"><div class="ft"><i data-lucide="lightbulb" style="width:12px;height:12px"></i>功能要点</div>
+            <ul>
+              <li><b>两种模式：</b>JD 匹配（粘贴 JD 对齐优化）+ 自定义指令（自由描述方向）</li>
+              <li><b>两种范围：</b>批量勾选多条一起优化 + 单条精修某一段</li>
+              <li><b>改动对比视图：</b>增/删高亮 + 修改理由悬停查看</li>
+              <li><b>逐条决策：</b>每条改动独立"应用"或"放弃"</li>
+              <li><b>防编造机制：</b>无法在原文找到对应位置的改动自动丢弃</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
+        <div class="ac-table">
+          <table>
+            <thead><tr><th>#</th><th>场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>AC1</td><td>用户未配置 API 密钥时点击 AI 优化入口</td><td>入口置灰，弹出 AI 设置面板引导配置</td></tr>
+              <tr><td>AC2</td><td>用户粘贴 JD，勾选 2 条工作经历，点击"开始优化"</td><td>右侧展示每条经历的改动建议，增/删高亮 + 理由可见</td></tr>
+              <tr><td>AC3</td><td>用户点击某条改动的"应用"</td><td>该条改动写入简历数据，按钮变为"已应用"</td></tr>
+              <tr><td>AC4</td><td>用户点击"全部应用"</td><td>所有确认改动批量写入，工作区关闭，跳回简历编辑器</td></tr>
+              <tr><td>AC5</td><td>用户点击"全部放弃"</td><td>不写回任何数据，工作区关闭</td></tr>
+              <tr><td>AC6</td><td>AI 请求超时或失败</td><td>提示"优化失败，可重试"，原文不受影响</td></tr>
+              <tr><td>AC7</td><td>AI 返回的改动无法在原文中找到对应文字</td><td>该条改动被丢弃，不影响同批次其余改动展示</td></tr>
+              <tr><td>AC8</td><td>对同一字段再次发起优化请求</td><td>自动取消前一次未完成的请求，避免结果错乱</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subh" style="font-size:17px">边界情况</h3>
+        <ul class="ticks">
+          <li>JD 文本输入上限 5000 字符，自定义指令上限 500 字符</li>
+          <li>AI 返回全部不可解析时提示用户调整输入后重试</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 数据需求 -->
+    <section class="sec reveal" id="data">
+      <div class="kicker">07 — Data Requirements</div>
+      <h2 class="sech">数据需求概述</h2>
+      <p class="lead">本产品需要管理以下数据实体，全部本地存储，不联网同步。</p>
+
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">在线简历（母版）</div></div><div class="hd">基本信息、教育经历、工作经历、项目经历、技能等结构化字段。可来自手工创建，也可由"上传型简历"手动转换而来</div></div>
+        <div class="hrow"><div class="hl"><div class="t">定制简历（派生版）</div></div><div class="hd">与母版结构相同，额外记录来源（克隆）及来源简历，仅可由母版深拷贝产生</div></div>
+        <div class="hrow"><div class="hl"><div class="t">上传型简历</div></div><div class="hd">由 PDF 上传解析生成，与母版结构相同但独立存在，不依赖任何母版，不计入"定制版"统计口径；可由用户手动"设为母版"以便后续派生定制版</div></div>
+        <div class="hrow"><div class="hl"><div class="t">投递记录</div></div><div class="hd">公司、岗位、渠道、投递日期、当前阶段、关联简历、期望薪资、职位链接、标签、跟进记录</div></div>
+        <div class="hrow"><div class="hl"><div class="t">日程事件</div></div><div class="hd">类型、标题、关联投递、面试方式（线上/线下）、日期时间、地点链接、提醒、状态、备注</div></div>
+        <div class="hrow"><div class="hl"><div class="t">AI 接入配置</div></div><div class="hd">服务地址、密钥、模型名称</div></div>
+      </div>
+    </section>
+
+    <!-- 8. 非功能性需求 -->
+    <section class="sec reveal" id="nfr">
+      <div class="kicker">08 — Non-Functional Requirements</div>
+      <h2 class="sech">非功能性需求</h2>
+
+      <h3 class="subh">8.1 性能体验</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>指标</th><th>目标</th><th>用户可感知性</th></tr></thead>
+          <tbody>
+            <tr><td>页面首屏加载</td><td>&lt; 1.5s</td><td>打开应用即见内容</td></tr>
+            <tr><td>看板拖拽响应</td><td>即时（&lt; 100ms）</td><td>拖拽卡片无延迟感</td></tr>
+            <tr><td>常规操作响应</td><td>&lt; 300ms</td><td>保存、切换视图流畅</td></tr>
+            <tr><td>AI 优化请求</td><td>普通模型 60s 超时，推理模型 300s</td><td>等待期间可正常使用其他功能</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">8.2 兼容性</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>维度</th><th>范围</th></tr></thead>
+          <tbody>
+            <tr><td>浏览器</td><td>Chrome / Edge 最新两个大版本</td></tr>
+            <tr><td>操作系统</td><td>Windows 10+ / macOS 12+</td></tr>
+            <tr><td>屏幕</td><td>桌面优先，推荐 1280×800+，最低 960px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">8.3 安全与隐私</h3>
+      <ul class="ticks">
+        <li>全部数据本地存储，不上传云端</li>
+        <li>AI 密钥仅存本地，不可通过网络获取</li>
+        <li>导出的 PDF 不含追踪信息或水印</li>
+      </ul>
+    </section>
+
+    <!-- 9. 埋点与指标体系 -->
+    <section class="sec reveal" id="metrics">
+      <div class="kicker">09 — Metrics & Analytics</div>
+      <h2 class="sech">指标体系与埋点</h2>
+
+      <p class="lead" style="font-size:15px">JobHunt OS 是本地单机工具，不做任何埋点上报（详见 8.3 安全与隐私）。以下指标全部由<b>用户本机数据实时计算</b>，仅在首页看板中展示给用户本人用于自我复盘，不回传服务端、不做跨用户或跨设备的聚合统计，不持有、也无法获取任何用户的指标数据。</p>
+
+      <h3 class="subh">9.1 核心指标（本地自查）</h3>
+      <div class="metrics">
+        <div class="metric"><div class="mdim">北极星</div><div class="mname">面试邀请率</div><p>进入面试阶段的投递占总投递的比例，直接衡量求职效率。</p></div>
+        <div class="metric"><div class="mdim">使用黏性</div><div class="mname">周活跃天数 · 单次管理投递数</div><p>用户是否持续用它管全流程。</p></div>
+        <div class="metric"><div class="mdim">功能渗透</div><div class="mname">AI 优化使用占比 · 关联日程投递占比</div><p>核心差异功能是否被真正使用。</p></div>
+        <div class="metric"><div class="mdim">求职效能</div><div class="mname">Offer 率</div><p>用了工具的投递转化效果。</p></div>
+      </div>
+      <div class="note"><strong>建议复盘频率：</strong>北极星指标 + 使用黏性建议用户<b>每周</b>自查一次；功能渗透 + 求职效能建议在<b>每个求职阶段结束后</b>自查一次。以上频率为产品在首页看板中给用户的提示节奏，不涉及服务端侧的任何数据采集或监控。</div>
+
+    </section>
+
+    <!-- 10. 竞品分析 -->
+    <section class="sec reveal" id="competitor">
+      <div class="kicker">10 — Competitive Analysis</div>
+      <h2 class="sech">竞品分析</h2>
+
+      <h3 class="subh">10.1 竞品矩阵</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>方案</th><th>本地隐私</th><th>AI 针对性优化</th><th>投递↔日程联动</th><th>零配置门槛</th><th>费用</th></tr></thead>
+          <tbody>
+            <tr><td>Excel / Notion 自建</td><td class="ok">✓</td><td class="no">✕</td><td class="no">✕</td><td class="ok">✓</td><td>免费</td></tr>
+            <tr><td>招聘平台"我的投递"</td><td class="no">✕（平台留存）</td><td class="no">✕</td><td class="no">✕（仅本平台）</td><td class="ok">✓</td><td>免费</td></tr>
+            <tr><td><b>JobHunt OS</b></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>免费（自带密钥）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">10.2 差异化优势</h3>
+      <div class="htable">
+        <div class="hrow"><div class="hl"><div class="t">投递↔日程双向自动化</div><div class="p">两模块割裂</div></div><div class="hd">推进面试自动建日程，被拒自动清日程，竞品两个模块独立操作。</div></div>
+        <div class="hrow"><div class="hl"><div class="t">AI 改动透明可控</div><div class="p">黑箱替换</div></div><div class="hd">逐条对比、逐条决策，杜绝 AI 编造内容，竞品多为整篇替换。</div></div>
+        <div class="hrow"><div class="hl"><div class="t">双层简历体系</div><div class="p">单版本</div></div><div class="hd">母版派生兼顾复用与针对性，竞品多为单版本管理。</div></div>
+        <div class="hrow"><div class="hl"><div class="t">数据自持</div><div class="p">云端</div></div><div class="hd">全本地存储无隐私顾虑，竞品多为云端服务。</div></div>
+      </div>
+    </section>
+
+    <!-- 11. 发布与迭代规划 -->
+    <section class="sec reveal" id="roadmap">
+      <div class="kicker">11 — Roadmap</div>
+      <h2 class="sech">版本规划</h2>
+
+      <h3 class="subh">11.1 v1.0 里程碑</h3>
+      <div class="mstone">
+        <div class="mrow"><div class="md">2026-05-01</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">PRD 评审</div><div class="md2">产品/设计/研发对齐范围</div></div></div>
+        <div class="mrow"><div class="md">2026-05-08</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">设计定稿</div><div class="md2">四大模块高保真设计走查</div></div></div>
+        <div class="mrow"><div class="md">2026-05-13 ~ 05-07</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">开发（2 个 Sprint）</div><div class="md2">Sprint 1：数据+投递+日程；Sprint 2：简历+AI+首页</div></div></div>
+        <div class="mrow"><div class="md">2026-05-10 ~ 05-14</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">集成测试</div><div class="md2">四大模块核心链路全流程验收，修复所有阻断性 Bug</div></div></div>
+        <div class="mrow"><div class="md">2026-05-17 ~ 05-21</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">小范围内测</div><div class="md2">邀请 10-20 名种子用户本地安装试用，重点验证 AI 优化与投递↔日程联动两个高风险链路，收集真实反馈</div></div></div>
+        <div class="mrow"><div class="md">2026-05-24</div><div class="mdotwrap"><div class="mdot"></div></div><div class="mc"><div class="mt">v1.0 发布</div><div class="md2">内测无阻断性问题后全量放量</div></div></div>
+      </div>
+
+      <h3 class="subh">11.2 后续方向</h3>
+      <div class="road">
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">P0</span><h4>AI 延伸到投递文案</h4></div>
+          <p>复用现有 AI 基建，新增打招呼语、求职信、感谢信生成。</p>
+          <div class="why"><b>取舍：</b>投入小、场景刚需，复用度最高。</div>
+        </div>
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">P0</span><h4>面试准备助手</h4></div>
+          <p>根据公司+JD+简历，AI 生成可能面试问题及回答要点。</p>
+          <div class="why"><b>取舍：</b>把工具从"记录"升级到"辅助决胜"，差异化亮点。</div>
+        </div>
+        <div class="rcard p1">
+          <div class="rt"><span class="pr">P1</span><h4>求职数据周报</h4></div>
+          <p>一键生成文字版周报（本周概况 + AI 策略建议）。</p>
+          <div class="why"><b>取舍：</b>让数据从看图变成可读结论，增强而非新场景。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2</span><h4>日历同步（.ics 导出）</h4></div>
+          <p>导出日历文件，接入系统提醒。</p>
+          <div class="why"><b>取舍：</b>实用但与本地单机定位存在张力，暂缓。</div>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<footer class="foot" style="max-width:1180px;margin:0 auto;padding:24px 26px 48px 238px;">
+  <span>JobHunt OS PRD · v1.0 · 2026-05-01</span>
+  <span>产品需求文档</span>
+</footer>
+
+<script>
+// ==================== 自绘泳道图组件 ====================
+const SW_LANES = [
+  {icon:'user', label:'用户'},        // 0
+  {icon:'cpu',  label:'系统'},        // 1
+  {icon:'sparkles', label:'AI 服务'}, // 2
+  {icon:'list-checks', label:'投递阶段推进'}, // 3
+  {icon:'x-circle', label:'已拒绝（主动）'},  // 4
+  {icon:'user-x', label:'已淘汰（被动）'}     // 5
+];
+
+const SW_DATA = [
+  // ============ 图1：投递 → 日程联动 ============
+  { lanes:[0,1],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'① 新建投递',s:'填写公司/岗位/渠道等信息'},
+      {id:'B1',lane:1,row:2,type:'step',t:'② 默认进入初筛阶段'},
+      {id:'A2',lane:0,row:3,type:'step',t:'③ 跟进投递阶段'},
+      {id:'B2',lane:1,row:4,type:'decision',t:'④ 判断目标阶段'},
+      {id:'C1',lane:1,row:5,type:'step',t:'⑤ 弹窗建议创建日程',s:'笔试/一面/二面/三面/Offer'},
+      {id:'B4',lane:1,row:5,type:'alert',t:'✗ 终止态处理',s:'已拒绝/已淘汰：自动取消所有未完成日程'},
+      {id:'A3',lane:0,row:6,type:'decision',t:'⑥ 确认创建日程？'},
+      {id:'B3',lane:1,row:7,type:'step',t:'⑦ 创建日程',s:'关联该条投递记录'},
+      {id:'A4',lane:0,row:7,type:'step',t:'不创建'},
+      {id:'B5',lane:1,row:8,type:'end',t:'⑧ 日程详情可一键打开会议链接'}
+    ],
+    edges:[
+      {from:'A1',to:'B1'},
+      {from:'B1',to:'A2'},
+      {from:'A2',to:'B2',label:'拖拽推进'},
+      {from:'B2',to:'C1',label:'面试类阶段'},
+      {from:'B2',to:'B4',label:'终止态',warn:true},
+      {from:'C1',to:'A3'},
+      {from:'A3',to:'B3',label:'确认'},
+      {from:'A3',to:'A4',label:'取消'},
+      {from:'B3',to:'B5'}
+    ]
+  },
+  // ============ 图2：AI 优化流程 ============
+  { lanes:[0,1,2],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'① 打开 AI 工作区'},
+      {id:'A2',lane:0,row:2,type:'step',t:'② 选择模式与范围',s:'JD 匹配/自定义指令；批量/单条'},
+      {id:'B1',lane:1,row:3,type:'step',t:'③ 调用 AI 服务',s:'转发请求至用户配置的服务'},
+      {id:'C1',lane:2,row:4,type:'step',t:'④ 生成优化建议',s:'返回改写文本'},
+      {id:'DONE',lane:2,row:5,type:'step',t:'完成'},
+      {id:'TO',lane:2,row:5,type:'step',t:'超时'},
+      {id:'B2',lane:1,row:6,type:'step',t:'⑤ 解析优化结果'},
+      {id:'A5',lane:0,row:6,type:'alert',t:'✗ 超时/失败',s:'普通模型 60s / 推理模型 300s，提示重试'},
+      {id:'B3',lane:1,row:7,type:'step',t:'⑥ 生成改动对比',s:'增/删高亮 + 理由'},
+      {id:'A3',lane:0,row:8,type:'decision',t:'⑦ 逐条确认'},
+      {id:'B4',lane:1,row:9,type:'step',t:'⑧ 写入简历'},
+      {id:'A4',lane:0,row:9,type:'step',t:'保留原文'},
+      {id:'B5',lane:1,row:10,type:'end',t:'⑨ 简历效能统计更新'}
+    ],
+    edges:[
+      {from:'A1',to:'A2'},
+      {from:'A2',to:'B1',label:'发起请求'},
+      {from:'B1',to:'C1'},
+      {from:'C1',to:'DONE'},
+      {from:'C1',to:'TO'},
+      {from:'DONE',to:'B2'},
+      {from:'TO',to:'A5',warn:true},
+      {from:'B2',to:'B3'},
+      {from:'B3',to:'A3'},
+      {from:'A3',to:'B4',label:'采纳'},
+      {from:'A3',to:'A4',label:'放弃'},
+      {from:'B4',to:'B5'}
+    ]
+  },
+  // ============ 图3：投递阶段状态流转 ============
+  { lanes:[3,4,5],
+    nodes:[
+      {id:'A1',lane:0,row:1,type:'step',t:'初筛',s:'投递创建后的默认起始阶段'},
+      {id:'A2',lane:0,row:2,type:'step',t:'笔试'},
+      {id:'A3',lane:0,row:3,type:'step',t:'一面'},
+      {id:'A4',lane:0,row:4,type:'step',t:'二面'},
+      {id:'A5',lane:0,row:5,type:'step',t:'三面'},
+      {id:'A6',lane:0,row:6,type:'end',t:'Offer',s:'投递流程的正向终点'},
+      {id:'B1',lane:1,row:7,type:'alert',t:'已拒绝',s:'用户主动放弃该机会（如拒绝 Offer、主动退出流程）'},
+      {id:'C1',lane:2,row:7,type:'alert-amber',t:'已淘汰',s:'用户在该阶段被动淘汰（如简历/表现未达标准）'}
+    ],
+    edges:[
+      {from:'A1',to:'A2',label:'进入笔试'},
+      {from:'A2',to:'A3'},
+      {from:'A3',to:'A4'},
+      {from:'A4',to:'A5'},
+      {from:'A5',to:'A6',label:'通过三面'},
+      {from:'A1',to:'B1',label:'可发生于任一阶段',warn:true,loop:true,gutter:0,exit:'right',entry:'left'},
+      {from:'A1',to:'C1',label:'可发生于任一阶段',orange:true,loop:true,gutter:1,exit:'right',entry:'left'}
+    ]
+  }
+];
+
+function swBuild(container, data){
+  container.innerHTML = '';
+  const lanes = data.lanes;
+  const n = lanes.length;
+  const colsStyle = `repeat(${n}, 1fr)`;
+  container.style.width = '100%';
+  container.style.minWidth = '0';
+
+  const headers = document.createElement('div');
+  headers.className = 'sw-headers';
+  headers.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{
+    const l = SW_LANES[gi];
+    const h = document.createElement('div');
+    h.className = 'sw-head'; h.dataset.lane = gi;
+    h.innerHTML = `<span class="ic"><i data-lucide="${l.icon}"></i></span><span>${l.label}</span>`;
+    headers.appendChild(h);
+  });
+  container.appendChild(headers);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'sw-body-wrap';
+  const bg = document.createElement('div');
+  bg.className = 'sw-bg';
+  bg.style.gridTemplateColumns = colsStyle;
+  lanes.forEach(gi=>{ const i2=document.createElement('i'); i2.dataset.lane=gi; bg.appendChild(i2); });
+  wrap.appendChild(bg);
+
+  const body = document.createElement('div');
+  body.className = 'sw-body';
+  body.style.gridTemplateColumns = colsStyle;
+  const maxRow = Math.max(...data.nodes.map(nd=>nd.row));
+  body.style.gridTemplateRows = `repeat(${maxRow}, minmax(0,auto))`;
+
+  const nodeEls = {};
+  // 按 (lane, row) 分组，同一格多个节点均分宽度
+  const cellMap = {};
+  data.nodes.forEach(nd=>{
+    const k = nd.lane+'-'+nd.row;
+    if(!cellMap[k]) cellMap[k] = [];
+    cellMap[k].push(nd);
+  });
+  Object.values(cellMap).forEach(group=>{
+    const wrapper = document.createElement('div');
+    const first = group[0];
+    wrapper.style.gridColumn = (first.lane+1);
+    wrapper.style.gridRow = first.row;
+    if(group.length > 1){
+      wrapper.style.display = 'flex';
+      wrapper.style.gap = '10px';
+      wrapper.className = 'sw-cell-group';
+    }
+    body.appendChild(wrapper);
+    group.forEach(nd=>{
+      const el = document.createElement('div');
+      el.className = `sw-node type-${nd.type}`;
+      if(group.length > 1) el.style.flex = '1';
+      el.dataset.lane = lanes[nd.lane];
+      el.innerHTML = `<div class="t">${nd.t}</div>` + (nd.s? `<div class="s">${nd.s}</div>`:'');
+      wrapper.appendChild(el);
+      nodeEls[nd.id] = el;
+    });
+  });
+
+  wrap.appendChild(body);
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','sw-edges');
+  wrap.appendChild(svg);
+
+  container.appendChild(wrap);
+
+  if(window.lucide) lucide.createIcons();
+
+  requestAnimationFrame(()=>{
+    const cRect = wrap.getBoundingClientRect();
+    const rectOf = (el)=>{
+      const r = el.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left, top:r.top-cRect.top, bottom:r.bottom-cRect.top,
+        cx:(r.left+r.right)/2-cRect.left, cy:(r.top+r.bottom)/2-cRect.top,
+        w:r.width, h:r.height};
+    };
+    const headerEls = headers.querySelectorAll('.sw-head');
+    const laneRects = Array.from(headerEls).map(h=>{
+      const r = h.getBoundingClientRect();
+      return {left:r.left-cRect.left, right:r.right-cRect.left};
+    });
+    const gutterX = (i)=> (laneRects[i].right + laneRects[i+1].left)/2;
+    const gutterUse = {};
+
+    svg.setAttribute('width', wrap.scrollWidth);
+    svg.setAttribute('height', wrap.scrollHeight);
+    const markerId = 'm'+Math.random().toString(36).slice(2,9);
+    const markerWarnId = 'mw'+Math.random().toString(36).slice(2,9);
+    const markerAmberId = 'ma'+Math.random().toString(36).slice(2,9);
+    svg.innerHTML = `<defs>
+      <marker id="${markerId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker>
+      <marker id="${markerWarnId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43f5e"/></marker>
+      <marker id="${markerAmberId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f97316"/></marker>
+    </defs>`;
+
+    const labels = [];
+    const occupied = data.nodes.map(nd=>{ const r = rectOf(nodeEls[nd.id]); return {l:r.left,r:r.right,t:r.top,b:r.bottom}; });
+
+    data.edges.forEach(e=>{
+      const s = rectOf(nodeEls[e.from]);
+      const t = rectOf(nodeEls[e.to]);
+      let d, midX, midY;
+      const color = e.orange ? '#f97316' : (e.warn ? '#f43f5e' : '#a8a196');
+      const marker = e.orange ? markerAmberId : (e.warn ? markerWarnId : markerId);
+      if(e.loop){
+        let gx = gutterX(e.gutter);
+        const key = e.gutter;
+        gutterUse[key] = (gutterUse[key]||0) + 1;
+        gx += (gutterUse[key]%2===0? 8 : -8);
+        const sp = e.exit==='left' ? {x:s.left,y:s.cy} : {x:s.right,y:s.cy};
+        const tp = e.entry==='left' ? {x:t.left,y:t.cy} : (e.entry==='top' ? {x:t.cx,y:t.top} : {x:t.right,y:t.cy});
+        d = `M ${sp.x} ${sp.y} L ${gx} ${sp.y} L ${gx} ${tp.y} L ${tp.x} ${tp.y}`;
+        midX = gx; midY = (sp.y+tp.y)/2;
+      } else if(e.lateral){
+        const leftFirst = s.cx < t.cx;
+        const sp = leftFirst ? {x:s.right,y:s.cy} : {x:s.left,y:s.cy};
+        const tp = leftFirst ? {x:t.left,y:t.cy} : {x:t.right,y:t.cy};
+        d = `M ${sp.x} ${sp.y} L ${tp.x} ${tp.y}`;
+        midX = (sp.x+tp.x)/2; midY = (sp.y+tp.y)/2;
+      } else {
+        const sy = s.bottom, ty = t.top;
+        let my = ty - 18;
+        if(my <= sy+8) my = (sy+ty)/2;
+        d = `M ${s.cx} ${sy} L ${s.cx} ${my} L ${t.cx} ${my} L ${t.cx} ${ty}`;
+        midX = t.cx; midY = my;
+      }
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke', color);
+      path.setAttribute('stroke-width', (e.warn||e.orange)? '1.6':'1.4');
+      path.setAttribute('stroke-linejoin','round');
+      path.setAttribute('stroke-linecap','round');
+      if(e.loop || e.dashed) path.setAttribute('stroke-dasharray','5,4');
+      path.setAttribute('marker-end', `url(#${marker})`);
+      svg.appendChild(path);
+      if(e.label) labels.push({x:midX, y:midY, text:e.label, warn:e.warn, orange:e.orange});
+    });
+
+    const estW = (txt)=> Math.min(150, txt.length*11 + 14);
+    const estH = 18;
+    const placed = [];
+    const overlaps = (a,b)=> a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    labels.forEach(l=>{
+      let w = estW(l.text), h = estH;
+      let x = l.x, y = l.y;
+      let box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+      let tries = 0;
+      while(tries < 10 && (occupied.some(o=>overlaps(box,o)) || placed.some(p=>overlaps(box,p)))){
+        y += 15;
+        box = {l:x-w/2,r:x+w/2,t:y-h/2,b:y+h/2};
+        tries++;
+      }
+      placed.push(box);
+      l.x = x; l.y = y;
+    });
+
+    labels.forEach(l=>{
+      const el = document.createElement('div');
+      el.className = 'sw-edge-label' + (l.orange? ' warn-amber':(l.warn? ' warn':''));
+      el.style.left = l.x+'px';
+      el.style.top = l.y+'px';
+      el.textContent = l.text;
+      wrap.appendChild(el);
+    });
+  });
+}
+
+function initSwimlanes(){
+  const containers = document.querySelectorAll('.swimlane[data-swim]');
+  if(!containers.length) return;
+  containers.forEach(c=> swBuild(c, SW_DATA[+c.dataset.swim]));
+}
+
+let __swResizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(__swResizeTimer);
+  __swResizeTimer = setTimeout(initSwimlanes, 200);
+});
+
+function bootSwimlanes(){
+  if(!window.lucide){ return setTimeout(bootSwimlanes,120); }
+  initSwimlanes();
+}
+bootSwimlanes();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=> setTimeout(initSwimlanes,60)); }
+
+// ---- mermaid ----
+function initMermaid(){
+  if(!window.__mermaid){ return setTimeout(initMermaid,120); }
+  window.__mermaid.initialize({
+    startOnLoad:false, securityLevel:'loose',
+    fontFamily:"'Noto Sans SC',sans-serif",
+    themeVariables:{
+      primaryColor:'#eef2ff', primaryBorderColor:'#6366f1', primaryTextColor:'#3730a3',
+      lineColor:'#94a3b8', fontSize:'13px',
+      secondaryColor:'#fff1f2', tertiaryColor:'#ecfdf5'
+    }
+  });
+  window.__mermaid.run({ querySelector:'.mermaid' });
+}
+initMermaid();
+
+// ---- lucide ----
+function relucide(){ if(window.lucide){ lucide.createIcons(); } else setTimeout(relucide,120); }
+relucide();
+
+// ---- scroll spy ----
+const links = [...document.querySelectorAll('.sidx a')];
+const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[e.target.id]?.classList.add('active'); }});
+},{rootMargin:'-20% 0px -70% 0px'});
+['doc-control','overview','personas','scope','process','features','data','nfr','metrics','competitor','roadmap'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+// ---- reveal on scroll ----
+const rev = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+</body>
+</html>
