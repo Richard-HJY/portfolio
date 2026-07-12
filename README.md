@@ -32,8 +32,4 @@
 
 [Demo](Cocoon/demo.html) · [PRD](Cocoon/prd.html) · [GitHub](https://github.com/Richard-HJY/Cocoon)
 
----
 
-## Skills
-
-产品设计 · 数据与分析 · 协作与推进 · AI 工具
