@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冰箱食材管理</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar"><span id="clock">9:41</span><span style="font-size:11px;">●●● 5G 100%</span></div>
+      <div class="page-stack" id="page-stack"></div>
+      <div class="tabbar" id="tabbar">
+        <div class="tab-item" data-tab="home" onclick="App.switchTab('home')">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>首页</span>
+        </div>
+        <div class="tab-item" data-tab="recommend" onclick="App.switchTab('recommend')">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h9a3 3 0 0 1 3 3V20l-3-2-2 2-2-2-2 2-3-2V6.5A2 2 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9h5M8.5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>推荐</span>
+        </div>
+        <div class="tab-item" data-tab="mine" onclick="App.switchTab('mine')">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1-3.6 4-5.6 7-5.6s6 2 7 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>我的</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 基础层：数据 / 状态 / 工具 / 应用核心（路由、渲染主控、全局弹层） -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/app-core.js"></script>
+
+<!-- 页面层：按 Tab / 子页面拆分 -->
+<script src="js/onboarding.js"></script>
+<script src="js/home.js"></script>
+<script src="js/recommend.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/fridge-manage.js"></script>
+<script src="js/reminder-settings.js"></script>
+<script src="js/monthly-report.js"></script>
+<script src="js/ingredient-library.js"></script>
+<script src="js/recipe-settings.js"></script>
+
+<!-- 启动 -->
+<script src="js/init.js"></script>
+</body>
+</html>

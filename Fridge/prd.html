@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冰箱里 · PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..600&family=Space+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --paper:#f4f1ea; --paper-2:#ebe6da; --ink:#1c1a17; --ink-soft:#4a463f;
+  --ink-faint:#8a8378; --line:#d9d3c6; --line-soft:#e6e1d6;
+  --teal-50:#eef6f4; --teal-100:#dcece7; --teal-400:#4a9484;
+  --teal-500:#1f6f63; --teal-600:#186257; --teal-700:#14453e;
+  --emerald:#3e8e5b; --amber:#c6892c; --rose:#c24b3f;
+  --g50:#f8fafc; --g100:#f1f5f9; --g200:#e2e8f0; --g300:#cbd5e1;
+  --g400:#94a3b8; --g500:#64748b; --g600:#475569; --g700:#334155;
+  --clay:#c2502e; --clay-soft:#e07a52;
+  --serif:'Fraunces','Noto Serif SC',Georgia,serif;
+  --sans:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Space Mono','Noto Sans SC',monospace;
+  --shadow-plate:0 1px 0 var(--line),0 18px 40px -20px rgba(28,26,23,.28),0 4px 12px -6px rgba(28,26,23,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(31,111,99,.06),transparent 38%),
+    radial-gradient(circle at 88% 30%,rgba(194,80,46,.045),transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+::selection{background:var(--teal-500);color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:60;
+  display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(244,241,234,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.topbar .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--teal-500),var(--teal-700));
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;box-shadow:0 4px 10px -3px rgba(20,69,62,.5)}
+.topbar .tnav{margin-left:auto;display:flex;gap:2px}
+.topbar .tnav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;
+  padding:6px 10px;border-radius:7px;transition:.15s}
+.topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
+@media(max-width:980px){.topbar .tnav{display:none}}
+
+/* shell */
+.shell{max-width:1180px;margin:0 auto;padding:56px 26px 100px;display:grid;
+  grid-template-columns:212px 1fr;gap:48px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr;gap:0}}
+
+/* side index */
+.sidx{position:sticky;top:84px;align-self:start}
+@media(max-width:900px){.sidx{display:none}}
+.sidx .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.sidx ol{list-style:none;counter-reset:s}
+.sidx li{counter-increment:s}
+.sidx a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);
+  font-size:13.5px;padding:7px 0;border-bottom:1px dashed transparent;transition:.18s}
+.sidx a::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);transition:.18s}
+.sidx a:hover{color:var(--ink);padding-left:4px}
+.sidx a.active{color:var(--teal-600);font-weight:500}
+.sidx a.active::before{color:var(--teal-500)}
+
+/* article */
+.art{min-width:0;max-width:760px}
+.sec{padding:64px 0;border-top:1px solid var(--line-soft);scroll-margin-top:84px}
+.sec:first-of-type{border-top:none;padding-top:8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--clay)}
+h1.disp{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.6vw,60px);line-height:1.08;letter-spacing:-.02em}
+h2.sech{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.lead{font-size:17px;color:var(--ink-soft)}
+.art p{font-size:15px;color:var(--ink-soft);margin:12px 0}
+.art strong{color:var(--ink);font-weight:600}
+.art a.inl{color:var(--teal-600);text-decoration:none;border-bottom:1.5px solid var(--teal-100)}
+
+.art h3{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:34px 0 12px;color:var(--ink)}
+.art h3:first-child{margin-top:0}
+.art h4{font-family:var(--serif);font-weight:600;font-size:16.5px;margin:24px 0 10px;color:var(--ink)}
+.art h4.tabgroup{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);
+  margin:44px 0 20px;padding-top:26px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}
+.art h4.tabgroup::before{content:"";width:20px;height:1.5px;background:var(--clay)}
+.art hr{border:none;border-top:1px dashed var(--line);margin:32px 0}
+.art h5{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.015em;
+  margin:40px 0 16px;padding-top:32px;border-top:1px solid var(--line-soft);
+  display:flex;align-items:center;gap:12px}
+.art h6{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin:22px 0 8px}
+.fmod-no{font-family:var(--mono);font-size:12px;color:var(--ink-faint);font-weight:400;flex-shrink:0}
+.fmod-ic{width:36px;height:36px;border-radius:10px;background:var(--teal-50);border:1px solid var(--teal-100);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--teal-600);flex-shrink:0}
+.fmod-ic svg{width:18px;height:18px}
+
+.art ul{list-style:none;margin:14px 0;display:grid;gap:9px}
+.art ul ul{margin:9px 0 0}
+.art li{position:relative;padding-left:22px;font-size:14.5px;color:var(--ink-soft)}
+.art li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px;
+  background:var(--clay);transform:rotate(45deg)}
+.art li b, .art li strong{color:var(--ink);font-weight:600}
+.art ol{margin:14px 0 14px 22px;color:var(--ink-soft);font-size:14.5px;display:grid;gap:9px}
+
+.note{border-left:3px solid var(--teal-500);background:linear-gradient(90deg,var(--teal-50),transparent);
+  padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-soft)}
+.note.clay{border-color:var(--clay);background:linear-gradient(90deg,rgba(194,80,46,.07),transparent)}
+.note p{margin:0;font-size:14px}
+.note p+p{margin-top:8px}
+
+.art pre{background:var(--ink);color:#e8e4da;padding:16px 18px;border-radius:12px;overflow-x:auto;
+  margin:18px 0;font-family:var(--mono);font-size:12px;line-height:1.7}
+.art pre code{background:none;padding:0;color:inherit;border-radius:0}
+.art code{font-family:var(--mono);background:var(--g100);color:var(--teal-700);padding:1.5px 6px;border-radius:4px;font-size:.88em}
+
+.dtable-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;box-shadow:var(--shadow-plate)}
+table.dtable{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:13px;min-width:460px}
+table.dtable th{background:linear-gradient(135deg,var(--teal-50),transparent);color:var(--ink);font-weight:600;text-align:left;
+  padding:10px 14px;font-size:11.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dtable td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+table.dtable tr:last-child td{border-bottom:none}
+table.dtable td.ok{color:var(--emerald);font-weight:700;text-align:center}
+table.dtable td.no{color:var(--ink-faint);text-align:center}
+table.dtable td.center{text-align:center}
+table.dtable code{font-family:var(--mono);font-size:11.5px;background:var(--g100);padding:1px 6px;border-radius:4px;color:var(--teal-700)}
+
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+@media(max-width:680px){.personas{grid-template-columns:1fr}}
+.persona{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-plate)}
+.persona .ph{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.persona .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);
+  font-weight:600;font-size:19px;color:#fff;flex-shrink:0}
+.persona .nm{font-family:var(--serif);font-weight:600;font-size:17px}
+.persona .role{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+.persona dl{display:grid;gap:10px;margin-top:4px}
+.persona dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.persona dd{font-size:13px;color:var(--ink-soft);margin-top:2px}
+
+.scenes{display:grid;gap:0;margin:24px 0;counter-reset:sc}
+.scene{counter-increment:sc;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:17px 0;border-top:1px dashed var(--line)}
+.scene::before{content:counter(sc);font-family:var(--serif);font-size:28px;font-weight:500;color:var(--teal-400);line-height:1}
+.scene h4{font-size:14.5px;font-weight:600;color:var(--ink);margin:0 0 3px}
+.scene p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+.nope{display:grid;gap:8px;margin-top:16px}
+.nope .ni{display:flex;gap:11px;align-items:baseline;font-size:13.5px;color:var(--ink-soft)}
+.nope .ni span.x{color:var(--rose);font-family:var(--mono);font-weight:700;flex-shrink:0}
+.nope .ni b{color:var(--ink)}
+
+.northstar{margin:18px 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.northstar::after{content:"★";position:absolute;right:-10px;bottom:-26px;font-size:110px;color:rgba(31,111,99,.22);line-height:1}
+.northstar .nl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-400)}
+.northstar .nv{font-family:var(--serif);font-size:25px;font-weight:600;margin:6px 0 8px;position:relative;z-index:2}
+.northstar p{color:#cdc8bd;font-size:13.5px;position:relative;z-index:2}
+
+.road{display:grid;gap:13px;margin:22px 0}
+.rcard{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:16px 19px;box-shadow:var(--shadow-plate);position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.rcard.p0::before{background:var(--clay)}.rcard.p1::before{background:var(--teal-500)}.rcard.p2::before{background:var(--g300)}
+.rcard .rt{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.rcard .pr{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:6px;flex-shrink:0}
+.rcard.p0 .pr{background:var(--clay);color:#fff}.rcard.p1 .pr{background:var(--teal-500);color:#fff}.rcard.p2 .pr{background:var(--g200);color:var(--g600)}
+.rcard h4{font-family:var(--serif);font-size:17px;font-weight:600}
+.rcard p{font-size:13px;margin:5px 0}
+.rcard .why{font-size:12px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:8px;margin-top:9px}
+.rcard .why b{color:var(--clay)}
+
+.mstone{display:grid;margin:22px 0}
+.mstone .mrow{display:grid;grid-template-columns:132px 20px 1fr;gap:0}
+.mstone .mrow .md{font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-top:2px}
+.mstone .mrow .mdotwrap{display:flex;flex-direction:column;align-items:center}
+.mstone .mrow .mdot{width:9px;height:9px;border-radius:50%;background:var(--teal-500);margin-top:5px;flex-shrink:0}
+.mstone .mrow .mline{flex:1;width:1.5px;background:var(--line);margin-top:2px;min-height:24px}
+.mstone .mrow:last-child .mline{display:none}
+.mstone .mrow .mc{padding:0 0 26px 14px}
+.mstone .mrow .mc .mt{font-weight:600;color:var(--ink);font-size:14.5px}
+.mstone .mrow .mc .md2{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+.foot{border-top:1px solid var(--line);padding:24px 26px 48px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1180px;margin:0 auto}
+@media(min-width:901px){.foot{padding-left:260px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="mark">in</span>冰箱里</div>
+  <nav class="tnav"><a href="#doc-info">文档信息</a><a href="#overview">产品概述</a><a href="#persona">用户画像与场景</a><a href="#scope">项目范围</a><a href="#features">功能需求</a><a href="#data">数据需求概述</a><a href="#nfr">非功能性需求</a><a href="#metrics">指标体系与埋点</a><a href="#competitor">竞品分析</a><a href="#roadmap">版本规划</a></nav>
+</div>
+<div class="shell">
+  <aside class="sidx">
+    <div class="lbl">目录 / Contents</div>
+    <ol><li><a href="#doc-info">文档信息</a></li><li><a href="#overview">产品概述</a></li><li><a href="#persona">用户画像与场景</a></li><li><a href="#scope">项目范围</a></li><li><a href="#features">功能需求</a></li><li><a href="#data">数据需求概述</a></li><li><a href="#nfr">非功能性需求</a></li><li><a href="#metrics">指标体系与埋点</a></li><li><a href="#competitor">竞品分析</a></li><li><a href="#roadmap">版本规划</a></li></ol>
+  </aside>
+  <article class="art">
+
+    <header class="hero reveal" id="top">
+      <div class="kicker">Product Requirements Document · V1.0</div>
+      <h1 class="disp">冰箱里的每样食材，<br>都被记得。</h1>
+      <p class="lead" style="margin-top:20px">「冰箱里」—— 一款家庭共享的冰箱食材管理小程序。随手记一笔，少浪费、不重复采购，让食材在被吃掉之前，先被看见。</p>
+    </header>
+
+    <section class="sec reveal" id="doc-info">
+      <div class="kicker">01 — Document Info</div>
+      <h2 class="sech">文档信息</h2>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>项目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>文档名称</b></td><td>冰箱里 —— 产品需求文档（PRD）</td></tr>
+            <tr><td><b>当前版本</b></td><td>V1.0</td></tr>
+            <tr><td><b>文档状态</b></td><td>评审中</td></tr>
+            <tr><td><b>产品经理</b></td><td>产品</td></tr>
+            <tr><td><b>适用范围</b></td><td>微信小程序 V1.0（MVP）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>修订记录</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>版本</th><th>日期</th><th>修改内容</th><th>修改人</th></tr></thead>
+          <tbody>
+            <tr><td>V1.0</td><td>2026-07-22</td><td>初稿</td><td>产品</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="overview">
+      <div class="kicker">02 — Overview</div>
+      <h2 class="sech">产品概述</h2>
+<h3>产品定位</h3>
+<p>一款面向家庭共享冰箱场景的微信小程序，用<strong>最低摩擦力的记录方式</strong>和<strong>正向可行动的反馈机制</strong>，解决"食材记了没用、不记又浪费"的老问题。</p>
+<h3>要解决的问题</h3>
+<p>冰箱食材管理是一个被反复尝试又反复失败的赛道：市面上不缺"能记录保质期"的工具，缺的是<strong>用户愿意持续用下去的工具</strong>。调研市面同类产品（详见竞品分析）后，可以把失败原因归纳为三层：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>失败层级</th>
+<th>具体表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>录入层</td>
+<td>拍照识别、手动选类目、填写生产日期/保质期……每一步都合理，叠加起来就是"比直接扔了更麻烦"</td>
+</tr>
+<tr>
+<td>反馈层</td>
+<td>记录之后除了"到期提醒"，用户得不到任何正向反馈，几周后自然弃用</td>
+</tr>
+<tr>
+<td>场景层</td>
+<td>绝大多数产品按"个人物品管理"设计，没有真正服务"一个冰箱多人用"这个最常见的家庭场景</td>
+</tr>
+</tbody>
+</table></div>
+<p>本产品的应对策略，直接对应正文"设计原则"一节：录入摩擦力优先、默认值代替强制精确、反馈只呈现事实不做审判、AI 只做长尾兜底。</p>
+<h3>核心价值主张</h3>
+<ol>
+<li><strong>一句话记录</strong>——对话式输入框代替表单，"牛奶 2 瓶 "回车即可，系统给默认值，用户只需要确认或微调。</li>
+<li><strong>看得见的正反馈</strong>——月度报告用"利用率"而不是"浪费清单"呈现事实，菜谱推荐让临期食材变成"今晚能做的菜"而不是罪恶感来源。</li>
+<li><strong>为共享冰箱而生</strong>——多冰箱支持、成员协作、邀请机制，把"家庭成员分头采购""爸妈家鞭长莫及"这类真实场景当作一等公民设计，而不是事后加的多用户适配。</li>
+</ol>
+<h3>产品目标（V1.0）</h3>
+<p>作为 0 到 1 的产品设计案例，V1.0 阶段要验证的核心假设是：<strong>当录入摩擦力足够低、反馈足够及时正向时，用户是否会把"记录食材"变成一个能坚持下来的习惯。</strong> 因此 V1.0 的取舍标准始终是"能否验证这个假设"，而不是"功能是否齐全"——这也是语音输入、扫小票、条码识别等能显著降低录入门槛、但技术投入较重的能力被推迟到 V2.0（详见版本规划）的原因：先用最小成本的文字输入验证"低摩擦 + 正反馈"这个核心机制是否成立，再决定是否值得投入更高成本继续降低录入门槛。</p>
+<h3>MVP 成功判据（V1.0 验证标准）</h3>
+<p>核心假设需要量化的验证标准，否则 V1.0 结束时团队无法判断"假设是否被验证"：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>指标</th>
+<th>及格线（上线后第 2 个月）</th>
+<th>目标线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>月度食材利用率</td>
+<td>≥ 55%</td>
+<td>≥ 65%</td>
+</tr>
+<tr>
+<td>次月留存率</td>
+<td>≥ 35%</td>
+<td>≥ 45%</td>
+</tr>
+<tr>
+<td>周活跃录入用户占比</td>
+<td>≥ 25%</td>
+<td>≥ 35%</td>
+</tr>
+<tr>
+<td>多人冰箱成员活跃占比</td>
+<td>≥ 20%</td>
+<td>≥ 30%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note"><p><strong>判据说明：</strong>以上为上线后第 2 个月的评估标准，首月数据仅作为基线参考（首月存在新手效应，数据波动大）。如 4 项指标中 ≥ 3 项达到及格线，判定核心假设"基本验证"，继续按版本规划推进 V1.x；如 ≥ 3 项未及格，需排查是录入摩擦还是反馈机制的问题，决定后续方向是否调整。及格线为最低可接受值，目标线为理想表现值，团队应在评审会上对阈值达成共识。</p></div>
+<h3>产品边界（简述）</h3>
+<p>具体范围划分见项目范围；这里先明确一条底线：本产品<strong>不做</strong>生鲜电商、智能硬件对接、社交化分享裂变等"关联业务"，聚焦在"记录—监控—消耗—复盘"这一个核心闭环上把体验做扎实。</p>
+    </section>
+
+    <section class="sec reveal" id="persona">
+      <div class="kicker">03 — Users &amp; Scenarios</div>
+      <h2 class="sech">用户画像与场景</h2>
+
+      <h3>用户画像</h3>
+      <p>以下三类画像覆盖了产品的核心使用动机，彼此在<strong>首要行为模式</strong>上互斥——设计决策时以其中一类为主场景来取舍冲突，而不是在模糊的"家庭用户"概念上做折中：</p>
+      <div class="personas">
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#1f6f63,#14453e)">敏</div>
+            <div><div class="nm">周敏 · 每天下班还要做饭的妈妈</div><div class="role">34岁 · 一家三口 · 每周采购 2–3 次</div></div>
+          </div>
+          <dl>
+            <div><dt>日常</dt><dd>6 点下班、7 点到家、顺路在小区生鲜店买菜。不列清单，看到什么新鲜买什么。周末去一趟大超市补货。冰箱里常年塞满，靠"打开冰箱看到什么做什么"来决定今晚的菜。</dd></div>
+            <div><dt>沮丧时刻</dt><dd>从冰箱深处翻出一袋上周买的茼蒿，已经烂了一半；明明记得家里还有鸡蛋，老公又买了一板回来——冰箱里现在有四板鸡蛋。每个月扔掉的东西大概值两三百块，心疼但不知道从哪改起。</dd></div>
+            <div><dt>如果有一个工具</dt><dd>最好买完菜顺嘴说一句就能记上，别让我填表。老公买的东西我也能看到，别各买各的。月底能告诉我这个月少浪费了多少——看到进步我才有动力坚持。</dd></div>
+          </dl>
+        </div>
+        <div class="persona">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#c2502e,#e07a52)">林</div>
+            <div><div class="nm">小林 · 合租房里的年轻人</div><div class="role">25岁 · 三人合租 · 偶尔做饭</div></div>
+          </div>
+          <dl>
+            <div><dt>日常</dt><dd>和两个室友共用一台冰箱，三层的冷藏室里每人的东西用塑料袋分开装着。工作日主要吃外卖，周末心血来潮做一顿。在盒马/叮咚上买菜，一次买两三天的量，经常高估自己的做饭意愿。</dd></div>
+            <div><dt>沮丧时刻</dt><dd>冰箱里有三瓶老干妈、两袋开了封的速冻水饺——分不清是谁的。室友买了一盒草莓放冷藏，两周后长毛了才被发现。想做个番茄炒蛋，打开冰箱发现番茄上周被室友用了。没人愿意管冰箱，但不管理就继续浪费。</dd></div>
+            <div><dt>如果有一个工具</dt><dd>不用下载 App，小程序就行。室友拉进来就能看到同一个冰箱的库存，谁买了什么一目了然。临期了提醒一下，做菜的时候知道有什么可以用——别让我对着外卖 App 纠结的时候，冰箱里的菜正在烂掉。</dd></div>
+          </dl>
+        </div>
+        <div class="persona" style="grid-column:1/-1;max-width:50%;margin:0 auto">
+          <div class="ph">
+            <div class="av" style="background:linear-gradient(135deg,#4a9484,#1f6f63)">磊</div>
+            <div><div class="nm">陈磊 · 每周去爸妈家"巡检冰箱"的儿子</div><div class="role">38岁 · 父母 70+ 独居 · 每周探望一次</div></div>
+          </div>
+          <dl>
+            <div><dt>日常</dt><dd>自己的小家冰箱老婆在管。每周六开车去爸妈家，第一件事是打开冰箱检查——扔过期的、记缺的、顺便去菜场补一批。父母腿脚还行、自己做饭，但记忆力不如从前，经常买了菜忘了买过，冰箱角落里藏着各种"考古发现"。</dd></div>
+            <div><dt>沮丧时刻</dt><dd>上周买的豆腐还在冰箱里原封未动，旁边又多了两盒——父母去菜场看到便宜又买了。让他们用手机记？"太复杂了学不会"。想远程知道父母冰箱里有什么，但每次打电话问"家里还缺什么"，得到的回答永远是"什么都不缺"——然后周末去一看，缺了一大堆。</dd></div>
+            <div><dt>如果有一个工具</dt><dd>我在自己手机上就能帮父母管他们的冰箱，不需要他们操作。每次去的时候我顺手录进去，回去后也能看到他们还剩什么、什么东西快过期了，打个电话提醒一声——"妈，冰箱里菠菜明天吃掉啊"——比打开冰箱发现烂菜叶子强多了。</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="note"><p><strong>三者的关系：</strong>周敏代表了产品的<strong>核心留存场景</strong>——高频使用、需要正反馈维持习惯；小林代表了<strong>增长场景</strong>——合租是天然的多人协作刚需、通过分享邀请拉新；陈磊代表了<strong>差异化场景</strong>——多冰箱管理是竞品普遍缺失的能力。V1.0 的功能优先级判断以周敏的首要用例为主线，小林和陈磊的场景用来检验"共享"和"多冰箱"两个能力是否做到位。同一个人在不同生命阶段可能经历三种角色，但对当前冰箱的操作模式是互斥的——她不会在同一个冰箱上同时"为自家采购"和"替父母巡检"。</p></div>
+
+      <h3>核心使用场景</h3>
+      <p>以下场景按用户真实的一天展开，也是验证功能设计是否闭环的检查表：</p>
+      <div class="scenes">
+        <div class="scene"><div><h4>下班买菜到家，放下袋子先记一笔</h4><p>周敏顺路买了五花肉、青菜、豆腐。打开小程序，底部输入框里打字"五花肉 500g 冷冻，青菜 一把，豆腐 一盒"，回车弹出确认卡片——保质期和存储方式系统已经填好了，扫一眼没问题就确认。全程十几秒，比把菜塞进冰箱还快。</p></div></div>
+        <div class="scene"><div><h4>晚上不知道做什么，打开推荐找灵感</h4><p>冰箱里有五花肉、青椒、豆腐、鸡蛋，其中豆腐还有两天过期。打开推荐 Tab，第一条就是"家常豆腐"，第二条是"青椒炒肉"——不用自己想，照着做就行。小林周末打开推荐，发现上周买的虾仁已经临期了，推荐里给他推了"虾仁滑蛋"。</p></div></div>
+        <div class="scene"><div><h4>家人各自采购，冰箱里的东西彼此看得见</h4><p>周敏的老公早上路过奶站买了一箱牛奶，顺手记进冰箱。周敏晚上打开冰箱看到库存里多了牛奶，就知道不用再买了——不用发微信问"家里还有牛奶吗"。同样，周敏用完最后两个鸡蛋，在冰箱里点两下步进器减掉，老公那边库存实时变成 0。</p></div></div>
+        <div class="scene"><div><h4>月底收到报告，看到坚持的意义</h4><p>月初系统推送月度报告："这个月食材利用率比上个月涨了 12 个百分点""最爱用的是鸡蛋、青菜、五花肉""这些没能吃完：茼蒿（过期 3 天）、酸奶（过期 1 天）"。是事实，不是批评。周敏看完心想：下个月争取把茼蒿干掉。</p></div></div>
+        <div class="scene"><div><h4>周末去爸妈家，打开冰箱帮他们"盘点"</h4><p>陈磊周六到爸妈家，打开冰箱发现鸡蛋只剩 2 个、菠菜还剩 1 天。他帮父母录入新增的食材、消耗掉已经吃了的，顺手设好提醒。回家后也能看到父母的冰箱状态，菠菜过期前一天收到提醒，打电话说一声"妈，菠菜明天记得吃"。</p></div></div>
+      </div>
+
+      <h3>用户痛点与设计回应</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>痛点</th><th>真实的用户声音</th><th>对应设计回应</th></tr></thead>
+          <tbody>
+            <tr><td>记了没用，坚持不下来</td><td>"以前也下过类似的 App，记了两天就忘了——打开要选分类、填日期，比直接做饭还麻烦。"</td><td>对话式自然语言输入 + 默认值兜底，录入全程不到 15 秒（详见 5.3.2、5.3.3）</td></tr>
+            <tr><td>记了也不知道有什么用</td><td>"记了一堆数据，然后呢？告诉我什么快过期了，就没了？那我为什么要记？"</td><td>月度报告展示利用率环比进步，菜谱推荐把临期食材变成"今晚能做的菜"，让记录产生可行动的结果（详见 5.3.8、5.3.5）</td></tr>
+            <tr><td>食材看不见就想不起来用</td><td>"冰箱里塞得太满，压在底下的东西根本不知道存在，直到烂了才发现——又浪费了。"</td><td>库存列表按剩余天数颜色分级排列，已过期食材吸底常驻——不被看见是浪费的第一原因（详见 5.3.4）</td></tr>
+            <tr><td>一家人各买各的，重复采购</td><td>"我以为家里没有牛奶了，结果打开冰箱发现老公昨天刚买了两瓶。这种事每个月都在发生。"</td><td>冰箱多成员实时共享库存，任一成员录入/消耗后所有人立即可见，不发消息也能知道冰箱里有什么（详见 5.3.1、5.3.6）</td></tr>
+            <tr><td>爸妈的冰箱没人管</td><td>"他们不想学也学不会，我只能每周末去一趟——但我这周加班没去，豆腐放了两周。"</td><td>一人管理多个冰箱，不需要父母操作，远程可见状态、临期电话提醒（详见 5.3.1、5.3.7）</td></tr>
+            <tr><td>吃的东西因人而异，推荐不该一样</td><td>"我不吃香菜，结果推荐里全是香菜相关的菜——这推荐跟没推荐一样。"</td><td>饮食偏好跟随用户而非冰箱，同一冰箱的不同成员因忌口/辣度/素食设置不同，看到的推荐结果不同（详见 5.3.9）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="scope">
+      <div class="kicker">04 — Scope</div>
+      <h2 class="sech">项目范围</h2>
+
+      <h3>范围内（V1.0 In Scope）</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>模块</th><th>覆盖内容</th></tr></thead>
+          <tbody>
+            <tr><td>平台</td><td>微信小程序（原生框架），不含 App / H5 独立站</td></tr>
+            <tr><td>冷启动与账户</td><td>微信静默登录、创建 / 加入多个冰箱、邀请卡片机制</td></tr>
+            <tr><td>食材录入</td><td>对话式文字输入（自然语言解析）、批量确认抽屉、长按删除纠错</td></tr>
+            <tr><td>食材属性库</td><td>预设保质期 / 单位 / 存储方式，冰箱级个性化修正</td></tr>
+            <tr><td>库存监控</td><td>冷藏 / 冷冻分区、颜色分级、已过期分组、消耗与丢弃操作、跨分区多选</td></tr>
+            <tr><td>菜谱推荐</td><td>默认态 / 筛选态 / 收藏三视图，忌口硬过滤，辣度软排序，健身模式独立菜谱库</td></tr>
+            <tr><td>通知提醒</td><td>晚间录入提醒、临期单条 + 批量提醒、订阅续期引导</td></tr>
+            <tr><td>月度报告</td><td>利用率及环比、最爱用食材榜、没能吃完清单、首月空状态占位</td></tr>
+            <tr><td>食谱设置</td><td>忌口 / 辣度 / 素食 / 健身偏好、负反馈管理、所有菜谱只读浏览</td></tr>
+            <tr><td>冰箱管理</td><td>成员管理、创建者转让、退出与冷静期恢复机制</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>范围外（V1.0 明确不做）</h3>
+      <div class="nope">
+        <div class="ni"><span class="x">✕</span><div><b>语音输入 / 扫小票 OCR 的完整实现</b> —— 仅 UI 占位，点击提示"即将上线"，不接入识别 API</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>拍照识别食材品类 / 条码扫描</b> —— V1.0 录入方式仅文字</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>智能硬件 / 摄像头对接</b> —— 不对接带屏冰箱、智能秤等硬件</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>生鲜电商购买链接 / 一键补货</b> —— 判断会模糊产品定位，明确不做</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>自定义菜谱创建</b> —— 菜谱库为系统维护的只读结构化数据</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>家庭成员维度的消耗对比/排行</b> —— 只呈现冰箱整体事实，避免制造家庭内部评判压力</div></div>
+        <div class="ni"><span class="x">✕</span><div><b>多语言 / 出海</b> —— 仅面向中文用户</div></div>
+      </div>
+      <div class="note">排除项并非"不重要"，而是"这次不做"——语音输入、扫小票 OCR、拍照识别、条码扫描均已列入 V2.0 及以后的迭代计划，详见版本规划。</div>
+
+      <h3>假设与依赖</h3>
+      <ul>
+        <li>依赖微信云开发基础设施（云函数、云数据库、云存储、订阅消息）保持可用与政策稳定；微信一次性订阅消息机制若发生政策变化，需要重新设计提醒方案。</li>
+        <li>依赖第三方 LLM API 作为输入解析和长尾菜谱生成的兜底能力，V1.0 不做多服务商自动容灾。</li>
+        <li>食材属性库、同义词映射、家常菜/健身餐菜谱库均为需要提前生产的结构化内容资产，产品设计假设这些内容在上线前已经准备就绪。</li>
+      </ul>
+    </section>
+
+    <section class="sec reveal" id="features">
+      <div class="kicker">05 — Functional Requirements</div>
+      <h2 class="sech">功能需求</h2>
+<h3>5.1 设计原则（贯穿所有功能的底层逻辑）</h3>
+<ol>
+<li>
+<p><strong>录入摩擦力优先于功能完整度。</strong> 任何功能如果需要用户多做一步无意义操作，优先砍掉或简化，不追求数据精确。</p>
+</li>
+<li>
+<p><strong>默认值 + 可选修正，而不是强制精确输入。</strong> 保质期、单位、存储方式都遵循"系统给合理默认值，用户觉得不对再改，系统记住修正"的模式。</p>
+</li>
+<li>
+<p><strong>反馈要正向、可行动，不要做审判。</strong> 月度报告、菜谱推荐负反馈等环节呈现事实而非评判。</p>
+</li>
+<li>
+<p><strong>AI 是补充，不是主力。</strong> 能用结构化数据和确定性规则解决的，优先用规则解决，AI 只处理规则覆盖不到的长尾场景。</p>
+</li>
+</ol>
+<hr />
+<h3>5.2 信息架构总览</h3>
+<h4>Tab 层（底部常驻，三个入口）</h4>
+<ul>
+<li><strong>冰箱</strong>（库存监控 + 录入入口）</li>
+<li><strong>推荐</strong>（菜谱推荐，含临期驱动的默认态、手动筛选态、我的收藏三个视图）</li>
+<li><strong>我的</strong>（冰箱管理、提醒设置、月度报告、食材属性库设置、食谱设置的统一入口）</li>
+</ul>
+<h4>架构说明</h4>
+<p>菜谱推荐为独立 Tab，冰箱收窄为一条轻量的临期提醒横条，避免和推荐 Tab 信息重复。推荐 Tab 默认态打开即展示"基于当前临期食材"的自动推荐结果，不依赖从冰箱跳转；库存多选触发的手动筛选与默认态共用同一页面；我的收藏为第三个视图，展示用户个人收藏的菜谱。</p>
+<p>食谱设置为低频配置（忌口/辣度/素食/健身），与其余设置类页面统一归入"我的"Tab。</p>
+<h4>页面结构总览</h4>
+<pre><code>冰箱里
+├── 创建/加入冰箱引导页（首次使用）
+├── 快速填充引导页（创建冰箱后，一键勾选常见食材）
+├── [Tab] 冰箱（库存监控 + 快捷录入入口）
+│   ├── 冰箱切换器（顶部，点击展开下拉浮层）
+│   ├── 临期提醒横条（点击跳转推荐 Tab）
+│   ├── 冷藏 / 冷冻分区列表
+│   │   └── 已过期分组（默认折叠，吸底固定，始终可见）
+│   ├── 长按删除二次确认浮层（录入纠错，不跳转新页面）
+│   └── 底部对话式输入栏（文字录入，麦克风与扫小票图标仅 UI 占位）
+├── 输入确认抽屉（浮层，不跳转新页面）
+├── [Tab] 推荐（三个顶部标签：推荐 ｜ 筛选 ｜ 收藏）
+│   └── 菜谱详情页
+└── [Tab] 我的
+    ├── 冰箱管理页
+    ├── 提醒设置页
+    ├── 月度报告页
+    ├── 食材属性库设置页
+    └── 食谱设置页
+        └── 所有菜谱页（只读浏览 + 搜索）
+</code></pre>
+<hr />
+<h3>5.3 功能模块详情</h3>
+<hr />
+<h4 class="tabgroup">冰箱 Tab</h4>
+<h5><span class="fmod-no">5.3.1</span><span class="fmod-ic"><i data-lucide="log-in"></i></span><span class="fmod-title">冷启动引导</span></h5>
+<h6>功能列表</h6>
+<ul>
+<li>微信授权登录（无需额外注册）。</li>
+<li><strong>首次使用需设置头像昵称：</strong> 点击"创建冰箱"或"加入冰箱"前，若用户尚未设置过头像昵称，弹出"使用微信头像昵称"弹窗。用户选择微信头像并填写昵称后确认。头像昵称写入用户档案，后续在冰箱管理页成员列表中展示，方便家庭成员互相识别。设置后可随时在"我的"Tab 修改。</li>
+<li>创建冰箱 / 加入冰箱（用户与冰箱多对多关系）。</li>
+<li>用户可创建多个冰箱（如"自己家"和"爸妈家"），也可通过邀请加入多个冰箱。创建时冰箱名称不可与当前用户已有冰箱重名（仅校验当前用户维度，不限制与其他用户冰箱重名，避免泄漏其他用户隐私数据）。冰箱默认展示最近一次操作的冰箱，可通过冰箱切换器切换。</li>
+<li>邀请卡片被点击即加入（生成邀请卡片、失效/重新生成等日常管理动作见 5.3.6 冰箱管理）</li>
+</ul>
+<h6>按钮 / 交互说明</h6>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>元素</th>
+<th>交互说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"创建冰箱"按钮</td>
+<td>填写冰箱名称（不可与当前用户已有冰箱重名，重名时提示"请换一个名称"，默认名称"我的冰箱"，最长 20 字），提交后自动成为第一个成员。创建成功后<strong>统一跳转"快速填充"引导页</strong>，提供预设食材模板（"快速填充常见食材"：鸡蛋、牛奶、青菜、猪肉、西红柿、豆腐、酸奶、五花肉、虾仁、西兰花、青椒、韭菜共 12 种常见食材），用户可一键勾选录入或选择"跳过，我自己填"，完成后跳转冰箱。无论冷启动还是已有冰箱时创建，均走此流程。模板中的全部食材必须为食材属性库中已收录的预设食材（不落入 5.3.3 节的"库中未收录"保底默认值分支），确保用户完成快速填充后冰箱不会因为保底默认值（冷藏 3 天）过短而出现大片红色临期提示，破坏"记录后有正向反馈"的第一印象。快速填充页底部展示轻提示"这些是常见食材的参考保质期，你实际购买的食材可能有差异，每次录入时注意核对哦～"，让用户对首次手动录入后的体验有合理预期，避免引导页与实际使用产生体验断层。</td>
+</tr>
+<tr>
+<td>邀请卡片被扫</td>
+<td>未登录用户需先完成登录再关联；已登录用户直接关联并跳转</td>
+</tr>
+<tr>
+<td>首次打开小程序</td>
+<td>未加入任何冰箱时，跳转"创建/加入"引导页，展示空状态引导</td>
+</tr>
+</tbody>
+</table></div>
+<h6>边界情况</h6>
+<ul>
+<li>邀请卡片默认有效，创建者可随时在冰箱管理页手动失效。失效后已发出的卡片点击提示"邀请已失效，请联系冰箱创建者重新邀请"。</li>
+<li>手动输入邀请码加入时，系统查找匹配的有效邀请码，无效或不存在时提示"邀请码无效或已失效"。</li>
+<li><strong>创建/加入页面的返回逻辑区分来源：</strong> 冷启动（未加入任何冰箱）时从创建/加入页返回，回到冷启动引导页（gate）；已有冰箱时从冰箱下拉栏进入创建/加入页，点返回或提交成功后均回到冰箱。</li>
+</ul>
+<hr />
+<h5><span class="fmod-no">5.3.2</span><span class="fmod-ic"><i data-lucide="message-square-plus"></i></span><span class="fmod-title">食材录入</span></h5>
+<div class="note"><p>MVP 阶段仅保留文字输入作为唯一录入方式。底部输入栏的"麦克风"和"扫小票"图标保留 UI 位置，点击后提示"该功能即将上线，暂请手动输入"，不接入任何后端 API。语音和扫小票排入后续迭代（v2.0）。</p></div>
+<h6>功能列表</h6>
+<ul>
+<li><strong>对话式统一输入框</strong>（常驻底部），支持直接打字。用户以自然语言输入（如"牛奶 2 瓶 冷藏"），回车触发解析，弹出确认抽屉。</li>
+<li>系统解析后以浮层抽屉展示"批量确认卡片"。每张卡片展示：emoji 图标 + 可编辑的食材名称（未收录食材标记橙色"未收录"提示）、数量（± 步进器 + 点击数字直接输入）、存储方式（冷藏/冷冻切换）、以及可展开的"更多设置"区域——内含保质期（± 步进器 + 直接输入天数）、单位（候选单位列表点选）、未收录食材的分类选择（主食/肉类/蔬菜/水果/辅料/调料）。用户可逐张卡片展开微调，也可直接整体确认。</li>
+<li><strong>长按删除（录入纠错）：</strong> 长按库存中某一项，直接弹出二次确认框"确定删除「食材名」吗？删除后不可恢复"（与"扔了"共用同一套确认交互，不经过任何中间菜单或字段级编辑页面）。确认后整条记录从库存中物理删除，不计入月度报告任何统计口径——它解决的是"录重了、录错了"这类纯粹的录入失误，不是消耗或废弃。</li>
+<li><strong>删除限制：</strong> 仅当该条库存记录<strong>从未被消耗过</strong>（未点击过步进器、未通过自定义输入减少过数量）时才允许整条删除。一旦该记录已产生任何消耗历史，长按不再提供删除选项，只能通过"扔了"处理剩余部分——这样可以避免删除操作抹掉月度报告里已经真实发生过的消耗数据。</li>
+</ul>
+<h6>按钮 / 交互说明</h6>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>元素</th>
+<th>交互说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底部输入框</td>
+<td>输入自然语言文本（如"五花肉 500g 冷冻"），回车触发解析，弹出确认卡片</td>
+</tr>
+<tr>
+<td>麦克风图标（UI 占位）</td>
+<td>点击提示"该功能即将上线，暂请手动输入"</td>
+</tr>
+<tr>
+<td>"扫小票"入口（UI 占位）</td>
+<td>点击提示"该功能即将上线，暂请手动输入"</td>
+</tr>
+</tbody>
+</table></div>
+<h6>实现技术方案</h6>
+<p>输入文本经规则引擎预处理（本地词典匹配品类、数量、单位、存储方式关键词）+ 大模型 API 兜底长尾场景。解析结果进入确认抽屉，用户逐条确认后写入库存。</p>
+<h6>解析失败的处理</h6>
+<p>当规则引擎和 LLM 均无法可靠识别用户输入中的食材名称时（如输入了非常见食材、方言名称、或系统完全无法匹配的文本），系统不应让用户卡在等待或报错状态：</p>
+<ul>
+<li><strong>部分识别成功：</strong> 输入中部分食材解析成功、部分失败时，确认抽屉正常展示已识别的食材卡片，未识别的文本片段以独立卡片展示，标记为"未能识别"，用户可点击该卡片手动选择分类并从候选食材列表中搜索匹配的食材名称。搜索支持模糊匹配食材属性库中的全部食材。</li>
+<li><strong>全部识别失败：</strong> 输入文本无法解析出任何食材时，不弹出确认抽屉（避免空白抽屉体验），而是以轻提示反馈"没有识别到食材，请尝试换一种说法或点击手动录入"，同时输入框保留用户已输入的文本，不自动清空，方便用户修改重试。</li>
+<li><strong>设计意图：</strong> 上述降级路径（规则引擎 → LLM → 手动搜索匹配）确保"录入"这个最关键的操作始终有路可走，不会因为 AI 能力边界变成产品的单点故障。</li>
+</ul>
+<hr />
+<h5><span class="fmod-no">5.3.3</span><span class="fmod-ic"><i data-lucide="tags"></i></span><span class="fmod-title">食材属性库（保质期 + 单位 + 存储方式）</span></h5>
+<h6>设计背景</h6>
+<p>保质期、存储方式、计量单位本质上是同一类东西——食材的元数据，三者都遵循"系统给默认值，用户按自己家的实际情况修正，系统记住修正"的同一套逻辑，因此合并成一个模块统一设计。</p>
+<h6>功能列表</h6>
+<ul>
+<li>预设常见食材的保质期（区分冷藏/冷冻天数）、默认存储方式、默认单位。</li>
+<li>用户修改后的任意一项，系统记住并作为该冰箱对该食材的个性化默认值。</li>
+<li><strong>修改阈值保护：</strong> 当用户在确认抽屉中修改保质期，且修改后的值与当前冰箱默认值偏差超过 50%（或绝对值超过 5 天）时，确认卡片底部出现轻提示"以上保质期修改仅对本次生效"，用户可手动切换为"保存为我的默认值"。偏差在阈值以内的修改，维持自动回写逻辑。此项保护仅针对保质期，单位和存储方式的修改始终自动回写。</li>
+<li>库中未收录的食材，给出保底默认值：冷藏 3 天，冷冻 30 天，默认存储方式为"冷藏"，默认单位取候选单位列表的第一项。确认卡片上该食材的保质期行标记为橙色，提示"该食材暂无预设数据，请核对保质期"。用户可在确认抽屉中展开"更多设置"，为该食材选择分类（主食/肉类/蔬菜/水果/辅料/调料）。确认录入后，系统在食材属性库中新建档案，下次输入同一食材时不再走保底默认值分支。</li>
+<li><strong>保质期统一使用整数天数：</strong> 所有食材均使用具体天数作为保质期，无特殊豁免类别。调味品（酱油/醋/盐/糖等）默认 365 天，干货（木耳/香菇/粉丝等）默认 720 天。用户如需更长保质期，可手动调至任意整数值（如 999 天）。临期提醒对所有食材一视同仁，按剩余天数统一排序。</li>
+</ul>
+<h6>单位系统设计</h6>
+<p>同一食材可能有多种合理包装规格（如牛奶的瓶/盒/箱），因此不给单一默认单位，而是给一份候选单位列表，由用户在确认卡片里点选，不允许手动打字，避免"斤/公斤/kg"这类同义不统一写法污染数据，进而影响下游的库存扣减精度和菜谱主料匹配准确性。</p>
+<div class="note"><p>默认单位不开放自定义输入——一旦允许手动打字，同义写法不统一的风险无法从设计上根治。</p></div>
+<h6>数据结构</h6>
+<hr />
+<h5><span class="fmod-no">5.3.4</span><span class="fmod-ic"><i data-lucide="refrigerator"></i></span><span class="fmod-title">库存监控</span></h5>
+<h6>功能列表</h6>
+<ul>
+<li>冷藏/冷冻两个分区标签页，按剩余天数升序排列。</li>
+<li>颜色分级提示紧急程度：🔴 红色（1 天内）、🟡 黄色（2–5 天）、🟢 绿色（6 天以上）。所有食材均参与颜色分级和排序，无豁免类别。</li>
+<li><strong>已过期分组：</strong> 过期食材移入"已过期"分组，按食材过期前的存储分区分别归属——冷藏区过期的食材出现在冷藏 Tab 列表底部，冷冻区过期的出现在冷冻 Tab 列表底部，两个 Tab 的已过期分组各自独立。<strong>已过期分组始终吸底固定（sticky），不随列表滚动而移出屏幕</strong>，确保食材较多时用户仍能一眼察觉过期提醒。标题为"已过期（×N）"，默认折叠。展开后按过期日期倒序排列（最近过期的在最上面），每条展示品名、过期日期，以及<strong>"标记为丢弃"</strong>按钮——用户若确认该食材是因遗忘而非自然过期，可将其报告归属口径从"已过期"改为"已丢弃"（卡片从已过期列表移除，对应消耗日志 type 从 expired 改为 discarded，月度报告统计同步更新）。不显示步进器和"扔了"按钮，但同样支持长按删除（录入纠错，见 5.3.2）——若该条已过期记录本身就是录入错误（如录重了），可长按删除；若是正常过期未及时处理，不建议删除，保留其计入月度报告的"已过期"口径。月度报告生成后（每月 2 号凌晨），上月已过期数据自动清理（清理前校验月报已成功生成），仅保留在月度报告记录中。</li>
+<li><strong>消耗操作：数量减少即消耗，减到 0 自动标记为"吃完了"。</strong></li>
+<li>每条食材卡片上展示当前数量，<strong>点击数量数字可直接输入任意值</strong>，失焦或回车后提交（产生对应的消耗记录）。另有 − 步进器每点击一次按步长减少并产生一条消耗记录。步进器仅支持 − 方向，不支持 + 方向（库存增加统一走底部输入框）。</li>
+<li>
+<p>步进器步长按单位类型区分：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>单位类型</th>
+<th>单位示例</th>
+<th>步长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计数型</td>
+<td>个、瓶、盒、箱、袋、包、颗、块、根、把</td>
+<td>1</td>
+</tr>
+<tr>
+<td>重量型</td>
+<td>两</td>
+<td>1</td>
+</tr>
+<tr>
+<td>重量型</td>
+<td>克 (g)</td>
+<td>50</td>
+</tr>
+<tr>
+<td>重量型</td>
+<td>斤</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>重量型</td>
+<td>公斤 (kg)</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>体积型</td>
+<td>毫升 (ml)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>体积型</td>
+<td>升 (L)</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>自定义输入不受步长限制，用户可点击数量数字手动输入任意数值。</p>
+</li>
+<li><strong>消耗撤销：</strong> 每次通过步进器 − 或手动输入减少数量后，页面底部出现轻提示"已消耗 ××（单位）「食材名」"，右侧带"撤销"按钮，5 秒后自动消失。用户滚动列表时提示保持可见（滚动不消失）。点击"撤销"删除该条消耗记录并将库存数量恢复为操作前的值。撤销仅在提示可见期间有效，消失后不可撤销。此功能同时覆盖步进器消耗和自定义输入消耗两种场景。</li>
+<li>数量通过步进器 − 或手动输入变为 0 时，该食材自动标记为"已吃完"，卡片从库存列表消失，计入月度报告"已消耗"口径。</li>
+<li><strong>"扔了"按钮独立于步进器</strong>，点击后弹出确认弹窗："确定丢弃「食材名」吗？剩余数量将全部计入废弃。"用户确认后，剩余数量整体标记为"丢弃"，卡片从列表消失，计入月度报告"已丢弃"口径。仅用于整体废弃场景（如食材变质、不再食用），不作为日常消耗手段。</li>
+<li><strong>多选模式：</strong></li>
+<li>进入方式：点击冰箱导航栏右侧"多选"图标按钮进入多选模式。导航栏标题变为"已选 × 项"，左侧出现"取消"按钮。</li>
+<li>退出方式：点击"取消"按钮退出多选模式并清空选中集合；点击"看看能做什么"跳转推荐 Tab 后自动退出多选模式并清空选中集合；切换冰箱时自动退出多选并清空。</li>
+<li>多选模式下，消耗按钮和步进器隐藏，换为勾选框。<strong>已过期分组的条目不参与多选</strong>（不展示勾选框），因为多选的目的是"看看能做什么"跳去菜谱推荐，已过期食材不该被拿去匹配菜谱。</li>
+<li><strong>支持跨冷藏和冷冻两个 Tab 同时勾选食材。</strong> 用户在冷藏 Tab 勾选 2 样，切换到冷冻 Tab 再勾选 3 样，5 样食材同时进入全局选中集合。切换分区 Tab 时，选中状态保留，不清空。</li>
+<li>底部浮出"看看能做什么"按钮，统计所有已选食材数量，点击后跳转推荐 Tab 筛选态。若用户未勾选任何食材（0 项），按钮置灰不可点击。</li>
+<li><strong>冰箱切换器：</strong> 点击顶部冰箱名称展开下拉浮层，按当前用户成员身份过滤，仅列出用户所属的冰箱（含自己创建的和通过邀请加入的），退出冰箱后立即从列表中消失。当前冰箱左侧有 ✓ 标记。<strong>处于冷静期的冰箱以独立分区展示</strong>，显示"⏳ 冰箱名 点击恢复"，用户可直接点击恢复，无需进入"我的"Tab。列表底部有"创建新冰箱"和"加入冰箱"两个入口。若用户仅加入一个冰箱，切换器仍可点击展开，列表仅展示该冰箱及底部的"创建新冰箱""加入冰箱"入口。切到非本人创建的冰箱时，顶部冰箱名称右侧展示"共享"标签。</li>
+</ul>
+<h6>边界情况</h6>
+<ul>
+<li>冰箱为空（冷启动）时，冰箱展示引导文案与直达输入框的按钮。</li>
+<li>数量归零后自动转为"吃完了"，卡片从列表消失。</li>
+</ul>
+<hr />
+<h4 class="tabgroup">推荐 Tab</h4>
+<h5><span class="fmod-no">5.3.5</span><span class="fmod-ic"><i data-lucide="chef-hat"></i></span><span class="fmod-title">菜谱推荐</span></h5>
+<h6>功能定位</h6>
+<p>推荐 Tab 仅作为"菜谱浏览与决策参考"，不承担库存自动扣减等执行层操作，保持职责单一。</p>
+<h6>推荐 Tab 视图结构</h6>
+<p>推荐 Tab 顶部有三个标签，用户点击标签切换视图：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>标签</th>
+<th>名称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推荐</td>
+<td>默认态</td>
+<td>系统基于当前库存中临期食材自动推荐，打开即展示</td>
+</tr>
+<tr>
+<td>筛选</td>
+<td>筛选态</td>
+<td>用户从冰箱多选跳转后激活，复用同一引擎，仅数据来源不同。无多选数据时该标签置灰不可点击</td>
+</tr>
+<tr>
+<td>收藏</td>
+<td>我的收藏</td>
+<td>用户个人收藏的菜谱列表，按收藏时间倒序排列。每条卡片右下角展示当前冰箱的食材匹配度标签（如"缺 3 样"/"可做"）。支持左滑删除（彻底移除出收藏列表）。为空时展示引导文案"收藏喜欢的菜谱，做菜时快速找到"</td>
+</tr>
+</tbody>
+</table></div>
+<h6>功能列表</h6>
+<ul>
+<li><strong>推荐 Tab 默认态：</strong> 系统自动推荐（基于当前库存中临期食材，打开即展示，不需要额外触发）。"临期"阈值默认取用户在提醒设置中配置的"提前提醒天数"（默认 3 天）。若库存中无临期食材，默认态自动展示全部库存食材的匹配结果，顶部文案变为"根据你的库存"。<strong>若库存完全为空（冷启动），推荐视图展示空状态引导：</strong> 图标 + 文案"冰箱还是空的，先去录入食材吧 🛒"，下方提供"去录入"按钮，点击后跳转冰箱。</li>
+<li><strong>推荐 Tab 筛选态：</strong> 用户在冰箱库存多选后跳转至此，复用同一引擎和同一页面，仅数据来源与顶部说明不同。顶部展示用户多选的全部食材名称。若用户未通过多选跳转，该标签置灰不可点击。</li>
+<li><strong>推荐 Tab 收藏视图：</strong> 展示用户个人收藏的菜谱，按收藏时间倒序排列。收藏为<strong>用户维度</strong>——收藏数据绑定用户 ID，同一用户跨不同冰箱的收藏汇集于此，切换冰箱不影响收藏列表。每条菜谱卡片右下角展示当前冰箱的食材匹配度标签（如"缺 3 样"/"可做"），匹配度复用推荐引擎的命中/缺失逻辑，<strong>每次进入收藏视图时实时计算</strong>（不走缓存，确保匹配度准确反映当前库存状态）。点击已收藏菜谱进入详情页后，可点击"取消收藏"按钮移除。列表为空时展示引导文案"收藏喜欢的菜谱，做菜时快速找到"。匹配度标签仅在进入收藏视图时计算一次；若用户停留期间库存发生变化（如其他成员消耗了食材），匹配度不会实时刷新——用户下拉刷新或切换到其他视图再切回时，会触发重新计算。</li>
+<li><strong>数据来源：</strong> 自建常见家常菜结构化库为主，长尾场景 AI 兜底生成。</li>
+<li><strong>匹配排序：</strong> 优先展示"用到候选食材更多"的菜谱，其次"缺失主料更少"的菜谱，基础调味料不计入缺失。</li>
+<li><strong>负反馈：</strong> 标记"不感兴趣"影响后续排序权重。</li>
+<li><strong>叠加饮食偏好过滤/降权：</strong> 忌口食材、素食模式是硬过滤，直接从结果中剔除；辣度偏好是软性排序提权/降权，不做直接过滤（详见 5.3.9）。<strong>偏好以当前操作用户为准</strong>——同一冰箱的不同成员因个人偏好不同，看到的推荐结果可能不同。偏好设置跟随用户而非冰箱，切换冰箱不改变个人偏好。</li>
+<li><strong>健身模式：</strong> 开启后，推荐结果列表顶部插入"健身推荐"分组，展示独立的健身餐专用菜谱（独立于家常菜库维护，约 20–30 道），分组标题标注"💪 健身推荐"。家常菜正常显示在健身分组下方，不参与健身相关的提权或降权。健身餐菜谱不做严格的食材匹配过滤——用户开健身模式是主动选择，可以接受"缺几样出去买"。健身餐菜谱同样受忌口和素食模式过滤（详见 5.3.9）。</li>
+</ul>
+<h6>菜谱详情页交互</h6>
+<ul>
+<li>菜谱详情页结构：顶部展示 emoji 图标 + 菜名 + 分类标签（家常菜/健身餐）+ 辣度标签；中部依次展示主料列表（命中/缺失分别标记）、调味料列表、编号步骤；底部展示"不感兴趣，减少此类推荐"切换行。</li>
+<li>底部操作按钮：</li>
+<li><strong>"收藏菜谱"</strong> —— 存入当前用户的个人收藏列表（收藏绑定用户 ID）。收藏后在推荐 Tab 的"收藏"视图中查看。已收藏的菜谱再次进入详情页时，按钮变为"取消收藏"，点击后从收藏列表中删除。</li>
+<li><strong>"分享"</strong> —— 生成带菜谱 ID 的分享卡片，可分享到微信群或私聊。被分享者点击后直接打开菜谱详情页（无需加入冰箱即可查看），底部按钮替换为"我也试试"——点击后引导创建/加入冰箱流程。</li>
+<li><strong>"不感兴趣"</strong> —— 位于详情页底部做法下方，点击后标记该菜谱为"不感兴趣"，后续推荐排序中降低其权重。再次点击可取消标记。</li>
+<li>菜谱详情页不对库存产生任何自动影响。</li>
+</ul>
+<h6>按钮 / 交互说明</h6>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>元素</th>
+<th>交互说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"收藏菜谱"按钮</td>
+<td>将菜谱加入用户个人收藏（用户维度），在推荐 Tab"收藏"视图中展示。已收藏时按钮变为"取消收藏"</td>
+</tr>
+<tr>
+<td>"分享"按钮</td>
+<td>生成带菜谱 ID 的分享卡片。被分享者点击后打开菜谱详情页，底部按钮变为"我也试试"引导创建/加入冰箱</td>
+</tr>
+</tbody>
+</table></div>
+<h6>推荐引擎逻辑（产品规则）</h6>
+<ol>
+<li>菜谱主料列表 ∩ 候选食材集合 → 命中数量</li>
+<li>菜谱主料列表 − 候选食材集合 → 缺失数量（调味料不参与）</li>
+<li>忌口食材命中（主料标签）/ 素食模式（主料中任一食材 category === 'meat'）→ 直接过滤</li>
+<li>缺失数量 &gt;3 的菜谱直接过滤（在忌口/素食过滤之后执行）</li>
+<li>排序：命中数量降序 → 缺失数量升序；辣度偏好命中则提权，不命中不惩罚。健身模式不参与排序权重调整——健身餐菜谱直接插入结果列表顶部作为独立分组</li>
+<li>负反馈加权：命中负反馈标签的菜谱排序权重折减（如 ×0.5，该系数为初始值，上线后依据负反馈的实际效果数据调优）。<strong>后续迭代方向：</strong> 当用户累计对 ≥ 3 道含同一食材主料的菜谱标记为"不感兴趣"时，系统在食谱设置页主动建议"检测到你可能不喜欢「XX」，是否加到忌口列表？"——从菜谱级负反馈升级为食材级偏好推断。</li>
+<li>推荐引擎每次请求全量重新计算（150 道菜谱 × 用户库存集合运算），保证结果实时准确。</li>
+</ol>
+<hr />
+<h4 class="tabgroup">我的 Tab</h4>
+<h5><span class="fmod-no">5.3.6</span><span class="fmod-ic"><i data-lucide="users"></i></span><span class="fmod-title">冰箱管理</span></h5>
+<div class="note"><p>日常成员与权限管理，位于"我的"Tab 入口下。首次创建/加入冰箱的冷启动流程见 5.3.1。</p></div>
+<h6>功能列表</h6>
+<ul>
+<li>生成邀请卡片，通过微信分享给好友或群聊，对方点击即可加入。邀请码为 6 位大写字母与数字组合（如"B3P9X4"），用户也可在加入页面手动输入邀请码。</li>
+<li><strong>邀请码暴力枚举防护：</strong> 手动输入邀请码时，同一设备连续输入错误 5 次后冷却 1 小时（冷却期内拒绝该设备的任何邀请码校验请求，提示"尝试次数过多，请稍后再试"）；冷却期结束后错误次数计数器清零。此防护仅针对手动输入码的场景（通过分享卡片加入不受影响），避免恶意枚举。</li>
+<li><strong>邀请卡片安全机制：</strong></li>
+<li>创建者可在冰箱管理页<strong>手动失效或重新生成</strong>邀请码，失效后已发出的卡片立即作废。</li>
+<li>冰箱管理页成员列表展示每位成员的<strong>头像、昵称、加入时间与邀请来源</strong>。当前用户标记为"我"，创建者标记为"创建者"。头像和昵称由用户首次使用时的设置而来，修改后自动同步到所有已加入冰箱的成员列表。</li>
+<li><strong>创建者可移除任意成员</strong>（非创建者不可移除他人，但可自行退出）。移除成员时弹窗确认："确定移除「成员名」吗？移除后该成员将无法查看此冰箱。"</li>
+<li><strong>非创建者退出冰箱</strong>时，自动从成员列表中移除，自动切换到其他可用冰箱；若无其他冰箱，退回冷启动引导页。</li>
+<li><strong>创建者可删除冰箱</strong>（需先移除所有其他成员，仅剩创建者一人时方可删除）。删除时弹窗确认后清空冰箱全部数据（库存、消耗记录），不可恢复。</li>
+<li>冰箱数据归属于"冰箱"实体本身，创建者退出不影响其他成员数据</li>
+</ul>
+<h6>按钮 / 交互说明</h6>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>元素</th>
+<th>交互说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邀请码展示区</td>
+<td>显示当前冰箱的 6 位邀请码及状态标签（生效中 / 已失效）</td>
+</tr>
+<tr>
+<td>"邀请好友加入"按钮</td>
+<td>通过微信分享邀请卡片，对方点击后进入邀请落地页</td>
+</tr>
+<tr>
+<td>"手动失效 / 重新生成"按钮</td>
+<td>创建者可随时失效当前邀请码（已发出的卡片立即作废），或重新生成新邀请码</td>
+</tr>
+<tr>
+<td>"删除冰箱"按钮</td>
+<td>仅创建者可见（需先移除所有其他成员），确认后清空冰箱全部数据并删除</td>
+</tr>
+</tbody>
+</table></div>
+<h6>边界情况</h6>
+<ul>
+<li>创建者退出冰箱前需将创建者身份转让给另一位成员，或先移除所有其他成员后触发最后成员退出流程（见下方）。</li>
+<li><strong>转让创建者需对方确认，不可单方面强加：</strong> 原创建者在冰箱管理页"创建者操作"区点击"转让创建者"选择目标成员发起转让。目标成员的冰箱管理页顶部出现"创建者转让邀请"区块，显示"「XX」邀请你成为「冰箱名」的创建者，是否接受？"及接受/拒绝按钮。点击"接受"后转让生效，原创建者变为普通成员；点击"拒绝"或超时（7 天）未处理则转让请求自动失效，创建者身份不变。转让生效前，原创建者仍是创建者，可在冰箱管理页查看转让请求状态（待接受/已拒绝/已过期），也可随时撤回未被处理的转让请求。</li>
+<li>创建者退出冰箱，数据保留由其余成员继续使用。</li>
+<li><strong>最后一位成员退出时触发删除流程：</strong> 当最后一位成员退出冰箱时，弹窗提示"你是这个冰箱的最后一位成员，退出后将删除所有食材数据，此操作不可恢复。确定退出吗？"用户确认后：</li>
+<li>该冰箱进入 <strong>7 天冷静期</strong>（软删除状态），期间冰箱数据保留但不可访问。</li>
+<li>冷静期内，原成员可重新登录并<strong>一键恢复</strong>冰箱数据。</li>
+<li>冷静期内，被分享过邀请卡片的用户点击将提示"该冰箱已关闭，请联系创建者"。</li>
+<li><strong>冷静期到期前主动提醒：</strong> 复用一次性订阅消息机制，在冷静期第 5 天和第 7 天（硬删除执行当天）分别向退出成员推送一条提醒（"「冰箱名」将于 X 天后永久删除，点击恢复"/"「冰箱名」今日将永久删除"）。若用户当时没有可用的订阅消息额度（未订阅或已消耗），退化为用户下次打开小程序时在"我的"Tab 顶部展示非阻断式横条提醒，不做静默放弃。</li>
+<li>冷静期结束后，系统自动执行硬删除：该冰箱及其关联的库存记录、消耗记录、属性库覆盖数据、月度报告记录全部永久删除，不可恢复。</li>
+<li>冷静期内，用户可在"我的 → 冰箱管理"页面查看倒计时并手动提前删除或立即恢复。</li>
+<li>用户取消弹窗则保留成员身份不退出。</li>
+</ul>
+<hr />
+<h5><span class="fmod-no">5.3.7</span><span class="fmod-ic"><i data-lucide="bell"></i></span><span class="fmod-title">通知提醒</span></h5>
+<h6>提醒设置页结构</h6>
+<p>提醒设置页以两张独立卡片承载两个提醒类型，每张卡片含图标、标题、描述、开关。开关打开时卡片展开子设置区域，关闭时收起。</p>
+<h6>功能列表</h6>
+<ul>
+<li><strong>晚间录入提醒卡片</strong>（图标 🌙，描述"每天到点提醒你记录冰箱里的食材"）。开关打开时展开时间选择器，用户可自由选择任意时间，默认 19:00。</li>
+<li><strong>临期预警卡片</strong>（图标 ⏳，描述"食材快过期时提前通知，减少浪费"）。开关打开时展开：</li>
+<li><strong>提前天数步进器</strong>（默认 3 天，可调范围 1–30 天），下方显示实时预览文案"食材剩余天数 ≤ X 天时触发提醒"。</li>
+<li><strong>两种推送形式并行：</strong></li>
+<li><strong>单条即时提醒：</strong> 某食材首次进入"提前提醒天数"窗口的当天触发一条独立推送，内容具体到食材名和到期时间。</li>
+<li><strong>每日批量汇总：</strong> 每天固定时间（默认 19:00，与晚间录入提醒共用同一时间点）汇总当天新增的所有临期食材，合并为一条推送（如"明天有 3 样食材到期：鸡蛋、菠菜、牛奶"）。</li>
+</ul>
+<div class="note"><p><strong>单条 + 批量并行的设计理由：</strong> 微信一次性订阅消息"一次授权只能触发一次推送"——同一天多食材同时临期时，逐条发送要么受限于订阅额度发不出去，要么连续弹多条通知造成打扰。批量汇总解决技术约束和打扰问题；单条即时提醒确保食材首次进入提醒窗口时用户能第一时间获知，不必等到晚间汇总。</p></div>
+<h6>注意事项</h6>
+<p>所有食材（含保质期 365 天以上的调味品、干货等）均正常参与临期提醒，无豁免类别。</p>
+<h6>订阅续期</h6>
+<p>微信一次性订阅消息每发送一条即消耗一次授权。在提醒设置页，每个提醒开关旁展示当前订阅状态（"已订阅"/"待续订"）。当订阅已消耗时，状态自动变为"待续订"。用户下次打开小程序时，冰箱底部以非阻断式横条提示"提醒订阅已过期，点击续订"，点击后唤起微信订阅弹窗。用户也可在提醒设置页手动点击"续订"按钮。用户关闭小程序期间订阅失效导致的提醒遗漏，系统不做补偿推送。</p>
+<hr />
+<h5><span class="fmod-no">5.3.8</span><span class="fmod-ic"><i data-lucide="bar-chart-3"></i></span><span class="fmod-title">月度报告</span></h5>
+<h6>功能列表</h6>
+<ul>
+<li><strong>核心指标：</strong> 食材利用率 = 消耗次数 ÷ (消耗次数 + 丢弃次数 + 过期次数)。按（食材名 + 日期）去重计数，同日同食材多次消耗合并为 1 次，不同计量单位（个/斤/g）不可混加。展示环比趋势（环比变化 = 本月利用率 − 上月利用率，以百分点为单位展示，如"↑ 10 个百分点"）。<strong>上月利用率基于上月消耗日志实时计算</strong>，确保与库存数据口径一致——用户在已过期分组中手动"标记为丢弃"后，月度报告中的占比数据会同步反映修正结果。利用率下方展示三个子指标：已消耗 / 已丢弃 / 已过期，单位均为"次"。</li>
+<li><strong>"这个月最爱用"食材榜</strong> —— 按消耗天数降序排列（同日多次消耗同一食材合并为 1 次），取前 5 名，以横向进度条展示，单位为"次"。</li>
+<li><strong>"这些没能吃完"清单</strong> —— 数据来源 = 当月"已丢弃"记录 + 当月系统自动标记的"已过期"记录。每条展示食材名称、数量、单位、状态（已丢弃 / 已过期）、日期，按时间倒序排列。不展示金额估算，不展示成员维度排行，只呈现食材层面的客观事实。</li>
+</ul>
+<h6>首月 / 数据不足时的占位展示</h6>
+<p>当数据积累不足时（新用户首月、当月无任何消耗/丢弃/过期记录），采用以下占位设计：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>指标 / 区块</th>
+<th>空状态占位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 利用率</td>
+<td>显示 --%，环比趋势显示引导文案"数据积累中，从今天开始记录，下个月就能看到你的成绩 ✨"</td>
+</tr>
+<tr>
+<td>② 最爱用食材榜</td>
+<td>显示空状态图标 + 文案："你本月记录的食材将在这里出现，期待你的第一份榜单～"</td>
+</tr>
+<tr>
+<td>③ 没能吃完清单</td>
+<td>显示文案："这个月没有浪费，继续保持 🎉"</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h5><span class="fmod-no">5.3.9</span><span class="fmod-ic"><i data-lucide="sliders-horizontal"></i></span><span class="fmod-title">食谱设置</span></h5>
+<h6>设计背景</h6>
+<p>菜谱推荐引擎的输入除了当前库存，还叠加用户个人饮食偏好（忌口/辣度/素食/健身）和负反馈数据。这些信息一次设置、长期复用，单独开一个"食谱设置"页承载，与"食材属性库设置"分工对齐。</p>
+<h6>功能列表</h6>
+<h6># （1）饮食偏好</h6>
+<p><strong>忌口食材 —— 预设列表勾选 + 结构化精确匹配：</strong></p>
+<ul>
+<li>系统提供预设常见忌口列表，用户可从中勾选，也可点击 + 按钮输入自定义忌口食材（长按已选标签可删除）：</li>
+</ul>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>类别</th>
+<th>可选忌口项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水产</td>
+<td>海鲜（鱼、虾、蟹、贝类等）</td>
+</tr>
+<tr>
+<td>畜肉</td>
+<td>牛肉、羊肉、猪肉</td>
+</tr>
+<tr>
+<td>禽肉</td>
+<td>鸡肉</td>
+</tr>
+<tr>
+<td>蛋奶</td>
+<td>鸡蛋、牛奶</td>
+</tr>
+<tr>
+<td>谷物豆类</td>
+<td>花生、大豆、小麦</td>
+</tr>
+<tr>
+<td>蔬菜</td>
+<td>香菜、芹菜、菌菇</td>
+</tr>
+<tr>
+<td>调味</td>
+<td>辣椒</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>勾选后引擎对菜谱的<strong>主料标签</strong>进行结构化精确匹配，不搜索菜名全文，不匹配调味料。例如：用户勾选"海鲜"，菜谱"鱼香肉丝"的主料标签为"猪肉、木耳、辣椒"，不命中"海鲜"，不会被误过滤。</li>
+</ul>
+<p><strong>辣度偏好（单选）：</strong> 不辣 / 微辣 / 中辣 / 特辣。以标签匹配进行软性排序提权/降权，不做硬过滤。</p>
+<p><strong>素食模式（开关）：</strong> 开启后，主料中任一食材的分类为肉类（meat）的菜谱直接从结果中剔除。食材分类定义见 §5.3.3 食材属性库：主食（staple）、肉类（meat）、蔬菜（vegetable）、水果（fruit）、辅料（aromatic）、调料（seasoning），每条食材入库时指定分类。水果的分类非肉类，素食模式不会将其误过滤。</p>
+<p><strong>健身模式（开关）：</strong></p>
+<ul>
+<li>健身模式启用后，推荐引擎在结果列表顶部插入"💪 健身推荐"分组，展示独立的健身餐专用菜谱，家常菜照常显示在下方。</li>
+<li><strong>健身餐菜谱库：</strong> MVP 阶段独立维护 <strong>20–30 道健身餐菜谱</strong>（如鸡胸肉沙拉、虾仁西兰花、牛肉藜麦饭等），每道菜包含菜名、主料标签、调味料标签、步骤列表。家常菜库和健身餐库物理分离，互不污染——不给家常菜打营养标签。</li>
+<li><strong>匹配逻辑：</strong> 健身餐菜谱不受缺失数量 &gt;3 的过滤规则限制（用户开健身模式是主动选择，可以接受"缺几样出去买"），但仍受<strong>保底阈值</strong>限制——缺失数量 ≥ 菜谱主料总数时过滤（即至少命中 1 个主料，避免完全不相关的推荐；例如主料 3 个的健身餐，允许缺失最多 2 个）。同样受忌口食材和素食模式的硬过滤。排序按命中数量降序，不做额外提权。</li>
+<li>用户在食谱设置页看到说明："当前健身推荐基于独立健身餐菜谱库，持续扩充中。"</li>
+<li>后续迭代方向：扩充健身餐菜谱数量，接入生鲜电商"一键补货"（非 MVP 范围）。</li>
+</ul>
+<h6># （2）不感兴趣的菜谱管理</h6>
+<p>复用推荐 Tab 点击"不感兴趣"时写入的负反馈数据，此页面为其可视化和撤销入口。点"取消标记"立即清除该条负反馈，菜谱按正常权重重新参与排序。列表为空时展示"还没有标记过不感兴趣的菜谱"引导文案。</p>
+<h6># （3）所有菜谱（只读浏览）</h6>
+<p>食谱设置页最上方为"查看所有菜谱 →"入口行，点击后进入所有菜谱页。所有菜谱页支持搜索 + 列表浏览，不支持自定义菜谱。饮食偏好和不感兴趣菜谱管理排在入口下方。</p>
+<hr />
+<h3>5.4 页面原型说明</h3>
+<div class="note"><p><strong>5.4 节与 5.3 节的关系：</strong>5.3 节"功能需求"按功能模块详述业务规则、数据逻辑、边界情况；本节按页面结构重新组织，聚焦<strong>触发动作与返回逻辑</strong>，作为交互设计的导航规格。两部分互为补充——5.3 节回答"这个功能怎么做"，5.4 节回答"用户怎么到达和离开"。两部分均以底部三个 Tab 为主线展开，方便对照阅读。</p></div>
+<p>以底部三个 Tab（冰箱 / 推荐 / 我的）为主框架，按 Tab 分组列出主页面及其可跳转的子页面 / 浮层。每一项明确<strong>触发动作</strong>与<strong>返回逻辑</strong>。冷启动引导流程不挂在任何 Tab 下，单列于 5.4.0。</p>
+<hr />
+<h4>5.4.0 冷启动引导流程（Tab 框架外）</h4>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>页面 / 浮层</th>
+<th>触发动作</th>
+<th>返回逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建/加入冰箱引导页</td>
+<td>首次打开小程序且未加入任何冰箱</td>
+<td>无"返回"概念，创建或加入成功后进入冰箱</td>
+</tr>
+<tr>
+<td>快速填充引导页</td>
+<td>创建冰箱成功后自动跳转（无论冷启动还是已有冰箱时创建）</td>
+<td>点击"跳过，我自己填"或完成勾选提交后，进入冰箱（不可后退回引导页）</td>
+</tr>
+<tr>
+<td>邀请卡片落地页</td>
+<td>微信好友/群分享的邀请卡片被点击</td>
+<td>展示冰箱名称与当前成员数，点击"加入这个冰箱"后关联并跳转冰箱；邀请已失效时展示失效文案</td>
+</tr>
+<tr>
+<td>菜谱分享落地页</td>
+<td>好友分享的菜谱卡片被点击，且当前用户未加入任何冰箱</td>
+<td>页面无返回上一级入口，底部按钮为"我也试试"→ 跳转创建/加入冰箱引导页</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h4 class="tabgroup">5.4.1 冰箱 Tab</h4>
+<p><strong>主页面：冰箱</strong>（5.3.4 库存监控 + 5.3.2 食材录入）— 顶部冰箱切换器与临期提醒横条分离展示；冷藏/冷冻两个分区 Tab，条目按剩余天数升序排列，右侧为 − 步进器（步长按单位类型区分）和"扔了"按钮；已过期分组默认折叠，吸底固定不随列表滚动移出屏幕；数量减到 0 自动标记"吃完了"；底部为对话式输入栏。</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>子项</th>
+<th>触发动作</th>
+<th>返回逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冰箱切换器下拉浮层</td>
+<td>点击顶部冰箱名称</td>
+<td>选中某冰箱后浮层收起，提示"已切换到「冰箱名」"（见 5.5.1 规则 1）；点击浮层外区域直接收起，不切换</td>
+</tr>
+<tr>
+<td>输入确认抽屉</td>
+<td>底部输入框输入文字后回车解析</td>
+<td>点击"确认"批量写入库存后关闭抽屉；点击"取消"直接关闭，不写入数据；均停留在冰箱页</td>
+</tr>
+<tr>
+<td>库存多选模式</td>
+<td>点击导航栏右侧"多选"图标</td>
+<td>点击左侧"取消"退出模式并清空选中集合；点击"看看能做什么"跳转推荐 Tab 后自动退出多选并清空，从推荐 Tab 返回冰箱时恢复为正常浏览模式</td>
+</tr>
+<tr>
+<td>长按删除二次确认浮层</td>
+<td>长按库存列表中某一项（未过期/已过期均可）</td>
+<td>点击"确定删除"物理删除该条记录后关闭浮层，停留在冰箱页；点击"取消"直接关闭，不删除；若该条已有消耗记录，浮层不出现，直接提示"该食材已有消耗记录，无法整条删除，请用'扔了'处理剩余部分"</td>
+</tr>
+<tr>
+<td>→ 推荐 Tab（筛选视图）</td>
+<td>多选后点击"看看能做什么"（0 项时置灰不可点）</td>
+<td>选中食材集合跨页面传递至推荐 Tab 筛选态，消费后清空；用户可通过底部 Tab 栏切回冰箱</td>
+</tr>
+<tr>
+<td>→ 推荐 Tab（默认态）</td>
+<td>点击顶部临期提醒横条</td>
+<td>同上，通过底部 Tab 栏切回冰箱</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h4 class="tabgroup">5.4.2 推荐 Tab</h4>
+<p><strong>主页面：推荐 Tab</strong>（5.3.5 菜谱推荐）— 顶部三个子视图（推荐 / 筛选 / 收藏），点击标签切换，视图切换发生在同一页面内，<strong>不算跳转、不产生新的页面</strong>。</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>子视图</th>
+<th>说明</th>
+<th>激活方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推荐（默认态）</td>
+<td>打开即基于当前临期食材自动推荐，无临期食材时展示全部库存匹配结果</td>
+<td>进入 Tab 默认展示</td>
+</tr>
+<tr>
+<td>筛选态</td>
+<td>复用同一推荐引擎，数据来源为冰箱多选结果</td>
+<td>仅能通过冰箱"看看能做什么"激活；无多选数据时标签置灰不可点</td>
+</tr>
+<tr>
+<td>收藏</td>
+<td>用户个人收藏的菜谱列表（用户维度，跨冰箱共享）</td>
+<td>用户主动点击标签</td>
+</tr>
+</tbody>
+</table></div>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>子项</th>
+<th>触发动作</th>
+<th>返回逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜谱详情页</td>
+<td>点击任一子视图下的菜谱卡片</td>
+<td>左上角返回 / 手势回到推荐 Tab，保留离开前所在的子视图与滚动位置；分享落地态（被分享者点击进入，无需加入冰箱）：按钮替换为"我也试试"</td>
+</tr>
+<tr>
+<td>收藏 / 取消收藏</td>
+<td>点击"收藏菜谱" / "取消收藏"</td>
+<td>停留在详情页，按钮状态切换；收藏结果同步到"我的收藏"视图</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h4 class="tabgroup">5.4.3 我的 Tab</h4>
+<p><strong>主页面：我的 Tab</strong>（5.3.6 冰箱管理 / 5.3.7 通知提醒 / 5.3.8 月度报告 / 5.3.3 食材属性库 / 5.3.9 食谱设置 的统一入口列表）。页面顶部为当前用户头像和昵称区域，头像可点击更换，昵称可直接输入修改。下方为各设置入口行，每行右侧展示动态汇总信息：冰箱管理显示"管理成员与邀请"或当前成员数，提醒设置显示当前开启状态（如"晚间提醒 | 临期3天"），月度报告显示当前月份（如"7 月数据"），食材属性库显示当前冰箱食材种类数。</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>子页面</th>
+<th>触发动作</th>
+<th>返回逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冰箱管理页</td>
+<td>点击"冰箱管理"入口</td>
+<td>左上角返回回到我的 Tab</td>
+</tr>
+<tr>
+<td>提醒设置页</td>
+<td>点击"提醒设置"入口</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>月度报告页</td>
+<td>点击"月度报告"入口</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>食材属性库设置页（列表页）</td>
+<td>点击"食材属性库设置"入口</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>└ 食材属性详情编辑页</td>
+<td>点击属性库列表中某一食材</td>
+<td>左上角返回回到食材属性库设置列表页</td>
+</tr>
+<tr>
+<td>食谱设置页</td>
+<td>点击"食谱设置"入口</td>
+<td>左上角返回回到我的 Tab；页面内的"饮食偏好"（忌口/辣度/素食/健身）与"不感兴趣菜谱管理"为页面内板块，非独立子页面</td>
+</tr>
+<tr>
+<td>└ 所有菜谱页</td>
+<td>点击食谱设置页顶部"查看所有菜谱 →"</td>
+<td>左上角返回回到食谱设置页</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>5.5 页面跳转与导航逻辑</h3>
+<p>各跳转的触发动作与返回逻辑已在 5.4 节按 Tab 逐项标注，本节仅保留跨页面的全局规则。</p>
+<h4>5.5.1 全局跳转规则</h4>
+<ol>
+<li>
+<p><strong>切换冰箱时弹出 提示"已切换到「冰箱名」"，保留当前页面。</strong> 如果当前页面数据依赖冰箱上下文（如食材属性详情编辑页），页面显示空状态引导并提供"返回冰箱"按钮。仅在用户从"我的"Tab 主动切换且当前无未保存操作时，回到冰箱首页。</p>
+</li>
+<li>
+<p><strong>登录、加入冰箱等"重新确定应用状态"的跳转，使用替换式跳转，不使用叠加式跳转。</strong> 否则用户在冰箱点"返回"会退回到登录/授权页。切换冰箱不在此列——保留当前页面，仅刷新数据上下文（见规则 1）。</p>
+</li>
+<li>
+<p><strong>点击底部 Tab 切换时，该 Tab 回到初始主页面。</strong> 例如：用户在"我的"Tab 内进入"提醒设置"后切换到"冰箱"Tab，再切回"我的"Tab 时展示的是"我的"主页面而非"提醒设置"。这确保每次进入 Tab 都从入口页开始，避免子页面残留造成导航混乱。</p>
+</li>
+</ol>
+<hr />
+<h3>5.6 跨模块交互逻辑</h3>
+<ol>
+<li>
+<p><strong>录入 → 库存 → 报告，数据流向单向。</strong> 消耗动作（步进器减量 / "扔了" / 系统自动过期）是月度报告数据唯一来源。长按删除是纯粹的录入纠错，不产生报告数据，且仅允许对从未产生过消耗记录的库存条目执行——一旦有过消耗历史，只能用"扔了"处理剩余部分，避免删除操作抹掉已经真实发生过的消耗数据（详见 5.3.2）。</p>
+</li>
+<li>
+<p><strong>用户手动消耗反向影响库存，进而影响月度报告利用率。</strong> 用户在冰箱通过步进器手动减量，产生消耗记录；数量归零后自动标记为"吃完了"并移除卡片。每日过期扫描自动生成"已过期"记录，与"已丢弃"一同计入报告分母。菜谱推荐不自动扣减库存。</p>
+</li>
+<li>
+<p><strong>食材属性（保质期/单位/存储方式）的个性化修正是冰箱维度而非用户维度。</strong> 不同冰箱可对同一食材有不同修正值，互不覆盖。确认卡片对保质期的修改受阈值保护（偏差超 50% 或 5 天时默认仅本次生效），单位和存储方式的修改始终自动回写冰箱级配置。</p>
+</li>
+<li>
+<p><strong>冰箱切换状态是全局态。</strong> 切换后录入、菜谱推荐、报告查看的数据范围全部随之切换。切换时弹出 提示"已切换到「冰箱名」"，保留当前页面；若当前页面数据依赖冰箱上下文，页面显示空状态引导并提供"返回冰箱"按钮。仅在用户从"我的"Tab 主动切换且当前无未保存操作时，执行页面重置回到冰箱。</p>
+</li>
+<li>
+<p><strong>通知提醒依赖库存与保质期数据，非独立模块。</strong> 触发时机由每条记录的剩余天数计算得出，复用库存监控的每日定时任务。所有食材（含长保质期调味品、干货）均参与临期提醒。</p>
+</li>
+<li>
+<p><strong>饮食偏好过滤规则统一在推荐引擎读取候选菜谱这一步生效。</strong> 忌口食材（预设标签匹配主料，不含调味料）是硬过滤；素食模式通过食材分类硬过滤——主料中任一食材为肉类则剔除；辣度偏好是排序权重调整，不改变候选集合本身。健身模式通过独立健身餐菜谱库实现，家常菜不参与营养标签分类——健身餐分组插入结果顶部，同样受忌口和素食过滤。</p>
+</li>
+<li>
+<p><strong>"不感兴趣"负反馈数据是推荐 Tab 与食谱设置页的共享数据源。</strong> 任一入口的操作（标记/取消标记）对另一入口即时可见。</p>
+</li>
+<li>
+<p><strong>收藏菜谱为用户维度，绑定用户 ID。</strong> 收藏列表归属于用户个人，跨冰箱共享，切换冰箱不影响收藏内容。收藏视图中的匹配度标签随当前冰箱实时变化。</p>
+</li>
+</ol>
+    </section>
+
+    <section class="sec reveal" id="data">
+      <div class="kicker">06 — Data Requirements</div>
+      <h2 class="sech">数据需求概述</h2>
+<h3>6.1 核心数据实体</h3>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>实体</th>
+<th>说明</th>
+<th>对应功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户（users）</td>
+<td>微信静默登录身份，内嵌饮食偏好、负反馈、收藏列表</td>
+<td>5.3.1、5.3.9</td>
+</tr>
+<tr>
+<td>冰箱（fridges）</td>
+<td>用户多对多关联，内嵌成员列表与提醒设置</td>
+<td>5.3.1、5.3.6、5.3.7</td>
+</tr>
+<tr>
+<td>库存记录（inventory）</td>
+<td>每条录入的食材实例，含数量/单位/存储方式/到期日/状态</td>
+<td>5.3.2、5.3.4</td>
+</tr>
+<tr>
+<td>消耗记录（consumption_log）</td>
+<td>消耗 / 丢弃 / 过期三类事件流水，月度报告的唯一数据来源</td>
+<td>5.3.4、5.3.8</td>
+</tr>
+<tr>
+<td>菜谱（recipes）</td>
+<td>家常菜与健身餐两个物理隔离的库，主料/调味料结构化分离</td>
+<td>5.3.5、5.3.9</td>
+</tr>
+<tr>
+<td>食材属性库</td>
+<td>预设保质期/单位/存储方式，含冰箱级个性化覆盖</td>
+<td>5.3.3</td>
+</tr>
+<tr>
+<td>月度报告（monthly_reports）</td>
+<td>预聚合结果，用户查看时直接读取而非实时计算</td>
+<td>5.3.8</td>
+</tr>
+<tr>
+<td>订阅状态（subscription_status）</td>
+<td>用户维度的一次性订阅消息授权额度追踪</td>
+<td>5.3.7</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 实体关系（产品视角）</h3>
+<pre><code>用户 ──(多对多，通过 fridges.members 内嵌)── 冰箱
+冰箱 ──(一对多)── 库存记录 ──(一对多)── 消耗记录
+用户 ──(内嵌字段)── 饮食偏好 / 负反馈 / 收藏菜谱
+菜谱（独立只读库）──(被引用)── 推荐引擎 / 收藏 / 负反馈
+冰箱 ──(一对多，冰箱级配置)── 食材属性库个性化覆盖 / 提醒设置
+冰箱 ──(一对一，按月)── 月度报告
+</code></pre>
+<h3>6.3 数据归属维度速查表</h3>
+<p>产品里反复出现"这个数据是跟着冰箱走，还是跟着人走"的判断，是很多交互设计（比如"切换冰箱后哪些设置会变、哪些不会变"）的底层依据，汇总如下：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>数据</th>
+<th>归属维度</th>
+<th>切换冰箱后是否变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>库存 / 消耗记录 / 月度报告</td>
+<td>冰箱</td>
+<td>变化，随当前冰箱切换</td>
+</tr>
+<tr>
+<td>食材属性库个性化修正（保质期/单位/存储方式）</td>
+<td>冰箱</td>
+<td>变化</td>
+</tr>
+<tr>
+<td>提醒设置（时间/开关/提前天数）</td>
+<td>冰箱</td>
+<td>变化</td>
+</tr>
+<tr>
+<td>饮食偏好（忌口/辣度/素食/健身）</td>
+<td>用户</td>
+<td>不变，跟随用户本人</td>
+</tr>
+<tr>
+<td>收藏菜谱 / "不感兴趣"负反馈</td>
+<td>用户</td>
+<td>不变，跨冰箱共享，仅匹配度标签随冰箱实时重算</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.4 数据生命周期与留存策略</h3>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>数据</th>
+<th>生命周期规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已过期食材记录</td>
+<td>月度报告生成后（每月 2 号凌晨，校验月报已成功生成）自动清理，仅保留在月度报告聚合结果中</td>
+</tr>
+<tr>
+<td>冰箱（最后成员退出）</td>
+<td>进入 7 天软删除冷静期，期间可一键恢复；冷静期结束后云函数硬删除冰箱实体及全部关联数据，不可恢复</td>
+</tr>
+<tr>
+<td>业务操作日志（operation_logs）</td>
+<td>90 天 TTL 自动过期，用于问题排查，非产品分析用埋点数据（见指标体系与埋点的区分说明）</td>
+</tr>
+<tr>
+<td>食材属性库 / 同义词映射 / 菜谱库</td>
+<td>作为长期维护的内容资产，无自动过期机制，随产品迭代持续扩充</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.5 数据安全与隐私（产品视角摘要）</h3>
+<ul>
+<li>云数据库仅云端可读写，前端不允许直接操作数据库，所有读写经云函数鉴权后完成。</li>
+<li>用户偏好、收藏、负反馈：仅本人可读写；冰箱内的库存、成员、报告：仅该冰箱成员可读写；菜谱库对所有用户只读。</li>
+<li>微信 <code>openid</code> 不作为前端参数传递，由云函数从登录态上下文中获取，避免伪造身份访问他人数据。</li>
+<li>LLM 服务的 API Key 仅存储于云函数环境变量，不在前端代码中出现。</li>
+</ul>
+    </section>
+
+    <section class="sec reveal" id="nfr">
+      <div class="kicker">07 — Non-Functional Requirements</div>
+      <h2 class="sech">非功能性需求</h2>
+<h3>性能</h3>
+<p>用户对"变慢"最敏感的四条关键路径及其体验目标：</p>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>关键路径</th>
+<th>P95 目标</th>
+<th>用户可感知的体验要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冰箱首屏（冷启动）</td>
+<td>≤ 2.0s</td>
+<td>骨架屏先出现，不能白屏等待</td>
+</tr>
+<tr>
+<td>冰箱首屏（热启动）</td>
+<td>≤ 1.0s</td>
+<td>日常打开应接近"秒开"</td>
+</tr>
+<tr>
+<td>输入解析确认卡片弹出</td>
+<td>≤ 1.5s</td>
+<td>规则引擎命中时应几乎无感知延迟；命中 LLM 兜底时需有进度条抵消等待感</td>
+</tr>
+<tr>
+<td>菜谱推荐加载</td>
+<td>≤ 1.5s</td>
+<td>打开推荐 Tab 不应有明显等待</td>
+</tr>
+</tbody>
+</table></div>
+<h3>可用性与容错</h3>
+<ul>
+<li><strong>并发写入正确性：</strong> 共享冰箱多人同时消耗同一份食材时，最终库存数量必须一致，不允许出现"两人各减一次，结果只扣了一次"的丢失更新。<strong>实现方向：</strong> 消耗操作使用云数据库原子操作（如 <code>_.inc</code>）扣减数量，并在云函数层校验扣减后数量 ≥ 0；若并发导致库存不足（扣减后数量 &lt; 0），后到达的请求应返回明确错误码，由前端提示用户"该食材已被其他人消耗完毕，请刷新后重试"，不做静默失败。</li>
+<li><strong>网络中断优雅降级：</strong> 消耗操作断网时前端应先乐观更新再回滚，并明确提示用户操作未生效，而不是让用户以为已经成功。</li>
+<li><strong>LLM 服务不可用时的降级：</strong> 输入解析超时（&gt;3s）需自动降级为手动表单，不能让用户卡在"转圈"里没有出路。</li>
+<li><strong>定时任务失败重试：</strong> 过期扫描、月度报告生成、提醒推送三类定时任务需要失败重试与执行状态记录，避免因单次执行失败导致用户当月报告缺失或提醒漏发而不自知。</li>
+</ul>
+<h3>安全与隐私</h3>
+<ul>
+<li>遵循最小权限原则：微信授权仅获取必要的登录身份信息，不索取通讯录、地理位置等无关权限。</li>
+<li>用户数据按数据需求概述中的归属维度做隔离：个人偏好/收藏仅本人可见，冰箱数据仅同冰箱成员可见，不同冰箱之间数据不互通。</li>
+<li>冰箱创建时的重名校验仅在当前用户维度进行，不对外暴露其他用户的冰箱命名信息，避免侧信道泄露他人隐私。</li>
+</ul>
+<h3>兼容性</h3>
+<ul>
+<li>覆盖主流 iOS / Android 机型，真机测试需覆盖两端各不少于 3 台主流机型。</li>
+<li>遵循微信小程序官方基础库版本要求，核心功能不依赖需要用户手动升级微信才能使用的最新特性。</li>
+</ul>
+<h3>容量与包体积</h3>
+<ul>
+<li>主包体积预算 ≤ 1.5MB（微信硬限 2MB），单个分包 ≤ 2MB，全部分包总和 ≤ 18MB（硬限 20MB）。</li>
+<li>图片类资源（菜谱图、食材图标）一律走云存储 CDN 引用，不打入代码包内，避免包体积超限导致审核受阻或安装变慢。</li>
+</ul>
+<h3>可维护性与可测试性</h3>
+<ul>
+<li>规则引擎解析、步长计算、保质期阈值判断、推荐排序等核心业务逻辑需设计为可独立单元测试的纯函数，目标覆盖率 ≥ 80%。</li>
+<li>核心用户路径（创建冰箱 → 录入 → 消耗 → 查看报告）需要有自动化 UI 测试兜底，避免回归缺陷影响主流程体验。</li>
+</ul>
+<h3>合规与内容安全</h3>
+<ul>
+<li>LLM 兜底生成的长尾菜谱内容需要有基本的内容安全过滤，避免生成不可食用、不安全或明显错误的菜谱步骤。</li>
+<li>涉及用户饮食偏好（忌口/素食）的过滤逻辑必须是硬过滤，不能因为召回率问题而把命中忌口标签的菜谱漏出来——这属于用户安全底线，不是排序优化问题。</li>
+</ul>
+    </section>
+
+    <section class="sec reveal" id="metrics">
+      <div class="kicker">08 — Metrics &amp; Analytics</div>
+      <h2 class="sech">指标体系与埋点</h2>
+      <div class="northstar">
+        <div class="nl">★ North Star</div>
+        <div class="nv">月度食材利用率</div>
+        <p>= 消耗次数 ÷（消耗次数 + 丢弃次数 + 过期次数）。直接对应产品要验证的核心假设——用户是否真的因为用了这个产品而少浪费了，而不是只在频繁打开小程序。</p>
+      </div>
+
+<h3>指标树</h3>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>层级</th>
+<th>指标</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>增长</td>
+<td>新增冰箱数</td>
+<td>反映新用户 / 新家庭的获取情况</td>
+</tr>
+<tr>
+<td>增长</td>
+<td>邀请转化率</td>
+<td>邀请卡片发出后被点击加入的比例，反映共享场景的自传播效果</td>
+</tr>
+<tr>
+<td>活跃</td>
+<td>周活跃录入用户占比</td>
+<td>至少完成一次成功录入的用户占比</td>
+</tr>
+<tr>
+<td>活跃</td>
+<td>人均周录入次数</td>
+<td>反映录入摩擦力是否真的足够低</td>
+</tr>
+<tr>
+<td>活跃</td>
+<td>多人冰箱成员活跃占比</td>
+<td>共享冰箱中除创建者外其他成员的活跃比例，验证"共享"是否真的被用起来</td>
+</tr>
+<tr>
+<td>核心行为</td>
+<td>录入解析确认率</td>
+<td>确认抽屉中"整体确认"而非逐条大改的比例，反映默认值命中准不准</td>
+</tr>
+<tr>
+<td>核心行为</td>
+<td>消耗 / 丢弃 / 过期占比</td>
+<td>三者结构性比例，是利用率的分解指标</td>
+</tr>
+<tr>
+<td>核心行为</td>
+<td>推荐点击率 / 收藏转化率</td>
+<td>反映菜谱推荐是否真的被当作"今晚吃什么"的参考</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>食材利用率环比</td>
+<td>北极星指标的月度趋势</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>月报打开率</td>
+<td>反映"正向反馈"机制是否被看到</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>临期提醒点击率</td>
+<td>反映提醒是否真的转化为处理行为，而不是被忽略</td>
+</tr>
+<tr>
+<td>留存</td>
+<td>次月留存 / 连续 3 个月留存</td>
+<td>判断"记录食材"是否真正养成习惯，而非新鲜感消退后弃用</td>
+</tr>
+</tbody>
+</table></div>
+<h3>关键埋点事件清单</h3>
+	<div class="dtable-wrap"><table class="dtable">
+	<thead>
+	<tr>
+	<th style="width:22%">事件名</th>
+	<th style="width:18%">触发时机</th>
+	<th style="width:24%">关键参数</th>
+	<th style="width:36%">埋点用途（为什么要记、支持什么决策）</th>
+	</tr>
+	</thead>
+	<tbody>
+	<tr>
+	<td><code>fridge_create</code> / <code>fridge_join</code></td>
+	<td>创建 / 加入冰箱成功</td>
+	<td>fridge_id, member_count</td>
+	<td><strong>衡量新增与增长。</strong> fridge_create 是新增冰箱数（指标树"增长"层），fridge_join 衡量邀请转化率——发出邀请卡片后有多少人真正加入。两者结合判断增长是否健康：创建多但加入少说明共享场景没跑通。</td>
+	</tr>
+	<tr>
+	<td><code>fridge_switch</code></td>
+	<td>切换冰箱</td>
+	<td>from_fridge_id, to_fridge_id</td>
+	<td><strong>验证多冰箱是否被真正使用。</strong> 如果几乎没有切换行为，说明多冰箱是伪需求；如果切换频繁，说明"自己家+爸妈家"的差异化场景确实成立。同时辅助判断冰箱切换器的交互是否足够顺畅（切换量大但次日留存低，可能是切换体验差导致流失）。</td>
+	</tr>
+	<tr>
+	<td><code>input_submit</code></td>
+	<td>底部输入框回车触发解析</td>
+	<td>text_length, parse_source（规则引擎/LLM）</td>
+	<td><strong>衡量录入行为的核心事件。</strong> 人均周录入次数直接取自该事件（指标树"活跃"层）。parse_source 区分规则引擎命中 vs LLM 兜底：LLM 占比越高说明规则引擎覆盖不足，需要扩充同义词映射；同时 LLM 调用量直接影响成本，需设阈值监控。</td>
+	</tr>
+	<tr>
+	<td><code>input_confirm</code> / <code>input_cancel</code></td>
+	<td>确认抽屉确认 / 取消</td>
+	<td>item_count, edited_item_count（逐条微调数量）</td>
+	<td><strong>衡量默认值的命中质量。</strong> 录入解析确认率 = input_confirm / input_submit，反映用户对解析结果的整体信任度。edited_item_count / item_count 是更细粒度的信号——逐条微调比例越低，说明保质期、单位默认值越准，食材属性库质量越高。取消率飙升通常意味着解析结果偏离用户预期。</td>
+	</tr>
+	<tr>
+	<td><code>inventory_consume</code></td>
+	<td>步进器消耗一次</td>
+	<td>ingredient_id, unit_type</td>
+	<td><strong>衡量核心行为"消耗食材"的频率。</strong> 与 inventory_discard 对比得出消耗/丢弃结构性比例（指标树"核心行为"层），是利用率的分母来源。unit_type 用于分析不同单位类型的步长是否合理——如果某单位类型消耗频次显著偏低，可能是步长不合适导致用户改用手动输入。</td>
+	</tr>
+	<tr>
+	<td><code>inventory_consume_custom</code></td>
+	<td>手动输入数量消耗</td>
+	<td>ingredient_id, quantity_delta</td>
+	<td><strong>判断步进器步长是否合理。</strong> 如果 inventory_consume_custom 占比过高（比如超过 30%），说明预设步长不符合用户实际使用习惯，需要调整步长规则。同时监控 quantity_delta 的分布，识别常见的自定义输入值，作为步长优化的数据依据。</td>
+	</tr>
+	<tr>
+	<td><code>inventory_discard</code></td>
+	<td>点击"扔了"</td>
+	<td>ingredient_id, remaining_quantity</td>
+	<td><strong>衡量浪费程度。</strong> 丢弃次数是利用率分母的核心组成部分。丢弃频率按食材品类分布可以识别"用户最容易浪费什么"——如果某品类丢弃率持续偏高，可以在菜谱推荐中优先推荐含该食材的菜谱，或降低该品类的默认保质期。</td>
+	</tr>
+	<tr>
+	<td><code>inventory_delete</code></td>
+	<td>长按删除（录入纠错）</td>
+	<td>ingredient_id</td>
+	<td><strong>监控录入错误率，是录入体验的负面信号。</strong> 删除频率过高说明解析准确度有问题，或用户对"录入后如何纠错"的心智模型不一致。删除/录入比超过阈值时（如 >5%）需要排查录入解析质量或 UI 引导清晰度。此事件不计入月度报告，仅用于产品诊断。</td>
+	</tr>
+	<tr>
+	<td><code>expiry_reminder_click</code></td>
+	<td>点击临期提醒（单条或批量）</td>
+	<td>reminder_type, ingredient_count</td>
+	<td><strong>衡量提醒是否转化为行动（指标树"结果"层）。</strong> 点击率 = 点击量 / 推送量，反映提醒策略的有效性和用户对提醒的信赖度。点击率持续走低说明提醒成了骚扰，需要调整提醒频率或时机。对比单条 vs 批量两种提醒的点击率差异，优化后续推送策略。</td>
+	</tr>
+	<tr>
+	<td><code>recommend_tab_view</code></td>
+	<td>进入推荐 Tab 任一视图</td>
+	<td>view_type（默认态/筛选态/收藏）</td>
+	<td><strong>判断推荐 Tab 三个视图的使用分布。</strong> 默认态占比高说明"打开即推荐"的被动体验成立；筛选态占比高说明用户有主动探索需求，值得投入更强的筛选能力；收藏视图占比高但收藏转化低，说明用户收藏了但不回头看——收藏功能可能需要重新设计。</td>
+	</tr>
+	<tr>
+	<td><code>recipe_click</code></td>
+	<td>点击菜谱卡片进入详情</td>
+	<td>recipe_id, source_view</td>
+	<td><strong>衡量菜谱推荐的吸引力（指标树"核心行为"层）。</strong> 推荐点击率 = recipe_click / recommend_tab_view，直接反映推荐排序是否把用户感兴趣的菜谱排在了前面。source_view 区分从哪个视图进入，用于优化各视图的排序策略。连续多周点击率走低说明推荐引擎需要调整排序权重。</td>
+	</tr>
+	<tr>
+	<td><code>recipe_favorite</code> / <code>recipe_unfavorite</code></td>
+	<td>收藏 / 取消收藏</td>
+	<td>recipe_id</td>
+	<td><strong>衡量收藏转化率（指标树"核心行为"层）。</strong> 收藏率 = recipe_favorite / recipe_click，反映菜谱的长期价值——用户收藏的菜谱往往是真会做的。取消收藏比例走高说明用户发现收藏了但没用，可能需要优化收藏视图的引导（如"缺 X 样"提示）。</td>
+	</tr>
+	<tr>
+	<td><code>recipe_negative_feedback</code></td>
+	<td>标记 / 取消标记"不感兴趣"</td>
+	<td>recipe_id</td>
+	<td><strong>衡量推荐质量的反向信号。</strong> 负反馈率 = 标记量 / 曝光量，是推荐排序的校验指标。如果某类菜谱（如某种主料、某种烹饪方式）被集中标记"不感兴趣"，说明推荐引擎对该类菜谱的权重需要下调，或者该类菜谱的标签分类需要重审。同时也是"检测到你可能不喜欢 XX"自动建议功能（详见 5.3.9）的触发数据源。</td>
+	</tr>
+	<tr>
+	<td><code>monthly_report_view</code></td>
+	<td>打开月度报告</td>
+	<td>fridge_id, report_month</td>
+	<td><strong>衡量"正向反馈"机制是否被看到（指标树"结果"层）。</strong> 月报打开率 = 打开量 / 推送量（或主动访问量），直接回答"用户是否在意自己的利用率变化"。打开率持续走低说明月报内容对用户缺乏吸引力，需要调整呈现方式或指标选择。同时关联留存——月报打开用户 vs 未打开用户的次月留存差异，是判断月报是否真正驱动留存的因果证据。</td>
+	</tr>
+	<tr>
+	<td><code>subscribe_success</code> / <code>subscribe_expired</code></td>
+	<td>订阅消息授权成功 / 状态变为待续订</td>
+	<td>reminder_type</td>
+	<td><strong>监控订阅消息通道的健康度。</strong> subscribe_success 量反映用户对提醒的接受意愿——如果订阅意愿持续走低，可能是提醒频率或内容让用户产生了不信任感。subscribe_expired 量 + 续订率反映用户是否在意收到提醒——到期后主动续订说明提醒对用户有真实价值，否则说明提醒没有带来足够的行动收益。分 reminder_type 统计可以分别评估晚间录入提醒和临期预警各自的健康度。</td>
+	</tr>
+	</tbody>
+	</table></div>
+<h3>埋点与业务日志的关系</h3>
+<p><code>operation_logs</code> 是面向问题排查的<strong>业务操作日志</strong>，90 天 TTL 自动清理；本节定义的埋点事件是面向<strong>产品分析</strong>的独立数据流，两者用途不同、生命周期不同，不应混用同一份数据支撑产品决策——埋点事件应保留更长周期（建议至少 12 个月）以支持环比、留存等分析需求。</p>
+    </section>
+
+    <section class="sec reveal" id="competitor">
+      <div class="kicker">09 — Competitive Analysis</div>
+      <h2 class="sech">竞品分析</h2>
+<div class="note"><p>以下信息基于 App Store / 公开评测等渠道的调研整理（2026 年 7 月），用于支撑产品定位判断，非详尽的商业分析。</p></div>
+<h3>同类产品概览</h3>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>产品</th>
+<th>形态</th>
+<th>核心功能</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>食光冰箱</td>
+<td>独立 App</td>
+<td>350+ 食材图/120+ 食谱图模板、拍照 AI 识别录入、消耗滑动标记、饮食分析报告、购物车</td>
+<td>内容驱动型冰箱管理，功能最全面也最重</td>
+</tr>
+<tr>
+<td>小冰箱</td>
+<td>独立 App</td>
+<td>拍照+手动记录、生产日期/保质期双模式、到期提醒</td>
+<td>极简记录工具，不含菜谱与共享</td>
+</tr>
+<tr>
+<td>保质记 / 保质期助手</td>
+<td>独立 App</td>
+<td>拍照识别、热量信息、储藏建议</td>
+<td>偏"个人物品到期提醒"的泛品类工具，冰箱只是其中一个场景</td>
+</tr>
+<tr>
+<td>冰箱管家</td>
+<td>独立 App（iPad）</td>
+<td>分区库存管理、菜谱缺料检查、纯本地存储</td>
+<td>单机菜谱-库存联动，不支持云同步与多人协作</td>
+</tr>
+<tr>
+<td>叫醒冰箱</td>
+<td>付费独立 App</td>
+<td>可爱贴纸风格、保鲜/生产/过期日期记录</td>
+<td>情感化体验优先，功能相对基础</td>
+</tr>
+</tbody>
+</table></div>
+<h3>竞品共性问题（对应"赛道反复失败"的调研依据）</h3>
+<ol>
+<li><strong>录入摩擦力依然偏高。</strong> 主流做法是"拍照识别 + 从预设模板中挑选"，看似比手填快，但仍需要对焦拍照、等待识别、核对结果多个步骤，本质上没有绕开"多做一步无意义操作就会被放弃"的问题。</li>
+<li><strong>几乎都是"个人工具"。</strong> 调研到的产品无一以"多人共享冰箱"为核心场景设计——家庭多人协作、信息不同步等真实痛点普遍没有被承接，共享能力即使存在也只是账号层面的家人共享（如"保质记"的家人共享仅限订阅额度共享），而非库存数据实时协作。</li>
+<li><strong>反馈机制止步于"记录 + 提醒"。</strong> 少数产品有饮食分析报告（如食光冰箱），但呈现方式偏向数据罗列，没有看到"利用率""环比趋势"这类明确设计来强化正向反馈、促使用户持续使用的机制。</li>
+<li><strong>独立 App 的分发门槛高于小程序。</strong> 冰箱管理是低频但需要多人共同维护的场景，"需要下载安装 App 才能协作"本身就是一层额外摩擦，与微信"即用即走 + 基于社交关系链邀请"的天然优势错位竞争。</li>
+</ol>
+<h3>差异化定位</h3>
+<div class="dtable-wrap"><table class="dtable">
+<thead>
+<tr>
+<th>维度</th>
+<th>主流竞品</th>
+<th>本产品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>录入方式</td>
+<td>拍照识别 + 模板挑选为主</td>
+<td>自然语言文字输入 + 默认值兜底，规则引擎优先、AI 仅做长尾兜底</td>
+</tr>
+<tr>
+<td>共享协作</td>
+<td>以个人管理为主，少数支持账号层面共享</td>
+<td>冰箱是多人协作的一等公民，成员共享同一份实时库存</td>
+</tr>
+<tr>
+<td>反馈机制</td>
+<td>提醒 + 数据罗列</td>
+<td>利用率环比等正向、可行动的事实反馈，不做审判式呈现</td>
+</tr>
+<tr>
+<td>分发形态</td>
+<td>独立 App，需下载安装</td>
+<td>微信小程序，扫码即用，天然适配"邀请室友/家人加入"</td>
+</tr>
+<tr>
+<td>内容策略</td>
+<td>部分产品前置投入大量食材图/食谱图作为卖点</td>
+<td>V1.0 聚焦规则可覆盖的高频场景，长尾靠 AI 兜底，避免内容生产成为上线瓶颈</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note"><p>结论：本产品的差异化并非"功能更多"，而是在"录入摩擦力"和"多人共享"这两个被普遍忽视的维度上做深，这也是产品概述中给出的产品定位的调研依据。</p></div>
+    </section>
+
+    <section class="sec reveal" id="roadmap">
+      <div class="kicker">10 — Roadmap</div>
+      <h2 class="sech">版本规划</h2>
+
+      <h3>版本节奏</h3>
+      <div class="mstone">
+        <div class="mrow"><div class="md">V1.0 · 本文档范围</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">MVP 上线首月</div><div class="md2">验证"低摩擦录入 + 正向反馈"能否让用户把记录食材坚持下来（北极星指标：食材利用率 + 次月留存）</div></div></div>
+        <div class="mrow"><div class="md">V1.x</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">V1.0 上线后 1-2 个月</div><div class="md2">语音输入、扫小票 OCR 能否进一步降低录入门槛、提升人均周录入次数</div></div></div>
+        <div class="mrow"><div class="md">V2.0</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">V1.x 验证通过后</div><div class="md2">拍照识别品类、条码扫描等更重录入方式的投入是否值得；健身餐库扩充</div></div></div>
+        <div class="mrow"><div class="md">长期</div><div class="mdotwrap"><div class="mdot"></div></div><div class="mc"><div class="mt">视数据表现排期</div><div class="md2">生鲜电商对接等关联业务扩展，取决于核心留存假设是否被验证</div></div></div>
+      </div>
+      <div class="note clay">先做文字输入而不是直接上语音/OCR/拍照，是刻意的顺序选择：如果连"文字输入 + 正向反馈"都留不住用户，说明问题出在反馈机制或场景假设本身，而不是"录入还不够方便"——这时候投入更贵的能力只会放大错误方向的成本。</div>
+
+      <h3>MVP 优先级（P0）</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>功能模块</th><th>覆盖范围</th></tr></thead>
+          <tbody>
+            <tr><td>登录与冰箱管理</td><td>含多冰箱支持、最后成员退出删除 · 完整</td></tr>
+            <tr><td>食材录入</td><td>仅文字输入，含长按删除、步长规则 · 完整</td></tr>
+            <tr><td>食材属性库</td><td>保质期统一整数天数、阈值保护、保底默认值 · 完整</td></tr>
+            <tr><td>库存监控</td><td>消耗逻辑统一 + 多选跨分区 + 已过期分组（含标记为丢弃）+ 过期自动生成记录 + 消耗撤销 · 完整</td></tr>
+            <tr><td>菜谱推荐</td><td>推荐 + 筛选 + 收藏三视图，无自动扣减库存 · 完整</td></tr>
+            <tr><td>月度报告</td><td>已消耗 + 已丢弃 + 已过期三类合并，含首月占位空状态 · 完整</td></tr>
+            <tr><td>通知提醒</td><td>所有食材参与临期提醒 + 订阅续期机制 · 完整</td></tr>
+            <tr><td>食谱设置</td><td>忌口预设勾选 + 素食/辣度/健身 · 完整</td></tr>
+            <tr><td>菜谱页 + 收藏</td><td>所有菜谱只读浏览，收藏为用户维度 · 完整</td></tr>
+            <tr><td>健身模式</td><td>独立健身餐菜谱库（20–30 道）· 完整</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>后续迭代清单</h3>
+      <div class="road">
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">P0 · V1.x</span><h4>语音输入</h4></div>
+          <p>MVP 仅做 UI 占位，V1.x 接入语音识别 API。</p>
+          <div class="why"><b>取舍：</b>验证文字输入的核心机制后，语音是最直接的门槛下探方式。</div>
+        </div>
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">P0 · V1.x</span><h4>扫小票 OCR</h4></div>
+          <p>MVP 仅做 UI 占位，V1.x 接入 OCR 识别 + 批量匹配。</p>
+          <div class="why"><b>取舍：</b>一次采购多件商品时，比逐条文字录入更省力。</div>
+        </div>
+        <div class="rcard p1">
+          <div class="rt"><span class="pr">P1 · V2.0</span><h4>拍照识别食材品类</h4></div>
+          <p>拍照识别蔬菜/水果/包装食品品类，自动填入输入框。</p>
+          <div class="why"><b>取舍：</b>技术投入较重，放在文字/语音/OCR 验证通过之后再评估。</div>
+        </div>
+        <div class="rcard p1">
+          <div class="rt"><span class="pr">P1 · V2.0</span><h4>条码扫描</h4></div>
+          <p>扫描商品条码，自动获取品名与规格信息。</p>
+          <div class="why"><b>取舍：</b>对包装食品精确度高，但覆盖场景（生鲜）有限。</div>
+        </div>
+        <div class="rcard p1">
+          <div class="rt"><span class="pr">P1 · V2.0</span><h4>扩充健身餐菜谱库</h4></div>
+          <p>MVP 覆盖 20–30 道，后续扩充菜谱数量并接入生鲜电商"一键补货"。</p>
+          <div class="why"><b>取舍：</b>内容资产可持续投入，不阻塞 MVP 验证。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2 · 待评估</span><h4>家庭维度消耗数据呈现</h4></div>
+          <p>目前不做成员对比，保留讨论空间。</p>
+          <div class="why"><b>取舍：</b>容易制造家庭内部评判压力，需谨慎验证。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2 · 待评估</span><h4>生鲜电商购买链接</h4></div>
+          <p>当前判断会模糊产品定位，暂不做。</p>
+          <div class="why"><b>取舍：</b>与"记录—监控—消耗—复盘"核心闭环无直接关系。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2 · 待评估</span><h4>API 适配层多服务商自动容灾</h4></div>
+          <p>MVP 先支持手动配置切换。</p>
+          <div class="why"><b>取舍：</b>单服务商在 MVP 阶段验证成本更低。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2 · 待评估</span><h4>默认单位自定义输入</h4></div>
+          <p>暂不开放，后续如有强烈需求可重新评估并配套同义词合并机制。</p>
+          <div class="why"><b>取舍：</b>开放自定义单位容易造成数据脏乱，需配套治理机制。</div>
+        </div>
+        <div class="rcard p2">
+          <div class="rt"><span class="pr">P2 · 待评估</span><h4>食材名称归一化扩充</h4></div>
+          <p>MVP 覆盖 Top 100 高频食材同义词，后续通过用户反馈机制扩充至全量食材库。</p>
+          <div class="why"><b>取舍：</b>长尾食材可以先靠 AI 兜底，不阻塞核心场景。</div>
+        </div>
+        <div class="rcard p0">
+          <div class="rt"><span class="pr">P0 · V1.x</span><h4>帮助与反馈入口</h4></div>
+          <p>在"我的"Tab 增加"帮助与反馈"入口，最低成本实现为跳转微信客服会话或腾讯问卷，收集用户问题与建议。同时在指标体系中将"反馈提交率"作为辅助指标跟踪。</p>
+          <div class="why"><b>取舍：</b>MVP 阶段需要紧密收集用户声音，且实现成本极低（一个跳转链接），不应推迟。</div>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<footer class="foot">
+  <span>冰箱里 PRD · V1.0 · 2026-07-22</span>
+  <span>产品需求文档</span>
+</footer>
+<script>
+function relucide(){ if(window.lucide){ lucide.createIcons(); } else setTimeout(relucide,120); }
+relucide();
+
+const links = [...document.querySelectorAll('.sidx a')];
+const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
+const spy = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[e.target.id]?.classList.add('active'); }});
+},{rootMargin:'-20% 0px -70% 0px'});
+["doc-info", "overview", "persona", "scope", "features", "data", "nfr", "metrics", "competitor", "roadmap"].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+const rev = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+</body>
+</html>

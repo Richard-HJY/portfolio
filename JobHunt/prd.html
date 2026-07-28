@@ -121,6 +121,12 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:9px;width:7px;heig
   background:var(--clay);transform:rotate(45deg)}
 ul.ticks li b{color:var(--ink);font-weight:600}
 
+/* ordered list with custom numbering for main flow steps */
+.art ol.flow-steps{list-style:none;margin:14px 0;display:grid;gap:8px}
+.art ol.flow-steps li{counter-increment:flow;position:relative;padding-left:28px;font-size:14.5px;color:var(--ink-soft)}
+.art ol.flow-steps li::before{content:counter(flow);position:absolute;left:0;top:0;font-family:var(--mono);font-size:11px;color:var(--indigo-500);font-weight:700}
+.art ol.flow-steps li b{color:var(--ink);font-weight:600}
+
 
 /* persona cards */
 .personas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
@@ -364,7 +370,7 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
     <a href="#doc-control">文档</a><a href="#overview">概述</a><a href="#personas">用户</a>
     <a href="#scope">范围</a><a href="#process">流程</a><a href="#features">功能</a>
     <a href="#data">数据</a><a href="#nfr">NFR</a><a href="#metrics">指标</a>
-    <a href="#competitor">竞品</a><a href="#roadmap">规划</a>
+    <a href="#competitor">竞品</a><a href="#launch">验收</a><a href="#roadmap">规划</a>
   </nav>
 </div>
 
@@ -382,6 +388,7 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
       <li><a href="#nfr">非功能性需求</a></li>
       <li><a href="#metrics">指标体系与埋点</a></li>
       <li><a href="#competitor">竞品分析</a></li>
+      <li><a href="#launch">上线与验收</a></li>
       <li><a href="#roadmap">版本规划</a></li>
     </ol>
   </aside>
@@ -430,6 +437,8 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
             <tr><td>JD（Job Description）</td><td>目标岗位的职位描述，AI 优化以此为依据</td></tr>
             <tr><td>母版简历 / 定制简历</td><td>母版为维护中的主简历，定制版为针对具体岗位派生的版本</td></tr>
             <tr><td>投递阶段</td><td>求职从投递到最终结果的状态节点（初筛→笔试→面试→Offer 等）</td></tr>
+            <tr><td>深拷贝</td><td>定制简历派生时完整复制母版全部数据，生成后与母版无引用关系，独立编辑互不影响</td></tr>
+            <tr><td>邀面率</td><td>面试邀请率 = 进入面试阶段的投递数 ÷ 总投递数，衡量简历质量的北极星指标</td></tr>
           </tbody>
         </table>
       </div>
@@ -461,8 +470,6 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
         <div class="hrow"><div class="hl"><div class="t">日程看板</div></div><div class="hd">面试不撞车，点开就知道哪家公司、怎么进会议</div></div>
       </div>
 
-      <h3 class="subh">2.4 北极星指标</h3>
-      <div class="northstar"><div class="nl">★ North Star</div><div class="nv">面试邀请率</div><p>它直接连接产品价值（更好的简历 + 更系统的管理）与用户真实目标（拿到面试）。</p></div>
     </section>
 
     <!-- 3. 用户画像与场景 -->
@@ -503,6 +510,23 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
         <div class="scene"><div><h4>简历优化</h4><p>进入 AI 工作区，粘贴 JD，批量或逐条优化经历，对比改动后逐条采纳，导出针对该岗位的 PDF。</p></div></div>
         <div class="scene"><div><h4>面试日程联动</h4><p>投递推进到面试阶段时弹窗建议创建日程，周/月视图查看，冲突预警，一键进入会议链接。</p></div></div>
         <div class="scene"><div><h4>求职复盘</h4><p>首页看板查看阶段转化漏斗、渠道效能排行、简历邀面率，识别最优渠道和最佳简历。</p></div></div>
+      </div>
+
+      <h3 class="subh">3.3 用户故事</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th style="width:8%">#</th><th style="width:14%">角色</th><th>故事</th><th style="width:10%">优先级</th></tr></thead>
+          <tbody>
+            <tr><td>US1</td><td>海投型应届生</td><td>作为<b>海投型应届生</b>，我希望<b>在一个看板中看到所有投递的当前阶段</b>，以便<b>不遗漏任何需要跟进的公司</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US2</td><td>海投型应届生</td><td>作为<b>海投型应届生</b>，我希望<b>面试时间冲突时系统能自动提醒</b>，以便<b>避免多家面试撞车的尴尬</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US3</td><td>海投型应届生</td><td>作为<b>海投型应届生</b>，我希望<b>知道哪版简历拿到了最多的面试邀请</b>，以便<b>集中精力打磨最有效的版本</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US4</td><td>精投型社招</td><td>作为<b>精投型社招</b>，我希望<b>把 JD 粘贴进去就能得到针对该岗位的简历优化建议</b>，以便<b>不用花几个小时手工逐条修改</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US5</td><td>精投型社招</td><td>作为<b>精投型社招</b>，我希望<b>AI 改了什么能清晰对比、逐条确认</b>，以便<b>我的简历内容始终由我掌控，杜绝 AI 编造</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US6</td><td>精投型社招</td><td>作为<b>精投型社招</b>，我希望<b>每家公司的面试历程完整留档</b>，以便<b>年终复盘或下次跳槽时有据可查</b>。</td><td class="center">P1</td></tr>
+            <tr><td>US7</td><td>所有用户</td><td>作为<b>求职者</b>，我希望<b>我的数据全部存储在本地、不上传云端</b>，以便<b>简历中的个人信息不会被第三方获取</b>。</td><td class="center">P0</td></tr>
+            <tr><td>US8</td><td>所有用户</td><td>作为<b>求职者</b>，我希望<b>求职结束后能一键查看整个周期的复盘数据</b>，以便<b>下次求职时知道从哪个渠道投、用哪版简历最有效</b>。</td><td class="center">P1</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -663,6 +687,37 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
               <li>数据分析区：转化漏斗 + 渠道效能表 + 简历效能表，支持筛选</li>
             </ul>
           </div>
+          <div class="fbox feat"><div class="ft"><i data-lucide="check-circle" style="width:12px;height:12px"></i>前置条件</div>
+            <ul>
+              <li><b>触发：</b>用户打开应用（首页为默认着陆页，无需手动导航）</li>
+              <li><b>可用状态：</b>始终可访问，首次空数据状态下展示引导，非首次展示完整看板</li>
+              <li><b>数据依赖：</b>指标卡和数据分析区依赖投递记录数据；空数据时不报错，展示零态引导</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">主流程</h3>
+        <ol class="flow-steps">
+          <li style="counter-increment:flow"><b style="color:var(--ink)">打开应用</b> — 默认进入首页，渲染欢迎区 + 4 张指标卡 + 近期日程 + 待跟进列表 + 数据分析区</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">查看指标卡</b> — 4 张卡片展示当前累计值与本周趋势（↑/↓箭头 + 变化百分比），数据实时从本地计算</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">处理待办</b> — 点击待跟进项的"跟进"按钮，弹窗记录跟进内容；点击日程项跳转到日程看板对应日期</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">切换分析维度</b> — 选择日期筛选项（近7天/近30天/全部），漏斗图、渠道表、简历表联动更新</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">快捷新建</b> — 点击欢迎区"新建投递"或"添加日程"按钮，跳转到对应页面并打开新建弹窗</li>
+        </ol>
+        <h3 class="subh" style="font-size:17px;margin-top:22px">交互说明</h3>
+        <div class="dtable-wrap">
+          <table class="dtable">
+            <thead><tr><th style="width:20%">界面元素</th><th>交互规则</th><th style="width:28%">微文案</th></tr></thead>
+            <tbody>
+              <tr><td>欢迎区问候语</td><td>按当前时间段动态切换：凌晨 0-6 点"夜深了"，6-12 点"早上好"，12-18 点"下午好"，18-24 点"晚上好"</td><td>"夜深了 / 早上好 / 下午好 / 晚上好"</td></tr>
+              <tr><td>欢迎区副标题</td><td>显示当日待办统计：今日日程数 + 待跟进投递数</td><td>"今天有 2 个日程，3 条投递待跟进"</td></tr>
+              <tr><td>统计卡片</td><td>4 张主题色卡片：蓝（总投递数/send）、绿（面试邀请率/calendar-check）、琥珀（Offer 率/trophy）、紫（平均响应/clock）；每张展示本周 vs 上周趋势箭头</td><td>趋势箭头："↑ +2 本周" / "↓ -3%" / "→ 持平"</td></tr>
+              <tr><td>近期日程（空）</td><td>无未来 3 天内日程时展示空状态插画</td><td>"未来 3 天暂无日程"</td></tr>
+              <tr><td>近期日程（有数据）</td><td>展示当前时间之后 3 天内的日程，按时间由近到远排列；2 小时内标记"即将开始"（红色），24 小时内标记"X 小时后"，当天标记"今天"，次日标记"明天"，其余"X 天后"</td><td>倒计时："即将开始" / "3 小时后" / "今天" / "明天" / "2 天后"</td></tr>
+              <tr><td>待跟进投递列表</td><td>筛选"进行中"且最后跟进日期/投递日期距今 ≥7 天的投递；7-14 天黄色警告，≥14 天红色严重；点击项跳转投递看板</td><td>天数标签："7 天"（黄色）/ "14 天 ⚠"（红色）</td></tr>
+              <tr><td>数据分析区</td><td>漏斗图 + 渠道效能表 + 简历效能表；支持日期筛选切换（近 7 天/近 30 天/全部），切换后联动更新</td><td>—</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
@@ -702,6 +757,43 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
               <li><b>PDF 导出</b></li>
             </ul>
           </div>
+          <div class="fbox feat"><div class="ft"><i data-lucide="check-circle" style="width:12px;height:12px"></i>前置条件</div>
+            <ul>
+              <li><b>触发：</b>用户从顶部导航点击"简历管理"进入；或从投递新建流程中跳转关联简历</li>
+              <li><b>可用状态：</b>始终可访问；无简历时展示空状态引导（新建母版 / 上传 PDF）</li>
+              <li><b>数据依赖：</b>母版简历的完整度计算依赖各区块填写情况；简历名称全局唯一校验</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">主流程</h3>
+        <div style="margin:14px 0">
+          <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:12px"><b style="color:var(--ink)">流程 A：新建母版 → 派生定制 → 导出</b></p>
+          <ol class="flow-steps" style="gap:6px">
+            <li style="counter-increment:flow;position:relative;padding-left:28px;font-size:14px;color:var(--ink-soft)"><b style="color:var(--ink)">进入简历管理页</b> → 点击"新建母版" → 进入编辑器，按 5 个区块填写结构化表单 → 保存</li>
+            <li style="counter-increment:flow;position:relative;padding-left:28px;font-size:14px;color:var(--ink-soft)"><b style="color:var(--ink)">派生定制版</b> → 在母版卡上点击"派生定制版" → 深拷贝母版全部内容 → 填写目标岗位名称 → 保存</li>
+            <li style="counter-increment:flow;position:relative;padding-left:28px;font-size:14px;color:var(--ink-soft)"><b style="color:var(--ink)">编辑定制版</b> → 根据需要调整经历条目 → 隐藏不适用的经历 → 保存 → 导出 PDF</li>
+          </ol>
+          <p style="font-size:13.5px;color:var(--ink-soft);margin:16px 0 12px"><b style="color:var(--ink)">流程 B：上传 PDF → 设为母版</b></p>
+          <ol class="flow-steps" style="gap:6px">
+            <li style="counter-increment:flow;position:relative;padding-left:28px;font-size:14px;color:var(--ink-soft)"><b style="color:var(--ink)">上传 PDF</b> → 拖拽或选择 PDF 文件（≤10MB）→ 系统解析文本 → 生成独立的"上传型简历"卡片</li>
+            <li style="counter-increment:flow;position:relative;padding-left:28px;font-size:14px;color:var(--ink-soft)"><b style="color:var(--ink)">设为母版</b> → 用户手动点击"设为母版"→ 该上传简历转换为母版 → 后续可派生定制版</li>
+          </ol>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">交互说明</h3>
+        <div class="dtable-wrap">
+          <table class="dtable">
+            <thead><tr><th style="width:20%">界面元素</th><th>交互规则</th><th style="width:28%">微文案</th></tr></thead>
+            <tbody>
+              <tr><td>简历卡片列表（空）</td><td>无在线简历时显示空状态插画 + 创建引导按钮</td><td>"暂无在线简历" + 按钮"去创建"</td></tr>
+              <tr><td>简历卡片（有数据）</td><td>每份简历展示：头像/图标、名称、最后更新时间、已投递次数、求职意向、完整度进度条（5 区块 × 20%）、面试邀请率（绿色 ≥50% / 黄色 ≥30% / 灰色 ＜30%）、获得面试次数</td><td>邀请率色标：<code>rate-high</code> / <code>rate-medium</code> / <code>rate-low</code></td></tr>
+              <tr><td>完整度进度条</td><td>5 个区块（基本信息/教育/工作/项目/其他）各 20%，已填项亮起；悬停或通过进度条长度展示百分比</td><td>"简历完整度 60%"</td></tr>
+              <tr><td>简历操作按钮</td><td>每张卡片右侧 4 个按钮：AI 优化（紫色）、删除（红色文字）、导出 PDF、编辑（主色）；删除使用浏览器 <code>confirm()</code> 二次确认</td><td>按钮："AI 优化" / "删除" / "导出 PDF" / "编辑"</td></tr>
+              <tr><td>PDF 上传</td><td>上传入口在简历管理页顶部；支持 .pdf 格式，≤10MB；上传后解析文本生成独立简历卡片</td><td>"上传 PDF 简历"；超限提示"仅支持 PDF 文件，大小不超过 10MB"</td></tr>
+              <tr><td>条目可见性控制</td><td>编辑器内每条经历右侧有眼睛图标/隐藏开关，隐藏后对应条目在导出 PDF 时自动排除</td><td>—</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
@@ -742,6 +834,39 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
               <li><b>详情 + 跟进：</b>分阶段进度时间线，支持追加跟进记录</li>
             </ul>
           </div>
+          <div class="fbox feat"><div class="ft"><i data-lucide="check-circle" style="width:12px;height:12px"></i>前置条件</div>
+            <ul>
+              <li><b>触发：</b>用户从导航点击"投递看板"进入；或从首页快捷操作"新建投递"跳转</li>
+              <li><b>可用状态：</b>始终可访问，无投递时展示看板空状态引导</li>
+              <li><b>依赖：</b>拖拽推进触发日程创建弹窗 → 依赖日程模块；终止态清理日程 → 依赖日程模块已初始化</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">主流程</h3>
+        <ol class="flow-steps">
+          <li style="counter-increment:flow"><b style="color:var(--ink)">新建投递</b> — 点击"新建投递"→ 弹窗填写公司、岗位、渠道、投递日期、期望薪资、关联简历、职位链接、标签 → 提交后卡片进入"初筛"列</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">看板拖拽推进</b> — 将卡片从"初筛"拖入"一面"列 → 系统检测目标阶段为面试类 → 弹窗建议创建日程 → 确认后跳转日程看板并预填新建表单</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">终止态处理</b> — 将卡片拖入"已拒绝"或"已淘汰"列 → 系统静默取消该投递所有未完成日程 → 卡片移入终止列</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">列表批量操作</b> — 切换到列表视图 → 筛选（公司/阶段/渠道/时间）→ 勾选多条 → 点击"批量删除"或"批量改阶段"→ 确认执行</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">查看详情与跟进</b> — 点击卡片 → 展开详情面板 → 查看阶段推进时间线 → 在跟进输入框中打字 → 提交 → 追加到跟进记录列表</li>
+        </ol>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">交互说明</h3>
+        <div class="dtable-wrap">
+          <table class="dtable">
+            <thead><tr><th style="width:20%">界面元素</th><th>交互规则</th><th style="width:28%">微文案</th></tr></thead>
+            <tbody>
+              <tr><td>看板列</td><td>6 个固定列（初筛/笔试/一面/二面/三面/Offer），每列显示匹配的卡片 + 计数；固定列不可删除</td><td>列名颜色标识：初筛(amber)、笔试(sky)、一面(pink)、二面(purple)、三面(orange)、Offer(green)</td></tr>
+              <tr><td>自定义阶段列</td><td>点击看板末尾"+"按钮 → 弹出输入框输入名称 → 新建自定义列；最多 5 个，可删除（删除时投递移回初筛）</td><td>提示："请输入新阶段名称（如：HR面、终面）"；删除确认："确定删除「XX」阶段？该阶段的投递将移回初筛列。"</td></tr>
+              <tr><td>看板卡片</td><td>展示：公司名、岗位名、工作地点（如有）、投递日期、渠道标签、阶段停留天数（≥7 天黄色、≥14 天红色）、关联日程信息（如有即将到来的日程显示日期+时间）；底部"详情"和"跟进"按钮；点击卡片打开详情弹窗</td><td>天数："7 天"（黄色 warn）/ "14 天 ⚠"（红色 urgent）；状态徽标："进行中" / "已 Offer" / "已拒绝" / "已淘汰" / "已接受"</td></tr>
+              <tr><td>拖拽推进</td><td>仅"进行中"的卡片可拖拽；拖入面试类列时触发日程创建确认；拖入终止态列时自动取消关联的未完成日程（见 5.6 异常分支表）</td><td>—</td></tr>
+              <tr><td>看板横向滚动</td><td>当列数超出可视区域时，左右两侧出现导航箭头按钮；点击左/右箭头每次滚动 2 列宽度</td><td>—</td></tr>
+              <tr><td>详情弹窗</td><td>展示：阶段推进时间线、关联日程列表（按日期排序、颜色编码）、跟进记录；可追加跟进文字</td><td>关联日程区标题"关联日程"；跟进按钮"跟进"</td></tr>
+              <tr><td>列表视图</td><td>表格展示全部投递，每页 10 条；支持按公司/阶段/状态/渠道/时间筛选；支持勾选批量删除；筛选变更自动重置页码</td><td>分页："共 N 条，第 X/Y 页"</td></tr>
+              <tr><td>重复投递检测</td><td>新建投递时，同一公司 + 同一岗位已在投递列表中时，弹窗软提示，不阻断创建</td><td>"可能重复投递，确认继续？"</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
@@ -778,6 +903,38 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
               <li><b>双向联动：</b>关联投递后保存时间推进阶段；投递终止时自动取消日程</li>
             </ul>
           </div>
+          <div class="fbox feat"><div class="ft"><i data-lucide="check-circle" style="width:12px;height:12px"></i>前置条件</div>
+            <ul>
+              <li><b>触发：</b>用户从导航点击"日程看板"进入；或从投递看板拖拽推进弹窗中确认"创建日程"后自动跳转</li>
+              <li><b>可用状态：</b>始终可访问；空数据时展示日历但无事件，今日提醒区展示空状态引导</li>
+              <li><b>数据依赖：</b>关联投递字段依赖投递模块数据（自动带出公司/岗位信息）；冲突检测依赖同日期已有事件数据</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">主流程</h3>
+        <ol class="flow-steps">
+          <li style="counter-increment:flow"><b style="color:var(--ink)">新建日程</b> — 点击空白时间格或"新建"按钮 → 弹窗填写：类型（面试/笔试/Offer）、标题、关联投递、面试方式（线上/线下）、日期时间、地点/链接、提醒时间、备注 → 保存</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">冲突检测</b> — 保存时检测是否与已有事件时间重叠 → 无冲突则直接保存；有冲突则弹出冲突警告 → 用户选择"仍要创建"或"返回修改"</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">关联投递联动</b> — 选择关联投递后自动带出公司+岗位信息；保存日程后该投递若处于初筛/笔试阶段，自动推进至对应的面试阶段</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">今日提醒处理</b> — 打开应用时今日提醒区列出当日事件 → 点击事件可进入详情 → 点击"加入会议"按钮打开外部链接 → 点击"完成"标记为已完成</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">视图切换</b> — 周视图看时间段分布，月视图看整体密度；点击事件弹出详情卡片</li>
+        </ol>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">交互说明</h3>
+        <div class="dtable-wrap">
+          <table class="dtable">
+            <thead><tr><th style="width:20%">界面元素</th><th>交互规则</th><th style="width:28%">微文案</th></tr></thead>
+            <tbody>
+              <tr><td>周视图</td><td>7 列（周一-周日），时间轴 8:00-21:00（14 小时）；事件按开始时间垂直定位，高度按持续时长等比缩放；点击空白时间格打开新建弹窗并预填日期+小时</td><td>今日列标题高亮标识"今天"</td></tr>
+              <tr><td>月视图</td><td>6×7 网格，当前月日期的格子可点击打开新建弹窗；事件以彩色条形展示，显示时间+标题+线上/线下标签；事件颜色继承关联投递的看板列颜色</td><td>线上/线下标签："线上"（蓝色）/ "线下"（琥珀色）</td></tr>
+              <tr><td>视图切换与导航</td><td>周/月切换按钮；← → 切换上一周/月（不跨年）；"今天"按钮跳回当前周/月</td><td>工具栏显示当前月份/日期范围</td></tr>
+              <tr><td>新建/编辑日程弹窗</td><td>字段：类型（面试/笔试/Offer/其他）、标题、关联投递（下拉框，含"推荐关联"分组——近期推进阶段但未建日程的投递）、面试方式（线上/线下切换——影响地点字段 label 和 placeholder）、日期/开始时间/结束时间、地点/链接、提醒时间、备注</td><td>线上模式：label "面试链接"，placeholder "会议链接（如腾讯会议、Zoom）"；线下模式：label "面试地点"，placeholder "线下地址（如：北京市朝阳区望京街 10 号）"</td></tr>
+              <tr><td>关联投递联动</td><td>选择关联投递后自动带出公司+岗位信息；关联投递下拉框按阶段变更时间分组："推荐关联（近期阶段变更）" + "全部投递"</td><td>公司·岗位 自动填充在日程标题旁</td></tr>
+              <tr><td>今日提醒</td><td>日程看板顶部独立区域，列出今日所有事件；每项展示：颜色圆点、时间、标题、公司·岗位·阶段信息、状态标签（待完成/已完成/已取消）、"加入"按钮（线上且有链接时）、"详情"按钮、"完成"按钮；点击"完成"切换完成状态并显示 toast</td><td>空状态："今日暂无日程安排"；toast："已标记为完成" / "已取消完成标记"</td></tr>
+              <tr><td>日程详情弹窗</td><td>点击事件弹出详情，展示全部字段内容；已完成/已取消的事件样式不同（灰色、删除线等）</td><td>—</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
@@ -817,6 +974,41 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
               <li><b>防编造机制：</b>无法在原文找到对应位置的改动自动丢弃</li>
             </ul>
           </div>
+          <div class="fbox feat"><div class="ft"><i data-lucide="check-circle" style="width:12px;height:12px"></i>前置条件</div>
+            <ul>
+              <li><b>触发：</b>用户在简历编辑器内点击"AI 优化"按钮进入 AI 工作区；或在简历列表中对某份简历卡片点击"AI 优化"</li>
+              <li><b>必要条件：</b>用户已在设置页配置 AI 服务（API 地址 + Key + 模型名称），否则入口置灰并引导配置</li>
+              <li><b>依赖数据：</b>优化对象必须是已保存的简历（非空）；JD 匹配模式下需用户粘贴 JD 文本</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">主流程</h3>
+        <ol class="flow-steps">
+          <li style="counter-increment:flow"><b style="color:var(--ink)">进入 AI 工作区</b> — 在简历编辑器中点击"AI 优化"→ 打开分屏工作区：左侧保留简历原文只读预览，右侧为 AI 操作面板</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">配置优化参数</b> — 选择模式（JD 匹配 / 自定义指令）→ 如果 JD 匹配：粘贴 JD 文本（上限 5000 字符）→ 如果自定义：输入方向描述（上限 500 字符）→ 勾选优化的经历条目（工作经历 / 项目经历，可批量勾选）</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">发起优化</b> — 点击"开始优化"→ 显示进度指示 → 请求发送至用户配置的 AI 服务 → 等待返回（普通模型 60s 超时 / 推理模型 300s 超时）</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">查看对比</b> — AI 返回后渲染改动对比视图：每段原文在上方、改写建议在下方，新增文字绿色高亮、删除文字红色删除线，右侧显示修改理由气泡</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">逐条决策</b> — 逐条点击"应用"（写入简历数据）或"放弃"（保留原文）；也可以"全部应用"或"全部放弃"批量操作</li>
+          <li style="counter-increment:flow"><b style="color:var(--ink)">退出并保存</b> — 确认后关闭 AI 工作区，回到简历编辑器，改写内容已反映在对应字段中</li>
+        </ol>
+
+        <h3 class="subh" style="font-size:17px;margin-top:22px">交互说明</h3>
+        <div class="dtable-wrap">
+          <table class="dtable">
+            <thead><tr><th style="width:20%">界面元素</th><th>交互规则</th><th style="width:28%">微文案</th></tr></thead>
+            <tbody>
+              <tr><td>AI 工作区入口</td><td>简历卡片"AI 优化"按钮 + 编辑器内每条经历旁的 AI 按钮（单条精修）；点击前先检查 AI 配置状态</td><td>按钮："AI 优化"（紫色 sparkles 图标）</td></tr>
+              <tr><td>AI 未配置时</td><td>自动打开 AI 设置面板 + 顶部 toast 提示；不进入工作区</td><td>toast："请先配置 AI 服务"（红色 error）</td></tr>
+              <tr><td>工作区布局</td><td>全屏面板：顶部显示当前简历名称 + 优化范围（单条时显示公司·岗位或项目名）；左侧范围勾选区；右侧为原文预览区 + AI 结果展示区</td><td>"勾选条目并点击「开始优化」"（批量模式引导文案）</td></tr>
+              <tr><td>范围勾选</td><td>列出简历中全部工作经历和项目经历，每条带复选框；支持全选/单选；单条精修模式下对应条目默认勾选且锁定</td><td>—</td></tr>
+              <tr><td>开始优化</td><td>勾选至少一条后"开始优化"按钮可用；点击后向 AI 服务发送选中的经历条目及优化指令，等待结构化改写结果返回</td><td>按钮"开始优化"；等待文案"AI 正在优化…"</td></tr>
+              <tr><td>结果展示区</td><td>返回后渲染改动对比：每段原文与建议版上下排列；"全部应用"和"查看发送内容"（调试用）按钮出现</td><td>—</td></tr>
+              <tr><td>全部应用 / 放弃</td><td>"全部应用"→ 改动写入简历数据，关闭工作区回到编辑器；关闭工作区不做任何操作视为全部放弃（原文不受影响）</td><td>按钮："全部应用" / "放弃"（关闭）</td></tr>
+              <tr><td>防编造</td><td>后端/解析层校验：AI 返回的改动若无法在原文定位则自动丢弃该条</td><td>—</td></tr>
+              <tr><td>请求取消</td><td>同字段再次发起优化时，自动取消前一次未完成的请求，避免结果错乱</td><td>—</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <h3 class="subh" style="font-size:17px;margin-top:22px">验收标准</h3>
@@ -841,6 +1033,32 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
           <li>JD 文本输入上限 5000 字符，自定义指令上限 500 字符</li>
           <li>AI 返回全部不可解析时提示用户调整输入后重试</li>
         </ul>
+      </div>
+
+      <!-- 6.6 全局数据校验规则 -->
+      <div class="fmod" style="border-top:1px solid var(--indigo-100);padding-top:28px">
+        <div class="fmod-head"><span class="fmod-no">6.6</span><span class="fmod-ic"><i data-lucide="shield-check"></i></span><h3>全局数据校验规则</h3></div>
+        <p style="margin-top:10px">以下规则跨模块生效，前端校验在保存时触发，阻断不合规数据的写入。</p>
+        <div class="dtable-wrap" style="margin-top:16px">
+          <table class="dtable">
+            <thead><tr><th style="width:5%">#</th><th style="width:18%">校验项</th><th>规则</th><th style="width:18%">触发时机</th><th style="width:10%">阻断</th></tr></thead>
+            <tbody>
+              <tr><td>V1</td><td>简历名称唯一性</td><td>简历名称全局唯一，不区分大小写；重命名时新名称不可与已有名称冲突</td><td>新建/重命名简历保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V2</td><td>简历名称长度</td><td>1-50 字符，不可是纯空格</td><td>新建/重命名保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V3</td><td>PDF 上传</td><td>仅 .pdf 格式，大小 ≤10MB</td><td>文件选择/拖入确认时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V4</td><td>投递公司名称</td><td>必填，1-100 字符</td><td>新建/编辑投递保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V5</td><td>投递岗位名称</td><td>必填，1-100 字符</td><td>新建/编辑投递保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V6</td><td>投递日期</td><td>必填，不可早于 2000-01-01，不可晚于当前日期后 30 天</td><td>新建/编辑投递保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V7</td><td>JD 文本</td><td>上限 5000 字符</td><td>发起 AI 优化时</td><td class="center"><b style="color:var(--amber)">警告</b></td></tr>
+              <tr><td>V8</td><td>自定义 AI 指令</td><td>上限 500 字符</td><td>发起 AI 优化时</td><td class="center"><b style="color:var(--amber)">警告</b></td></tr>
+              <tr><td>V9</td><td>日程标题</td><td>必填，1-200 字符</td><td>新建/编辑日程保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V10</td><td>日程时间</td><td>必填，结束时间必须晚于开始时间</td><td>新建/编辑日程保存时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V11</td><td>自定义阶段列名称</td><td>2-20 字符，不可与内置列或已有自定义列重名；上限 5 个</td><td>新建/重命名自定义列时</td><td class="center"><b style="color:var(--rose)">阻断</b></td></tr>
+              <tr><td>V12</td><td>AI 配置连接测试</td><td>保存前发送一条轻量请求验证 API 连通性，失败则提示但允许保存（用户可能稍后网络恢复）</td><td>AI 设置保存时</td><td class="center" style="color:var(--ink-faint)">不阻断</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>阻断 vs 警告：</strong>阻断 = 不可保存，提示用户修正；警告 = 可继续保存，但提示可能影响结果（如 JD 文本超长会截断）。</div>
       </div>
     </section>
 
@@ -891,11 +1109,33 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
       </div>
 
       <h3 class="subh">8.3 安全与隐私</h3>
-      <ul class="ticks">
-        <li>全部数据本地存储，不上传云端</li>
-        <li>AI 密钥仅存本地，不可通过网络获取</li>
-        <li>导出的 PDF 不含追踪信息或水印</li>
-      </ul>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>安全项</th><th>策略</th><th style="width:28%">用户可感知性</th></tr></thead>
+          <tbody>
+            <tr><td>数据存储位置</td><td>全部数据（简历、投递、日程、设置）存储于浏览器 localStorage</td><td>用户可在浏览器开发者工具中查看原始数据，完全透明</td></tr>
+            <tr><td>AI 密钥安全</td><td>密钥仅存于 localStorage，仅在发起 AI 请求时通过 HTTPS 发送至用户自行配置的 API 地址</td><td>产品不持有密钥、不做中转代理、不做服务端日志记录</td></tr>
+            <tr><td>AI 请求数据</td><td>AI 请求中发送的简历和 JD 数据仅在用户与 AI 服务之间的 HTTPS 通道中传输</td><td>用户自行选择可信赖的 AI 服务提供商</td></tr>
+            <tr><td>PDF 导出</td><td>导出的 PDF 不含任何元数据追踪信息或水印</td><td>用户可在 PDF 阅读器中查看文档属性验证</td></tr>
+            <tr><td>数据备份与恢复</td><td>提供"导出全部数据"（JSON 格式）和"导入数据"功能</td><td>用户可自行备份、迁移到新设备或新浏览器</td></tr>
+            <tr><td>数据清除</td><td>提供"清除全部数据"按钮（设置页），二次确认后删除 localStorage 中所有 JobHunt 数据</td><td>操作不可逆，确认弹窗明确提示后果</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">8.4 可访问性</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>维度</th><th>目标</th></tr></thead>
+          <tbody>
+            <tr><td>键盘导航</td><td>所有功能可通过键盘完成：Tab 切换焦点、Enter/Space 激活、Escape 关闭弹窗、方向键在日历/看板中导航</td></tr>
+            <tr><td>焦点管理</td><td>弹窗打开时焦点移至弹窗内第一个可聚焦元素；弹窗关闭时焦点回到触发元素</td></tr>
+            <tr><td>颜色无障碍</td><td>状态传达不单独依赖颜色——红色/绿色标记始终伴生文字说明（如"已淘汰"标签 + 红色）；趋势箭头伴生百分比数字</td></tr>
+            <tr><td>对比度</td><td>所有正文文字与背景对比度 ≥4.5:1（WCAG AA 标准）</td></tr>
+            <tr><td>屏幕阅读器</td><td>关键交互元素提供 aria-label（如拖拽卡片读取"将[公司名]从[当前阶段]拖到[目标阶段]"）</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- 9. 埋点与指标体系 -->
@@ -913,6 +1153,25 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
         <div class="metric"><div class="mdim">求职效能</div><div class="mname">Offer 率</div><p>用了工具的投递转化效果。</p></div>
       </div>
       <div class="note"><strong>建议复盘频率：</strong>北极星指标 + 使用黏性建议用户<b>每周</b>自查一次；功能渗透 + 求职效能建议在<b>每个求职阶段结束后</b>自查一次。以上频率为产品在首页看板中给用户的提示节奏，不涉及服务端侧的任何数据采集或监控。</div>
+
+      <h3 class="subh">9.2 指标计算规则</h3>
+      <p style="margin-top:10px">以下为首页看板数据分析区使用的指标计算口径，全部由用户本机实时计算。</p>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>展示项</th><th>计算方式</th><th style="width:12%">更新时机</th></tr></thead>
+          <tbody>
+            <tr><td><b>总投递数</b></td><td>统计全部投递记录的总条数</td><td>投递新建/删除时</td></tr>
+            <tr><td><b>面试邀请率</b></td><td>进入面试阶段（一面、二面、三面、Offer）的投递数 ÷ 总投递数 × 100%</td><td>投递阶段变更时</td></tr>
+            <tr><td><b>Offer 率</b></td><td>阶段为 Offer 或已接受的投递数 ÷ 总投递数 × 100%</td><td>投递阶段变更时</td></tr>
+            <tr><td><b>平均响应天数</b></td><td>各投递从投递日期到首次阶段推进的间隔天数，取平均值</td><td>投递首次推进时</td></tr>
+            <tr><td><b>阶段转化漏斗</b></td><td>各连续阶段的进入人数 ÷ 上一阶段人数 × 100%（初筛→笔试→一面→二面→三面→Offer）</td><td>每次阶段变更时</td></tr>
+            <tr><td><b>渠道效能排行</b></td><td>按投递渠道分组，统计每组投递数 + 邀面率 + Offer 率，降序排列</td><td>投递新建/阶段变更时</td></tr>
+            <tr><td><b>简历效能排行</b></td><td>按关联简历分组，统计每份简历的使用次数 + 邀面率，降序排列</td><td>投递阶段变更时</td></tr>
+            <tr><td><b>本周趋势</b></td><td>（本周值 − 上周值）÷ 上周值 × 100%；分母为 0 时趋势展示"—"</td><td>实时计算</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>时间窗口筛选：</strong>当用户选择日期筛选项（近 7 天/近 30 天/全部）时，所有指标仅基于投递日期或阶段变更时间在窗口内的记录计算。</div>
 
     </section>
 
@@ -942,12 +1201,69 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
       </div>
     </section>
 
-    <!-- 11. 发布与迭代规划 -->
+    <!-- 11. 上线与验收 -->
+    <section class="sec reveal" id="launch">
+      <div class="kicker">11 — Launch & Acceptance</div>
+      <h2 class="sech">上线与验收</h2>
+
+      <h3 class="subh">11.1 灰度策略</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>阶段</th><th>范围</th><th>时长</th><th>准出条件</th></tr></thead>
+          <tbody>
+            <tr><td><b>开发者自测</b></td><td>开发者在本地 Chrome/Edge 上全链路走通四大模块核心流程</td><td>开发期持续</td><td>所有 AC 在本地通过，无阻断性 Bug</td></tr>
+            <tr><td><b>内测（种子用户）</b></td><td>10-20 名种子用户（应届生+社招混合），提供安装指导文档</td><td>2 周</td><td>① 无阻断性 Bug；② AI 优化链路成功率 ≥90%；③ 用户可独立完成配置 AI Key → 投递 → 日程全流程；④ 收集至少 10 份有效反馈</td></tr>
+            <tr><td><b>全量发布</b></td><td>GitHub Release + 产品首页下载入口</td><td>持续</td><td>内测准出条件全部满足</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">11.2 回滚条件</h3>
+      <p>满足<strong>任一</strong>条件即触发 Hotfix 或回滚：</p>
+      <ul class="ticks">
+        <li><b>阻断性 Bug：</b>导致用户数据丢失（投递记录/简历内容无故消失）</li>
+        <li><b>核心链路断裂：</b>投递新建/拖拽推进、简历派生、AI 优化写入、日程创建——任一条无法完成</li>
+        <li><b>数据安全事件：</b>AI 密钥意外泄露至非用户配置的服务端</li>
+        <li><b>浏览器兼容性崩溃：</b>Chrome/Edge 最新版上白屏或无法加载</li>
+      </ul>
+      <div class="note clay"><strong>Hotfix 时效要求：</strong>阻断性 Bug 和内测期核心链路断裂需在 24h 内发布修复版本；其他问题可累积到下一常规版本。</div>
+
+      <h3 class="subh">11.3 上线后观察期</h3>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>观察维度</th><th>观察指标</th><th>观察周期</th><th>异常阈值</th></tr></thead>
+          <tbody>
+            <tr><td>稳定性</td><td>GitHub Issue 中 Bug 报告数量与严重程度</td><td>全量发布后首 2 周</td><td>阻断性 Bug > 2 个 → 触发全面复查</td></tr>
+            <tr><td>AI 功能健康度</td><td>AI 优化请求成功率（用户反馈 + 自我报告）</td><td>全量发布后首 1 个月</td><td>成功率 < 80% → 排查错误提示和超时处理是否完善</td></tr>
+            <tr><td>可用性</td><td>新用户能否在首次使用 30 分钟内完成"配置 AI → 新建母版 → 创建投递 → 新建日程"完整链路</td><td>内测期观察</td><td>超过 50% 用户在某一步卡住 → 优化该步骤引导</td></tr>
+            <tr><td>数据安全</td><td>是否有用户报告数据丢失或异常</td><td>持续</td><td>任何一条有效报告 → 最高优先级处理</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">11.4 验收测试概要</h3>
+      <p>由<strong>测试负责人 + 产品</strong>共同执行，覆盖以下核心链路。</p>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th style="width:5%">#</th><th>验收链路</th><th style="width:10%">负责人</th><th>通过标准</th></tr></thead>
+          <tbody>
+            <tr><td>T1</td><td><b>首次使用全流程：</b>打开应用 → 配置 AI Key → 新建母版 → 新建投递 → 看板拖拽推进 → 弹窗创建日程 → 日程在日历中可见</td><td>产品</td><td>全程无阻断，每个步骤的引导文案清晰可理解</td></tr>
+            <tr><td>T2</td><td><b>AI 简历优化闭环：</b>新建定制版 → 粘贴 JD → 发起优化 → 查看改动对比 → 逐条应用/放弃 → 导出 PDF → 核实内容正确</td><td>产品 + 测试</td><td>改动对比准确，防编造机制生效，导出 PDF 不含隐藏条目</td></tr>
+            <tr><td>T3</td><td><b>投递↔日程联动自动化：</b>拖入面试列 → 确认创建日程 → 日程关联投递 → 拖入终止态 → 日程自动取消</td><td>测试</td><td>双向联动准确，终止态清理无遗漏</td></tr>
+            <tr><td>T4</td><td><b>数据分析正确性：</b>创建 20+ 条模拟投递（覆盖不同阶段/渠道/简历）→ 核验首页指标卡 + 漏斗 + 渠道表 + 简历表数据</td><td>测试</td><td>所有指标计算与手动核算一致（偏差 = 0）</td></tr>
+            <tr><td>T5</td><td><b>异常场景覆盖：</b>逐一触发 5.6 异常分支表的每一条场景，核验处理逻辑与 PRD 描述一致</td><td>测试</td><td>所有异常场景行为与 PRD 一致</td></tr>
+            <tr><td>T6</td><td><b>边界数据压力：</b>导入 1000 条投递记录 → 看板拖拽 → 首页数据分析加载 → 日历月视图渲染</td><td>测试</td><td>页面无卡顿（操作响应 < 300ms），无白屏或崩溃</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12. 发布与迭代规划 -->
     <section class="sec reveal" id="roadmap">
-      <div class="kicker">11 — Roadmap</div>
+      <div class="kicker">12 — Roadmap</div>
       <h2 class="sech">版本规划</h2>
 
-      <h3 class="subh">11.1 v1.0 里程碑</h3>
+      <h3 class="subh">12.1 v1.0 里程碑</h3>
       <div class="mstone">
         <div class="mrow"><div class="md">2026-05-01</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">PRD 评审</div><div class="md2">产品/设计/研发对齐范围</div></div></div>
         <div class="mrow"><div class="md">2026-05-08</div><div class="mdotwrap"><div class="mdot"></div><div class="mline"></div></div><div class="mc"><div class="mt">设计定稿</div><div class="md2">四大模块高保真设计走查</div></div></div>
@@ -957,7 +1273,7 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
         <div class="mrow"><div class="md">2026-05-24</div><div class="mdotwrap"><div class="mdot"></div></div><div class="mc"><div class="mt">v1.0 发布</div><div class="md2">内测无阻断性问题后全量放量</div></div></div>
       </div>
 
-      <h3 class="subh">11.2 后续方向</h3>
+      <h3 class="subh">12.2 后续方向</h3>
       <div class="road">
         <div class="rcard p0">
           <div class="rt"><span class="pr">P0</span><h4>AI 延伸到投递文案</h4></div>
@@ -1302,7 +1618,7 @@ const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
 const spy = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[e.target.id]?.classList.add('active'); }});
 },{rootMargin:'-20% 0px -70% 0px'});
-['doc-control','overview','personas','scope','process','features','data','nfr','metrics','competitor','roadmap'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+['doc-control','overview','personas','scope','process','features','data','nfr','metrics','competitor','launch','roadmap'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
 
 // ---- reveal on scroll ----
 const rev = new IntersectionObserver(es=>{

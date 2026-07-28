@@ -1,0 +1,2 @@
+/* init */
+App.switchTab('home');
