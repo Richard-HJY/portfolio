@@ -63,6 +63,7 @@ body{
 .topbar .tnav a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;
   padding:6px 11px;border-radius:7px;transition:.15s}
 .topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
+.topbar .hamburger{display:none}
 @media(max-width:900px){.topbar .tnav{display:none}}
 
 
@@ -341,13 +342,13 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
 .sw-edge-label.warn{color:#be123c;border-color:rgba(244,63,94,.35);background:#fff1f2}
 .sw-edge-label.warn-amber{color:#9a3412;border-color:rgba(249,115,22,.35);background:#fff7ed}
 @media(max-width:680px){
-  .swimlane .sw-headers,.swimlane .sw-bg,.swimlane .sw-body{column-gap:12px}
-  .swimlane .sw-headers,.swimlane .sw-bg{padding:0 8px}
-  .swimlane .sw-body{padding:16px 8px;row-gap:36px}
-  .swimlane .sw-head{padding:9px 4px 8px;font-size:9.5px}
-  .sw-node{padding:7px 7px;font-size:10.5px}
-  .sw-node .t{font-size:11px}
-  .sw-node .s{font-size:9.5px}
+  .swimlane .sw-headers,.swimlane .sw-bg,.swimlane .sw-body{column-gap:clamp(4px,2.5vw,12px)}
+  .swimlane .sw-headers,.swimlane .sw-bg{padding:0 clamp(4px,2vw,8px)}
+  .swimlane .sw-body{padding:clamp(10px,4vw,16px) clamp(4px,2vw,8px);row-gap:clamp(22px,8vw,36px)}
+  .swimlane .sw-head{padding:clamp(6px,2vw,9px) clamp(2px,1vw,4px) clamp(5px,1.8vw,8px);font-size:clamp(7.5px,2.5vw,9.5px)}
+  .sw-node{padding:clamp(4px,1.8vw,7px) clamp(4px,1.8vw,7px);font-size:clamp(8.5px,2.8vw,10.5px)}
+  .sw-node .t{font-size:clamp(9.5px,3vw,11px)}
+  .sw-node .s{font-size:clamp(8px,2.5vw,9.5px)}
 }
 
 
@@ -359,6 +360,87 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
 /* footer */
 .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ==================== Mobile: hamburger + fluid responsive ==================== */
+@media(max-width:900px){
+  .topbar .hamburger{display:flex;width:clamp(32px,8vw,36px);height:clamp(32px,8vw,36px);border:none;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px;align-items:center;justify-content:center;flex-shrink:0;margin-left:auto}
+  .topbar .hamburger:hover{background:var(--paper-2)}
+  .topbar .hamburger svg{width:clamp(18px,4.5vw,20px);height:clamp(18px,4.5vw,20px)}
+  .mnav{position:fixed;inset:0;z-index:100;background:rgba(28,26,23,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .mnav.open{opacity:1;pointer-events:auto}
+  .mnav-panel{position:absolute;top:0;right:0;bottom:0;width:min(272px,78vw);background:var(--paper);padding:clamp(18px,5vw,24px) clamp(16px,4vw,20px);overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:-6px 0 28px rgba(28,26,23,.15)}
+  .mnav.open .mnav-panel{transform:translateX(0)}
+  .mnav-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(16px,4vw,20px)}
+  .mnav-header span{font-family:var(--mono);font-size:clamp(10px,2.8vw,11px);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+  .mnav-close{width:clamp(28px,7vw,32px);height:clamp(28px,7vw,32px);border:none;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3.5vw,16px)}
+  .mnav-close:hover{background:var(--paper-2)}
+  .mnav ol{list-style:none;counter-reset:ms}
+  .mnav li{counter-increment:ms}
+  .mnav a{display:flex;gap:clamp(8px,2vw,10px);align-items:baseline;text-decoration:none;color:var(--ink-soft);font-size:clamp(12.5px,3.5vw,14px);padding:clamp(7px,1.8vh,10px) 0;border-bottom:1px solid var(--line-soft);transition:.15s}
+  .mnav a::before{content:counter(ms,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);flex-shrink:0}
+  .mnav a:active{color:var(--emerald-600)}
+
+  .hero{padding:clamp(18px,6vw,74px) 0 clamp(14px,3.5vw,30px)}
+  .hero .scrollcue{margin-top:clamp(16px,5vw,42px)}
+  .sec{padding:clamp(32px,8vw,64px) 0}
+  .shell{padding:56px clamp(12px,4vw,26px) clamp(50px,12vw,120px)}
+  .art p{font-size:clamp(13px,3.8vw,15.5px)}
+  .lead{font-size:clamp(14px,4.2vw,18px)}
+  h3.subh{font-size:clamp(16px,4.6vw,21px);margin:clamp(20px,5vw,30px) 0 clamp(8px,2vw,12px)}
+  .note{font-size:clamp(12px,3.4vw,14.5px);padding:clamp(9px,2.5vw,14px) clamp(10px,3vw,18px);margin:clamp(12px,3.5vw,20px) 0}
+  ul.ticks li{font-size:clamp(12.5px,3.2vw,15px);padding-left:clamp(20px,5vw,26px)}
+
+  table.dtable{min-width:0;font-size:clamp(10.5px,3vw,13px)}
+  table.dtable th,table.dtable td{padding:clamp(6px,1.5vw,10px) clamp(7px,2vw,14px)}
+  table.dtable th{font-size:clamp(9.5px,2.5vw,11.5px)}
+  .dtable-wrap{border-radius:clamp(8px,2.5vw,12px);margin:clamp(12px,3.5vw,18px) 0}
+
+  .hrow .hl,.hrow .hd{padding:clamp(9px,2.5vw,15px) clamp(10px,3vw,18px)}
+  .hrow .hd{font-size:clamp(11.5px,3vw,13.5px)}
+  .hrow .hl .t{font-size:clamp(13px,3.6vw,16px)}
+
+  .fmod h3{font-size:clamp(16px,4.4vw,21px)}
+  .fbox{padding:clamp(9px,2.5vw,15px) clamp(9px,2.8vw,17px)}
+  .fbox li,.fbox p{font-size:clamp(11.5px,3vw,13.5px)}
+
+  .diagram{padding:clamp(10px,3vw,22px);border-radius:clamp(10px,2.5vw,14px);margin:clamp(12px,3.5vw,20px) 0}
+  .northstar{padding:clamp(12px,3.5vw,22px) clamp(12px,3.5vw,24px);border-radius:clamp(10px,2.5vw,14px)}
+  .northstar .nv{font-size:clamp(17px,5vw,26px)}
+  .northstar p{font-size:clamp(11.5px,3vw,14px)}
+
+  .persona{padding:clamp(13px,3.5vw,22px)}
+  .persona .nm{font-size:clamp(14px,3.8vw,18px)}
+  .persona dd{font-size:clamp(11.5px,3vw,13.5px)}
+  .scene{grid-template-columns:clamp(34px,8vw,54px) 1fr;gap:clamp(8px,3vw,18px);padding:clamp(12px,3vw,18px) 0}
+  .scene::before{font-size:clamp(20px,5vw,30px)}
+  .scene h4{font-size:clamp(13px,3.5vw,15px)}
+  .scene p{font-size:clamp(12px,3vw,14px)}
+
+  .ac-table table{font-size:clamp(10.5px,2.8vw,13px)}
+  .ac-table th,.ac-table td{padding:clamp(6px,1.5vw,10px) clamp(7px,2vw,14px)}
+  .ac-table th:first-child{width:clamp(40px,12vw,60px)}
+
+  .metric-card{padding:clamp(11px,3vw,17px) clamp(11px,3vw,19px)}
+  .metric-val{font-size:clamp(16px,4.2vw,22px)}
+
+  .mstone .mrow{grid-template-columns:clamp(72px,20vw,104px) clamp(14px,4vw,20px) 1fr}
+  .mstone .mrow .md{font-size:clamp(9.5px,2.5vw,11.5px)}
+  .mstone .mrow .mc .mt{font-size:clamp(12.5px,3.2vw,14.5px)}
+  .mstone .mrow .mc .md2{font-size:clamp(11.5px,3vw,13px)}
+
+  .topbar .brand{font-size:clamp(11px,3.2vw,16px);gap:clamp(5px,1.5vw,9px)}
+  .topbar .brand .mark{width:clamp(20px,5vw,26px);height:clamp(20px,5vw,26px);font-size:clamp(9px,2.5vw,14px);border-radius:clamp(5px,1.5vw,7px)}
+  .topbar{padding:0 clamp(8px,3vw,26px);gap:clamp(8px,2vw,18px)}
+
+  .btt{position:fixed;right:clamp(10px,4vw,22px);bottom:clamp(14px,5vw,28px);z-index:50;width:clamp(34px,9vw,42px);height:clamp(34px,9vw,42px);border-radius:50%;background:var(--ink);color:var(--paper);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(28,26,23,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .btt.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+  .btt:active{background:var(--emerald-600)}
+  .btt svg{width:clamp(15px,4vw,20px);height:clamp(15px,4vw,20px)}
+
+  .nope .ni{font-size:clamp(12px,3vw,13.5px)}
+  .badge{font-size:clamp(8.5px,2.2vw,10px);padding:clamp(2px,0.6vw,3px) clamp(6px,1.8vw,9px)}
+  .state-pill{font-size:clamp(10px,2.6vw,12.5px);padding:clamp(4px,1vw,6px) clamp(8px,2.5vw,14px)}
+}
 
 </style>
 
@@ -372,6 +454,7 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
     <a href="#data">数据</a><a href="#nfr">NFR</a><a href="#metrics">指标</a>
     <a href="#competitor">竞品</a><a href="#launch">验收</a><a href="#roadmap">规划</a>
   </nav>
+  <button class="hamburger" aria-label="目录" onclick="document.getElementById('mnav').classList.add('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
 </div>
 
 <div class="shell">
@@ -1626,5 +1709,41 @@ const rev = new IntersectionObserver(es=>{
 },{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
 </script>
+<!-- Mobile nav overlay -->
+<div class="mnav" id="mnav" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mnav-panel">
+    <div class="mnav-header">
+      <span>目录 / Contents</span>
+      <button class="mnav-close" onclick="document.getElementById('mnav').classList.remove('open')">&#10005;</button>
+    </div>
+    <ol>
+      <li><a href="#doc-control" onclick="document.getElementById('mnav').classList.remove('open')">文档信息</a></li>
+      <li><a href="#overview" onclick="document.getElementById('mnav').classList.remove('open')">产品概述</a></li>
+      <li><a href="#personas" onclick="document.getElementById('mnav').classList.remove('open')">用户画像与场景</a></li>
+      <li><a href="#scope" onclick="document.getElementById('mnav').classList.remove('open')">项目范围</a></li>
+      <li><a href="#process" onclick="document.getElementById('mnav').classList.remove('open')">业务流程与状态机</a></li>
+      <li><a href="#features" onclick="document.getElementById('mnav').classList.remove('open')">功能需求</a></li>
+      <li><a href="#data" onclick="document.getElementById('mnav').classList.remove('open')">数据需求概述</a></li>
+      <li><a href="#nfr" onclick="document.getElementById('mnav').classList.remove('open')">非功能性需求</a></li>
+      <li><a href="#metrics" onclick="document.getElementById('mnav').classList.remove('open')">指标体系与埋点</a></li>
+      <li><a href="#competitor" onclick="document.getElementById('mnav').classList.remove('open')">竞品分析</a></li>
+      <li><a href="#launch" onclick="document.getElementById('mnav').classList.remove('open')">上线与验收</a></li>
+      <li><a href="#roadmap" onclick="document.getElementById('mnav').classList.remove('open')">版本规划</a></li>
+    </ol>
+  </div>
+</div>
+
+<!-- Back-to-top -->
+<button class="btt" id="btt" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script>
+(function(){
+  var btt=document.getElementById('btt');
+  function toggle(){ btt.classList.toggle('visible', window.scrollY > window.innerHeight); }
+  window.addEventListener('scroll', toggle, {passive: true});
+  if(window.lucide){ lucide.createIcons(); }
+})();
+</script>
+
 </body>
 </html>
