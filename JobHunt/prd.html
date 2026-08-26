@@ -64,6 +64,7 @@ body{
   padding:6px 11px;border-radius:7px;transition:.15s}
 .topbar .tnav a:hover{background:var(--paper-2);color:var(--ink)}
 .topbar .hamburger{display:none}
+.mnav{display:none}
 @media(max-width:900px){.topbar .tnav{display:none}}
 
 
@@ -366,7 +367,7 @@ pre.mermaid{white-space:pre-wrap;word-break:break-word}
   .topbar .hamburger{display:flex;width:clamp(32px,8vw,36px);height:clamp(32px,8vw,36px);border:none;background:transparent;color:var(--ink);cursor:pointer;border-radius:8px;align-items:center;justify-content:center;flex-shrink:0;margin-left:auto}
   .topbar .hamburger:hover{background:var(--paper-2)}
   .topbar .hamburger svg{width:clamp(18px,4.5vw,20px);height:clamp(18px,4.5vw,20px)}
-  .mnav{position:fixed;inset:0;z-index:100;background:rgba(28,26,23,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .mnav{display:block;position:fixed;inset:0;z-index:100;background:rgba(28,26,23,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
   .mnav.open{opacity:1;pointer-events:auto}
   .mnav-panel{position:absolute;top:0;right:0;bottom:0;width:min(272px,78vw);background:var(--paper);padding:clamp(18px,5vw,24px) clamp(16px,4vw,20px);overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:-6px 0 28px rgba(28,26,23,.15)}
   .mnav.open .mnav-panel{transform:translateX(0)}
