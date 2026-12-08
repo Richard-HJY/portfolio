@@ -3,19 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品集</title>
+<title>Portfolio</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* ===== 基础变量 ===== */
   :root{
     --bg:#F6F5F1;
+    --card:#FFFEFC;
     --ink:#16161A;
+    --text:#4A4A50;
     --sub:#6E6E76;
     --line:#E4E2DA;
     --accent:#E0572C;
     --accent-soft:#FBE7DD;
+    --accent-dark:#9E3715;
+    --font-display:'Space Grotesk',sans-serif;
   }
+
+  /* ===== 全局 ===== */
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
@@ -26,216 +33,274 @@
     font-weight:400;
     -webkit-font-smoothing:antialiased;
   }
-  .disp{font-family:'Space Grotesk','Noto Sans SC',sans-serif;}
   a{color:inherit; text-decoration:none;}
   .wrap{max-width:1120px; margin:0 auto; padding:0 40px;}
+  .section-title{
+    margin:0 0 10px;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--sub);
+  }
 
-  /* ===== hero ===== */
+  /* ===== 首屏 ===== */
   .hero{padding:60px 0 0;}
-  .hero .kicker{
-    font-family:'Space Grotesk',sans-serif; font-size:15px; letter-spacing:.18em;
-    color:var(--accent); text-transform:uppercase; margin-bottom:28px;
+  .kicker{
+    margin-bottom:28px;
+    font-family:var(--font-display);
+    font-size:15px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
   }
   .hero h1{
-    font-family:'Space Grotesk',sans-serif;
+    margin:0 0 50px;
+    font-family:var(--font-display);
     font-weight:600;
     font-size:clamp(40px,7vw,84px);
     line-height:1.04;
     letter-spacing:-0.02em;
-    margin:0 0 50px;
   }
   .hero h1 .light{color:var(--sub); font-weight:400;}
 
-  /* ===== work list ===== */
+  /* ===== 项目列表 ===== */
   .work{padding:90px 0 40px;}
-  .work-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;}
-  .work-head h2{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--sub); margin:0;}
-  .work-head span{font-size:13px; color:var(--sub);}
-
   .case{
-    border-top:1px solid var(--line);
-    padding:46px 0;
     display:grid;
     grid-template-columns:64px 1fr 280px;
     gap:36px;
     align-items:start;
-    position:relative;
+    padding:46px 0;
+    border-top:1px solid var(--line);
     transition:background .2s;
   }
-  .case:hover{background:#FFFEFC;}
-  .case:hover .case-title{color:var(--accent);}
   .case:last-child{border-bottom:1px solid var(--line);}
-
-  .case .num{
-    font-family:'Space Grotesk',sans-serif; font-size:14px; color:var(--sub);
+  .case:hover{background:var(--card);}
+  .case:hover .case-title{color:var(--accent);}
+  .case-num{
     padding-top:6px;
+    font-family:var(--font-display);
+    font-size:14px;
+    color:var(--sub);
+  }
+  .case-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:6px 14px;
+    margin-bottom:14px;
   }
   .case-title{
-    font-family:'Space Grotesk',sans-serif; font-weight:600;
-    font-size:clamp(24px,3vw,32px); margin:0 0 14px; transition:color .2s;
+    margin:0;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(24px,3vw,32px);
+    transition:color .2s;
   }
-  .case-desc{font-size:15px; line-height:1.7; color:#4A4A50; max-width:560px; margin:0 0 18px;}
+  .case-date{
+    font-family:var(--font-display);
+    font-size:14px;
+    color:var(--sub);
+    white-space:nowrap;
+  }
+  .case-desc{
+    max-width:560px;
+    margin:0 0 18px;
+    font-size:15px;
+    line-height:1.7;
+    color:var(--text);
+    text-wrap:pretty;
+  }
   .case-tags{display:flex; flex-wrap:wrap; gap:8px;}
   .case-tags span{
-    font-size:11.5px; padding:5px 11px; border-radius:20px;
-    background:var(--accent-soft); color:var(--accent);
-    font-family:'Space Grotesk',sans-serif;
+    padding:5px 11px;
+    border-radius:20px;
+    background:var(--accent-soft);
+    font-family:var(--font-display);
+    font-size:11.5px;
+    color:var(--accent);
   }
 
+  /* ===== 项目按钮 ===== */
   .case-actions{display:flex; flex-direction:column; gap:10px; padding-top:6px;}
-  .case-actions a{
-    display:flex; justify-content:space-between; align-items:center;
-    font-size:13.5px; padding:13px 18px; border:1px solid var(--line); border-radius:8px;
+  .btn{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-size:13.5px;
     transition:all .18s;
   }
-  .case-actions a.primary{background:var(--ink); color:#fff; border-color:var(--ink);}
-  .case-actions a.primary:hover{background:var(--accent); border-color:var(--accent);}
-  .case-actions a.ghost:hover{border-color:var(--ink);}
-  .case-actions a .arrow{font-family:'Space Grotesk',sans-serif;}
+  .btn .arrow{font-family:var(--font-display);}
+  .btn-demo{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .btn-demo:hover{background:var(--accent); border-color:var(--accent);}
+  .btn-prd{background:var(--accent-soft); border-color:var(--accent-soft); color:var(--accent-dark);}
+  .btn-prd:hover{border-color:var(--accent);}
+  .btn-github{background:#fff;}
+  .btn-github:hover{border-color:var(--ink);}
 
-  /* ===== skills-section ===== */
+  /* ===== 技能 ===== */
   .skills-section{padding:60px 0 100px;}
-  .skills-card{
-    background:#FFFEFC;
+  .skills{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px 36px;
+    padding:42px;
+    background:var(--card);
     border:1px solid var(--line);
     border-radius:14px;
-    padding:42px;
   }
-  .skills{display:grid; grid-template-columns:1fr 1fr; gap:24px 28px; align-content:start;}
   .skill-item{
-    border-left:3px solid transparent;
     padding:6px 0 6px 20px;
+    border-left:3px solid transparent;
     transition:border-color .25s;
   }
   .skill-item:hover{border-left-color:var(--accent);}
-  .skill-item .t{
-    font-family:'Space Grotesk',sans-serif;
+  .skill-item.wide{grid-column:1 / -1;}
+  .skill-item h3{
+    margin:0 0 8px;
+    font-family:var(--font-display);
     font-weight:600;
     font-size:15.5px;
-    margin-bottom:8px;
   }
-  .skill-item .d{
-    font-size:13.5px;
-    color:var(--sub);
-    line-height:1.7;
+  .skill-item p{
+    margin:0;
+    font-size:14.5px;
+    line-height:1.8;
+    color:var(--text);
+    text-wrap:pretty;
   }
 
+  /* ===== 窄屏适配 ===== */
   @media (max-width:860px){
     .wrap{padding:0 22px;}
+    .hero h1{font-size:clamp(28px,9.4vw,60px); line-height:1.2;}
     .case{grid-template-columns:1fr; gap:16px;}
-    .case .num{padding-top:0;}
-    .skills-card{padding:30px;}
-    .skills{grid-template-columns:1fr; gap:18px;}
+    .case-num{padding-top:0;}
+    .skills{grid-template-columns:1fr; gap:18px; padding:24px 20px;}
+    .skill-item{padding-left:12px;}
   }
 </style>
 </head>
 <body>
 
-<section class="hero">
+<header class="hero">
   <div class="wrap">
     <div class="kicker">PORTFOLIO</div>
     <h1>把模糊的需求，<br><span class="light">变成可验证的产品。</span></h1>
   </div>
-</section>
+</header>
 
+<main>
 <section class="work">
   <div class="wrap">
-    <div class="work-head">
-      <h2>Selected Work</h2>
-    </div>
+    <h2 class="section-title">Selected Work</h2>
 
-    <div class="case">
-      <div class="num disp">01</div>
+    <!-- 01 冰箱里 -->
+    <article class="case">
+      <div class="case-num">01</div>
       <div>
-        <h3 class="case-title disp">冰箱里</h3>
-        <p class="case-desc">面向家庭共享冰箱场景的微信小程序，随手记一笔，少浪费、不重复采购，让食材在被吃掉之前，先被看见。</p>
-        <div class="case-tags">
-          <span>家庭共享</span><span>食材管理</span><span>菜谱推荐</span>
+        <div class="case-head">
+          <h3 class="case-title">冰箱里</h3>
+          <span class="case-date">2026.08 – 2026.09</span>
         </div>
+        <p class="case-desc">面向家庭共享冰箱场景的微信小程序，支持食材随手记录、家人共享和菜谱推荐，减少食材浪费与重复采购。</p>
+        <div class="case-tags"><span>家庭共享</span><span>食材管理</span><span>菜谱推荐</span></div>
       </div>
       <div class="case-actions">
-        <a class="primary" href="Fridge/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
-        <a class="ghost" href="Fridge/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
-        <a class="ghost" href="https://github.com/Richard-HJY/InTheFridge" target="_blank"><span>GitHub</span><span class="arrow">↗</span></a>
+        <a class="btn btn-demo" href="Fridge/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="btn btn-prd" href="Fridge/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
+        <a class="btn btn-github" href="https://github.com/Richard-HJY/InTheFridge" target="_blank" rel="noopener"><span>GitHub</span><span class="arrow">↗</span></a>
       </div>
-    </div>
+    </article>
 
-    <div class="case">
-      <div class="num disp">02</div>
+    <!-- 02 JobHunt OS -->
+    <article class="case">
+      <div class="case-num">02</div>
       <div>
-        <h3 class="case-title disp">JobHunt OS</h3>
-        <p class="case-desc">一站式本地求职管理工具，把碎片化的投递流程结构化为可追踪的看板，用数据驱动复盘，让求职像管理一个项目。</p>
-        <div class="case-tags">
-          <span>数据看板</span><span>投递记录</span><span>日程管理</span>
+        <div class="case-head">
+          <h3 class="case-title">JobHunt OS</h3>
+          <span class="case-date">2026.06 – 2026.07</span>
         </div>
+        <p class="case-desc">本地化的一站式求职管理工具，用看板追踪投递进度、管理日程，并通过数据复盘优化求职节奏。</p>
+        <div class="case-tags"><span>数据看板</span><span>投递记录</span><span>日程管理</span></div>
       </div>
       <div class="case-actions">
-        <a class="primary" href="JobHunt/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
-        <a class="ghost" href="JobHunt/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
-        <a class="ghost" href="https://github.com/Richard-HJY/jobhunt-os" target="_blank"><span>GitHub</span><span class="arrow">↗</span></a>
+        <a class="btn btn-demo" href="JobHunt/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="btn btn-prd" href="JobHunt/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
+        <a class="btn btn-github" href="https://github.com/Richard-HJY/jobhunt-os" target="_blank" rel="noopener"><span>GitHub</span><span class="arrow">↗</span></a>
       </div>
-    </div>
+    </article>
 
-    <div class="case">
-      <div class="num disp">03</div>
+    <!-- 03 蚕茧三维样照虚拟实训系统 -->
+    <article class="case">
+      <div class="case-num">03</div>
       <div>
-        <h3 class="case-title disp">生丝纤度快速检测系统</h3>
-        <p class="case-desc">将检验人员从重复性记录中解放出来，让人专注于「判断」而非「记录」，设计检测流程以提升效率与一致性。</p>
-        <div class="case-tags">
-          <span>流程设计</span><span>效率优化</span><span>异常处理</span>
+        <div class="case-head">
+          <h3 class="case-title">蚕茧三维样照虚拟实训系统</h3>
+          <span class="case-date">2026.04 – 2026.05</span>
         </div>
+        <p class="case-desc">基于三维点云技术的蚕茧电子样照与虚拟实训平台，解决实物样照易损耗、检验标准难统一的行业痛点。</p>
+        <div class="case-tags"><span>统一标准</span><span>电子样照</span><span>数字转型</span></div>
       </div>
       <div class="case-actions">
-        <a class="primary" href="Silk/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
-        <a class="ghost" href="Silk/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
+        <a class="btn btn-demo" href="Cocoon/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="btn btn-prd" href="Cocoon/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
+        <a class="btn btn-github" href="https://github.com/Richard-HJY/Cocoon" target="_blank" rel="noopener"><span>GitHub</span><span class="arrow">↗</span></a>
       </div>
-    </div>
+    </article>
 
-    <div class="case">
-      <div class="num disp">04</div>
+    <!-- 04 生丝纤度快速检验系统及装置 -->
+    <article class="case">
+      <div class="case-num">04</div>
       <div>
-        <h3 class="case-title disp">蚕茧三维电子样照系统</h3>
-        <p class="case-desc">基于三维点云技术构建的蚕茧电子样照管理与虚拟实训平台，解决传统检验依赖实物样照、易损耗、难标准化的行业痛点。</p>
-        <div class="case-tags">
-          <span>统一标准</span><span>电子样照</span><span>数字化转型</span>
+        <div class="case-head">
+          <h3 class="case-title">生丝纤度快速检验系统及装置</h3>
+          <span class="case-date">2024.03 – 2024.09</span>
         </div>
+        <p class="case-desc">针对生丝纤度检验中人工记录重复、效率低的问题，设计检验装置与配套系统流程，提升效率与一致性。</p>
+        <div class="case-tags"><span>流程优化</span><span>系统设计</span><span>效率提升</span></div>
       </div>
       <div class="case-actions">
-        <a class="primary" href="Cocoon/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
-        <a class="ghost" href="Cocoon/prd.html"><span>阅读 PRD</span><span class="arrow">↗</span></a>
-        <a class="ghost" href="https://github.com/Richard-HJY/Cocoon" target="_blank"><span>GitHub</span><span class="arrow">↗</span></a>
+        <a class="btn btn-demo" href="Silk/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
+        <a class="btn btn-prd" href="Silk/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <section class="skills-section">
   <div class="wrap">
-    <div class="work-head">
-      <h2>Skills</h2>
-    </div>
-    <div class="skills-card">
-      <div class="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills">
       <div class="skill-item">
-        <div class="t disp">产品设计</div>
-        <div class="d">文档撰写、业务流程设计、功能模块拆解、交互原型设计、权限模型设计。</div>
+        <h3>产品需求规划</h3>
+        <p>能够调研用户痛点并转化为功能需求与技术指标，参与方案设计、选型论证及产品化落地，了解从需求到交付的基本流程。</p>
       </div>
       <div class="skill-item">
-        <div class="t disp">数据与分析</div>
-        <div class="d">SQL 操作、ER 建模、数据指标设计、数据驱动迭代。</div>
+        <h3>项目沟通管理</h3>
+        <p>了解任务拆解、进度跟踪、风险与问题管理方法，能够协调多方资源推进项目节点，并具备跨部门沟通协调与汇报表达能力。</p>
       </div>
       <div class="skill-item">
-        <div class="t disp">协作与推进</div>
-        <div class="d">跨团队沟通、需求评审、项目推进、问题闭环、软硬件协同、技术方案评审。</div>
+        <h3>测试验证闭环</h3>
+        <p>熟悉从模块调试到运行验证的测试流程，能够设计测试项、记录测试数据、复现定位问题，并完成整改验证与问题闭环。</p>
       </div>
       <div class="skill-item">
-        <div class="t disp">AI 工具</div>
-        <div class="d">熟练使用 Codex、Claude Code 等工具，将 AI 能力应用于辅助工作。</div>
+        <h3>技术文档撰写</h3>
+        <p>能够编写调试方案、测试报告、操作手册及规范类文档，具备专利撰写经验，表达清晰、结构规范，熟练使用办公工具。</p>
       </div>
-    </div>
+      <div class="skill-item wide">
+        <h3>AI 工具使用</h3>
+        <p>熟练使用 Codex、Claude Code 等工具，辅助需求梳理、原型搭建、项目开发与文档撰写，提升工作效率。</p>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
 </body>
 </html>
