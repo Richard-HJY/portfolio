@@ -13,7 +13,7 @@
 
 `家庭共享` `食材管理` `菜谱推荐`
 
-[Demo](https://richardhjy.netlify.app/fridge/demo) · [PRD](https://richardhjy.netlify.app/fridge/prd) · [GitHub](https://github.com/Richard-HJY/InTheFridge)
+[Introduction](https://richardhjy.netlify.app/fridge/introduction) · [Demo](https://richardhjy.netlify.app/fridge/demo) · [PRD](https://richardhjy.netlify.app/fridge/prd) · [GitHub](https://github.com/Richard-HJY/InTheFridge)
 
 ### 02 — JobHunt OS
 
@@ -21,7 +21,7 @@
 
 `数据看板` `投递记录` `日程管理`
 
-[Demo](https://richardhjy.netlify.app/jobhunt/demo) · [PRD](https://richardhjy.netlify.app/jobhunt/prd) · [GitHub](https://github.com/Richard-HJY/jobhunt-os)
+[Introduction](https://richardhjy.netlify.app/jobhunt/introduction) · [Demo](https://richardhjy.netlify.app/jobhunt/demo) · [PRD](https://richardhjy.netlify.app/jobhunt/prd) · [GitHub](https://github.com/Richard-HJY/jobhunt-os)
 
 ### 03 — 生丝纤度快速检测系统
 
@@ -29,7 +29,7 @@
 
 `流程优化` `系统设计` `效率提升`
 
-[Demo](https://richardhjy.netlify.app/silk/demo) · [PRD](https://richardhjy.netlify.app/silk/prd)
+[Introduction](https://richardhjy.netlify.app/silk/introduction) · [Demo](https://richardhjy.netlify.app/silk/demo) · [PRD](https://richardhjy.netlify.app/silk/prd)
 
 ### 04 — 蚕茧三维电子样照系统
 
@@ -37,6 +37,6 @@
 
 `统一标准` `电子样照` `数字转型`
 
-[Demo](https://richardhjy.netlify.app/cocoon/demo) · [PRD](https://richardhjy.netlify.app/cocoon/prd) · [GitHub](https://github.com/Richard-HJY/Cocoon)
+[Introduction](https://richardhjy.netlify.app/cocoon/introduction) · [Demo](https://richardhjy.netlify.app/cocoon/demo) · [PRD](https://richardhjy.netlify.app/cocoon/prd) · [GitHub](https://github.com/Richard-HJY/Cocoon)
 
 

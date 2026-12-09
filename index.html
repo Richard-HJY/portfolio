@@ -71,7 +71,7 @@
     display:grid;
     grid-template-columns:64px 1fr 280px;
     gap:36px;
-    align-items:start;
+    align-items:center;
     padding:46px 0;
     border-top:1px solid var(--line);
     transition:background .2s;
@@ -80,7 +80,6 @@
   .case:hover{background:var(--card);}
   .case:hover .case-title{color:var(--accent);}
   .case-num{
-    padding-top:6px;
     font-family:var(--font-display);
     font-size:14px;
     color:var(--sub);
@@ -124,7 +123,7 @@
   }
 
   /* ===== 项目按钮 ===== */
-  .case-actions{display:flex; flex-direction:column; gap:10px; padding-top:6px;}
+  .case-actions{display:flex; flex-direction:column; gap:10px;}
   .btn{
     display:flex;
     justify-content:space-between;
@@ -136,12 +135,27 @@
     transition:all .18s;
   }
   .btn .arrow{font-family:var(--font-display);}
-  .btn-demo{background:var(--ink); border-color:var(--ink); color:#fff;}
-  .btn-demo:hover{background:var(--accent); border-color:var(--accent);}
-  .btn-prd{background:var(--accent-soft); border-color:var(--accent-soft); color:var(--accent-dark);}
-  .btn-prd:hover{border-color:var(--accent);}
-  .btn-github{background:#fff;}
-  .btn-github:hover{border-color:var(--ink);}
+  .btn-intro{
+    padding-top:15px;
+    padding-bottom:15px;
+    border:0;
+    background:linear-gradient(120deg,#B23710,#D24A1B);
+    box-shadow:0 6px 16px rgba(224,87,44,.3);
+    color:#fff;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .btn-intro .arrow{transition:transform .18s;}
+  .btn-intro:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(224,87,44,.42);}
+  .btn-intro:hover .arrow{transform:translateX(4px);}
+  /* 层级：介绍(实色) > Demo(浅橙) > PRD(描边) > GitHub(纯文字) */
+  .btn-demo{background:var(--accent-soft); border-color:var(--accent-soft); color:var(--accent-dark); font-weight:500;}
+  .btn-demo:hover{background:#F7D8C9; border-color:#F7D8C9;}
+  .btn-prd{background:transparent; border-color:#D8D5CB; color:var(--text);}
+  .btn-prd:hover{border-color:var(--accent); color:var(--accent-dark);}
+  .btn-github{border-color:transparent; color:var(--sub);}
+  .btn-github:hover{color:var(--ink); background:#ECEAE3;}
 
   /* ===== 技能 ===== */
   .skills-section{padding:60px 0 100px;}
@@ -160,7 +174,6 @@
     transition:border-color .25s;
   }
   .skill-item:hover{border-left-color:var(--accent);}
-  .skill-item.wide{grid-column:1 / -1;}
   .skill-item h3{
     margin:0 0 8px;
     font-family:var(--font-display);
@@ -180,7 +193,6 @@
     .wrap{padding:0 22px;}
     .hero h1{font-size:clamp(28px,9.4vw,60px); line-height:1.2;}
     .case{grid-template-columns:1fr; gap:16px;}
-    .case-num{padding-top:0;}
     .skills{grid-template-columns:1fr; gap:18px; padding:24px 20px;}
     .skill-item{padding-left:12px;}
   }
@@ -212,6 +224,7 @@
         <div class="case-tags"><span>家庭共享</span><span>食材管理</span><span>菜谱推荐</span></div>
       </div>
       <div class="case-actions">
+        <a class="btn btn-intro" href="Fridge/introduction.html"><span>项目介绍</span><span class="arrow">→</span></a>
         <a class="btn btn-demo" href="Fridge/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
         <a class="btn btn-prd" href="Fridge/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
         <a class="btn btn-github" href="https://github.com/Richard-HJY/InTheFridge" target="_blank" rel="noopener"><span>访问 GitHub</span><span class="arrow">↗</span></a>
@@ -230,6 +243,7 @@
         <div class="case-tags"><span>数据看板</span><span>投递记录</span><span>日程管理</span></div>
       </div>
       <div class="case-actions">
+        <a class="btn btn-intro" href="JobHunt/introduction.html"><span>项目介绍</span><span class="arrow">→</span></a>
         <a class="btn btn-demo" href="JobHunt/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
         <a class="btn btn-prd" href="JobHunt/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
         <a class="btn btn-github" href="https://github.com/Richard-HJY/jobhunt-os" target="_blank" rel="noopener"><span>访问 GitHub</span><span class="arrow">↗</span></a>
@@ -248,6 +262,7 @@
         <div class="case-tags"><span>统一标准</span><span>电子样照</span><span>数字转型</span></div>
       </div>
       <div class="case-actions">
+        <a class="btn btn-intro" href="Cocoon/introduction.html"><span>项目介绍</span><span class="arrow">→</span></a>
         <a class="btn btn-demo" href="Cocoon/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
         <a class="btn btn-prd" href="Cocoon/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
         <a class="btn btn-github" href="https://github.com/Richard-HJY/Cocoon" target="_blank" rel="noopener"><span>访问 GitHub</span><span class="arrow">↗</span></a>
@@ -266,6 +281,7 @@
         <div class="case-tags"><span>流程优化</span><span>系统设计</span><span>效率提升</span></div>
       </div>
       <div class="case-actions">
+        <a class="btn btn-intro" href="Silk/introduction.html"><span>项目介绍</span><span class="arrow">→</span></a>
         <a class="btn btn-demo" href="Silk/demo.html"><span>查看 Demo</span><span class="arrow">→</span></a>
         <a class="btn btn-prd" href="Silk/prd.html"><span>阅读 PRD</span><span class="arrow">→</span></a>
       </div>
@@ -278,24 +294,20 @@
     <h2 class="section-title">Skills</h2>
     <div class="skills">
       <div class="skill-item">
-        <h3>产品需求规划</h3>
-        <p>能够调研用户痛点并转化为功能需求与技术指标，参与方案设计、选型论证及产品化落地，了解从需求到交付的基本流程。</p>
+        <h3>需求分析与产品设计</h3>
+        <p>从实际场景提炼用户痛点，转化为功能需求，输出 PRD 与产品方案。</p>
       </div>
       <div class="skill-item">
-        <h3>项目沟通管理</h3>
-        <p>了解任务拆解、进度跟踪、风险与问题管理方法，能够协调多方资源推进项目节点，并具备跨部门沟通协调与汇报表达能力。</p>
+        <h3>AI 辅助原型与开发</h3>
+        <p>运用 Codex、Claude Code 梳理需求、搭建原型，快速实现可演示功能。</p>
       </div>
       <div class="skill-item">
-        <h3>开发测试闭环</h3>
-        <p>熟悉模块开发、系统联调与测试验证流程，能够根据需求完成功能实现，设计测试项并记录数据，复现定位问题，推动整改验证与闭环。</p>
+        <h3>测试验证与问题闭环</h3>
+        <p>设计测试项并记录数据，复现定位问题，推动整改与回归验证。</p>
       </div>
       <div class="skill-item">
-        <h3>技术文档撰写</h3>
-        <p>能够编写调试方案、测试报告、操作手册及规范类文档，具备专利撰写经验，表达清晰、结构规范，熟练使用办公工具。</p>
-      </div>
-      <div class="skill-item wide">
-        <h3>AI 工具使用</h3>
-        <p>熟练使用 Codex、Claude Code 等工具，辅助需求梳理、原型搭建、项目开发与文档撰写，提升工作效率。</p>
+        <h3>项目推进与文档</h3>
+        <p>拆解任务、跟踪进度与风险，协调沟通；撰写技术文档与专利。</p>
       </div>
     </div>
   </div>
