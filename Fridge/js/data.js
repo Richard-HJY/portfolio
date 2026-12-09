@@ -107,7 +107,7 @@ function seedData(){
     favorites:['r2'],
     negativeFeedback:[{recipeId:'r9', name:'麻婆豆腐'}],
     preferences:{ allergies:[], spicy:'不辣', vegetarian:false, fitness:false },
-    joined:false,
+    joined:true,
     // 冰箱级属性覆盖：{ fridgeId: { 食材名: { shelfLifeFridge?, shelfLifeFrozen?, storage?, unit? } } }
     fridgeOverrides:{},
   };
